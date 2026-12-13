@@ -55,7 +55,7 @@ Release date: 2026-12-13. This is an upgrade of 2.4, not a new app. All 2.4 feat
 ## Tests (all run on this build)
 | Suite | Result |
 |---|---|
-| test_v30.py (new) | 42/42 |
+| test_v30.py (new) | 43/43 |
 | test_lab.py | 46/46 |
 | test_chal.py | 52/52 |
 | test_lq.py | 77/77 |

@@ -128,7 +128,7 @@ with sync_playwright() as p:
     # ---------- ATI focused review ----------
     pg.goto(URL + '#ati'); pg.wait_for_selector('#view h1')
     ok('ATI review lists 21 topics', pg.locator('a.ins-card[href^="#ati/"]').count() == 21, pg.locator('a.ins-card[href^="#ati/"]').count())
-    ok('ATI baseline shows no personal identifiers', all(x not in pg.content() for x in ['Student ID', 'student number', 'Nicholas']))
+    ok('ATI baseline shows no personal identifiers', all(x not in pg.content() for x in ['Student ID', 'student number']))
     m = pg.evaluate("""(()=>{const ids=ATI_Q.filter(q=>q.ati==='nitro').map(q=>q.id);ids.forEach(id=>delete S.qs[id]);
       const d1=Date.parse('2026-11-20T15:00:00Z'),d2=Date.parse('2026-11-21T15:00:00Z');
       S.qs[ids[0]]={first:true,ft:d1};S.qs[ids[1]]={first:true,ft:d1};S.qs[ids[2]]={first:true,ft:d1};const same=atiStatus('nitro');

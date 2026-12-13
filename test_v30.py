@@ -123,7 +123,9 @@ with sync_playwright() as p:
 
     # ---------- wording / privacy ----------
     body = pg.evaluate("document.querySelector('script').textContent")
-    ok('no "instructor"/"lecture"/personal names in the app', not re.search(r'instructor|lecture|liquete|Nicholas|Student ID', body, re.I), re.findall(r'.{30}(?:instructor|lecture|liquete).{30}', body, re.I)[:3])
+    NAME_H = 'a6b70a8a5074fc12ed70d61d05fffa30a5bec120ed140cf009b8a6302328360b'  # sha256 of a lower-cased personal name, so the name itself is not stored in this public file
+    ok('no personal name from the ATI report in the app', not any(__import__('hashlib').sha256(w.encode()).hexdigest() == NAME_H for w in set(re.findall(r'[a-z]+', body.lower()))))
+    ok('no "instructor"/"lecture"/personal names in the app', not re.search(r'instructor|lecture|liquete|Student ID', body, re.I), re.findall(r'.{30}(?:instructor|lecture|liquete).{30}', body, re.I)[:3])
 
     # ---------- layout + accessibility ----------
     over = []
