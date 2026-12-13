@@ -7,7 +7,7 @@ with sync_playwright() as p:
   b=p.chromium.launch(); W=int(sys.argv[1]) if len(sys.argv)>1 else 390
   ctx=b.new_context(viewport={'width':W,'height':844},accept_downloads=True); pg=ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e)))
   pg.route('**/fonts.googleapis.com/**',lambda r:r.abort())
-  pg.goto('file:///home/claude/pharm/lock/pharm-master-locker.html')
+  pg.goto('file://' + __import__('os').path.abspath(__import__('os').path.join(__import__('os').path.dirname(__file__), 'pharm-master-locker.html')) + '')
   pg.fill('#p1','short'); pg.fill('#p2','short'); pg.click('#go'); pg.wait_for_timeout(500); ok('rejects <8 chars (no file made)', pg.locator('#dl').count()==0 and pg.evaluate('!document.getElementById("p1").checkValidity()'))
   pg.fill('#p1',PW); pg.fill('#p2',PW+'x'); pg.click('#go'); ok('rejects mismatch', "don't match" in pg.inner_text('#msg'))
   pg.fill('#p1',PW); pg.fill('#p2',PW)

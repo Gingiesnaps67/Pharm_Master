@@ -1,2 +1,5 @@
 audit/node_modules/
 __pycache__/
+
+# personal progress backups stay off the public repo
+backups/db/

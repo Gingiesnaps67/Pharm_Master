@@ -1,0 +1,698 @@
+term,status,resolves_to,how,card_verification,n_sources,mentions,sources_and_pages
+6-mercaptopurine,partial,mercaptopurine,dedicated card,P,1,1,PEDS_Complete_Linear_Word_Sources_2026.pdf: p176
+abacavir,partial,,compact entry (no card),,1,1,PEDS_Complete_Linear_Word_Sources_2026.pdf: p181
+accutane,complete,isotretinoin,named on a card,S,1,1,PEDS_Complete_Linear_Word_Sources_2026.pdf: p287
+acetaminophen,complete,acetaminophen,dedicated card,S,9,48,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p348,2281; Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p27,33,160; Med_Surg_All_Sources_Linear_Master_2026.pdf: p205,313; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p143,406; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p70,104; Musculoskeletal_Complete_Project_Combined (2).pdf: p2,50,275,376,378,400,420,439,441,442,456,457…; PEDS_Complete_Linear_Word_Sources_2026.pdf: p31,173,196,201,232,296,298,300,301,304,307; Pain_Management_and_Urinary_System_Combined.pdf: p21,22,23,24,29,61,63,64; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p53,66"
+acetazolamide,partial,,compact entry (no card),,3,4,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1769; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p207,218; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p30"
+acetylcysteine,partial,acetylcysteine,dedicated card,P,3,7,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p51,205,289,313,314; Musculoskeletal_Complete_Project_Combined (2).pdf: p459; Pain_Management_and_Urinary_System_Combined.pdf: p23"
+acyclovir,partial,acyclovir,dedicated card,P,4,4,Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p206; Musculoskeletal_Complete_Project_Combined (2).pdf: p419; PEDS_Complete_Linear_Word_Sources_2026.pdf: p300; Reproductive_Health_Combined_Chapters.pdf: ptable
+adalimumab,partial,,compact entry (no card),,2,3,"Musculoskeletal_Complete_Project_Combined (2).pdf: p364,373; PEDS_Complete_Linear_Word_Sources_2026.pdf: p185"
+adenosine,partial,,compact entry (no card),,4,16,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1607; Med_Surg_All_Sources_Linear_Master_2026.pdf: p334; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p84,85,99,114,160,375,376,382,464,476,479,487; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p217,276"
+adrenalin,complete,epinephrine,named on a card,S,2,2,Med_Surg_All_Sources_Linear_Master_2026.pdf: p51; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p224
+advair,complete,advair,named on a card,S,1,1,Med_Surg_All_Sources_Linear_Master_2026.pdf: p329
+advil,partial,ibuprofen,named on a card,P,3,3,Med_Surg_All_Sources_Linear_Master_2026.pdf: p174; Musculoskeletal_Complete_Project_Combined (2).pdf: p469; Pain_Management_and_Urinary_System_Combined.pdf: p33
+albumin,partial,,compact entry (no card),,6,10,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p35,250; Med_Surg_All_Sources_Linear_Master_2026.pdf: p374; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p273; Musculoskeletal_Complete_Project_Combined (2).pdf: p517; PEDS_Complete_Linear_Word_Sources_2026.pdf: p233; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p7,8,21,29"
+albuterol,complete,albuterol,dedicated card,S,7,19,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p51,68,80,206,259,264,270,291,302,315,317,321…; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p6; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p234; PEDS_Complete_Linear_Word_Sources_2026.pdf: p209; Fundamentals HESI review 3.pdf: p44; PHARM HESI REVIEW (slides PDF): p19; Course review notes: p1"
+aldactone,partial,spironolactone,named on a card,P,1,2,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p237,735"
+alendronate,partial,alendronate,dedicated card,P,2,4,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p484,485; Musculoskeletal_Complete_Project_Combined (2).pdf: p387,388"
+aleve,partial,ibuprofen,named on a card,P,2,2,Musculoskeletal_Complete_Project_Combined (2).pdf: p472; Pain_Management_and_Urinary_System_Combined.pdf: p36
+alfuzosin,class-only,tamsulosin,linked class entry,R,1,1,Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p228
+allopurinol,partial,allopurinol,dedicated card,P,3,11,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p143,222,232; Musculoskeletal_Complete_Project_Combined (2).pdf: p54,383,384,420,421,422,424; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p32"
+alprazolam,class-only,lorazepam,linked class entry,S,1,7,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p72,157,199,207,210,252,402"
+alteplase,partial,,compact entry (no card),,3,10,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1387; Med_Surg_All_Sources_Linear_Master_2026.pdf: p249; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p149,150,163,294,295,426,427,692"
+amantadine,class-only,carbidopa,linked class entry,S,3,10,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p831,848,1589,1608,1609; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p70; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p239,293,412,415"
+ambien,complete,zolpidem,named on a card,S,3,6,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2026; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p208,317,321,324; PHARM HESI REVIEW (slides PDF): p87"
+amikacin,class-only,gentamicin,alias of a card,P,3,5,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p103,205; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p223,228; Musculoskeletal_Complete_Project_Combined (2).pdf: p414"
+amiloride,class-only,spironolactone,alias of a card,P,2,15,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p18,23,28,29,32,34,176,182,207,234,235,236…; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p30"
+aminophylline,class-only,theophylline,linked class entry,S,4,9,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p51,205,210,270,296; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p85,376; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p259; Respiratory System Disorders pt 2.pdf: p57"
+amiodarone,partial,,compact entry (no card),,2,31,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2102; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p6,34,70,71,72,73,74,75,76,77,80,90…"
+amitriptyline,partial,amitriptyline,dedicated card,P,7,14,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p320; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p46; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p72,103,131,152,227,257,259; Musculoskeletal_Complete_Project_Combined (2).pdf: p400,441; PHARM HESI REVIEW (slides PDF): p75; Pain_Management_and_Urinary_System_Combined.pdf: p63; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p36"
+amlodipine,complete,amlodipine,dedicated card,S,1,10,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p33,34,38,60,70,296,349,409,410,427"
+amoxicillin,partial,amoxicillin,named on a card,P,2,2,Musculoskeletal_Complete_Project_Combined (2).pdf: p424; PEDS_Complete_Linear_Word_Sources_2026.pdf: p196
+amphetamine,class-only,methylphenidate,linked class entry,R,1,2,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p416,420"
+amphotericin,complete,amphob,named on a card,S,3,3,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p182; Musculoskeletal_Complete_Project_Combined (2).pdf: p415; PEDS_Complete_Linear_Word_Sources_2026.pdf: p293
+amphotericin b,complete,amphob,dedicated card,S,4,4,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p182; Musculoskeletal_Complete_Project_Combined (2).pdf: p415; PEDS_Complete_Linear_Word_Sources_2026.pdf: p293; Reproductive_Health_Combined_Chapters.pdf: ptable
+ampicillin,class-only,amoxicillin,linked class entry,P,2,3,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p225,364; Musculoskeletal_Complete_Project_Combined (2).pdf: p424"
+antacids,complete,antacid,named on a card,S,11,28,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p848,2108,2222; Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p32,59; Med_Surg_All_Sources_Linear_Master_2026.pdf: p39; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p17,182,316,449; Musculoskeletal_Complete_Project_Combined (2).pdf: p286,357,360,459,463,474,512,541; PEDS_Complete_Linear_Word_Sources_2026.pdf: p219; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p39; PHARM HESI REVIEW (slides PDF): p50,58; Pain_Management_and_Urinary_System_Combined.pdf: p23,27,38; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p12,18; Course review notes: p1"
+apixaban,complete,apixaban,dedicated card,R,2,7,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p121,122,124,163,481,547; PHARM HESI REVIEW (slides PDF): p16"
+apomorphine,class-only,carbidopa,linked class entry,S,1,2,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1588,1607"
+aprepitant,class-only,ondansetron,linked class entry,P,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p143
+aquamephyton,partial,vitk,named on a card,P,1,1,Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p180
+argatroban,class-only,heparin,linked class entry,S,1,9,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p124,135,137,145,146,148,154,156,158"
+aricept,complete,donepezil,named on a card,S,3,3,Neuro_Complete_Original_Sources_Word_for_Word.docx: p1718; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p10; PHARM HESI REVIEW (slides PDF): p10
+aripiprazole,class-only,risperidone,linked class entry,P,1,5,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p285,294,301,305,306"
+aspart,class-only,lispro,search alias → compact,P,1,1,PHARM HESI REVIEW (slides PDF): p48
+aspirin,partial,aspirin,dedicated card,P,11,93,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1324,1419; Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p27,32,33,160,306; Med_Surg_All_Sources_Linear_Master_2026.pdf: p174; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p120,123,124,132,135,136,137,139,143,148,151,152…; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p273,275; Musculoskeletal_Complete_Project_Combined (2).pdf: p357,358,360,361,378,380,383,420,441,442,457,460…; PEDS_Complete_Linear_Word_Sources_2026.pdf: p173,197; PHARM HESI REVIEW (slides PDF): p62; Pain_Management_and_Urinary_System_Combined.pdf: p21,24,25,26,27,28,30,40,41,63,64,84; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p16,33,47,53,54,55; Course review notes: p1"
+atenolol,class-only,metoprolol,linked class entry,P,3,19,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p302; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p6,46,48,83,88,182,295,374,378,408,427,547…; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p199,227,228,230,234"
+ativan,complete,lorazepam,named on a card,S,3,9,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2026; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p78,157,208,317,324,345,348; PEDS_Complete_Linear_Word_Sources_2026.pdf: p270"
+atorvastatin,complete,atorvastatin,alias of a card,S,2,6,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p27,303,368,435,472; Musculoskeletal_Complete_Project_Combined (2).pdf: p417"
+atropine,partial,,compact entry (no card),,3,12,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p179,477,482,539,564,572,573; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p227,236,237; Musculoskeletal_Complete_Project_Combined (2).pdf: p267,413"
+atrovent,partial,ipratropium,named on a card,P,1,4,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p293,302,318,322"
+azathioprine,partial,,compact entry (no card),,4,5,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1112; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p143; Musculoskeletal_Complete_Project_Combined (2).pdf: p367,424; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p47"
+azelastine,class-only,diphenhydramine,linked class entry,S,1,2,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p147,149"
+azithromycin,partial,,compact entry (no card),,2,2,Med_Surg_All_Sources_Linear_Master_2026.pdf: p171; PEDS_Complete_Linear_Word_Sources_2026.pdf: p196
+baclofen,partial,baclofen,dedicated card,P,4,9,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p548,848; Musculoskeletal_Complete_Project_Combined (2).pdf: p403,404,407,408,441; PEDS_Complete_Linear_Word_Sources_2026.pdf: p267; Pain_Management_and_Urinary_System_Combined.pdf: p63"
+bactrim,partial,smxtmp,named on a card,P,1,1,Neuro_Complete_Original_Sources_Word_for_Word.docx: p2548
+baking soda,complete,antacid,named on a card,S,4,6,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p32; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p223,233,242; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p414; Musculoskeletal_Complete_Project_Combined (2).pdf: p423"
+bayer,partial,aspirin,named on a card,P,2,2,Musculoskeletal_Complete_Project_Combined (2).pdf: p462; Pain_Management_and_Urinary_System_Combined.pdf: p26
+beclomethasone,class-only,fluticasone,linked class entry,S,1,6,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p45,61,149,150,295,327"
+benadryl,complete,diphenhydramine,named on a card,S,7,10,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p45,57,145; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p8; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p71; PEDS_Complete_Linear_Word_Sources_2026.pdf: p279,283; Eyes and Ears Disorders (slides PDF): p72; PHARM HESI REVIEW (slides PDF): p18; Course review notes: p1"
+benazepril,class-only,enalapril,alias of a card,S,2,4,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p311; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p8,314,446"
+benzonatate,partial,,compact entry (no card),,2,5,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p288,309,310,311; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p8"
+benzoyl peroxide,class-only,salicylic,linked class entry,S,2,3,"PEDS_Complete_Linear_Word_Sources_2026.pdf: p286,287; Integumentary_Complete_Linear_Combined.pdf: ptable"
+benztropine,complete,benztropine,dedicated card,S,3,8,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p848,1739; Med_Surg_All_Sources_Linear_Master_2026.pdf: p311; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p71,78,263,290,291"
+benzyl alcohol,excipient (preservative),,unresolved,,1,2,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p133,138"
+beta blockers,class-only,metoprolol,linked class entry,P,5,42,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p77,94,99,118,143,255,283,286,290,295,300,302…; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p228,229,306,412; Eyes and Ears Disorders (slides PDF): p50; ATI Pharmacology report (scores only; no identifiers): p2; Course review notes: p1"
+betamethasone,class-only,prednisone,linked class entry,S,3,5,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p205,231,363; PEDS_Complete_Linear_Word_Sources_2026.pdf: p188; Integumentary_Complete_Linear_Combined.pdf: ptable"
+betaxolol,class-only,timolol,linked class entry,P,1,2,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p228,230"
+bethanechol,partial,bethanechol,dedicated card,P,4,7,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p573,1740; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p235; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p12,32; Pain_Management_and_Urinary_System_Combined.pdf: p56,57"
+bisacodyl,complete,bisacodyl,dedicated card,S,2,3,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1426; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p262,303"
+bismuth,partial,bismuth,named on a card,P,1,1,PEDS_Complete_Linear_Word_Sources_2026.pdf: p218
+bismuth subsalicylate,partial,bismuth,dedicated card,P,2,4,"PEDS_Complete_Linear_Word_Sources_2026.pdf: p218; GI_Linear_Chapter_Sourcebook.pdf: p46,55,105"
+bisoprolol,class-only,metoprolol,linked class entry,P,2,4,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p9,176; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p228,230"
+bivalirudin,class-only,heparin,linked class entry,S,1,7,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p124,137,145,146,148,154,156"
+bleomycin,class-only,vincristine,linked class entry,P,1,2,"Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p72,76"
+bortezomib,partial,,compact entry (no card),,1,1,Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p64
+bromocriptine,class-only,carbidopa,linked class entry,S,3,4,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p433; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p118; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p293,415"
+budesonide,class-only,fluticasone,linked class entry,S,2,8,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p45,149,150,166,328,329,330; PEDS_Complete_Linear_Word_Sources_2026.pdf: p208"
+bumetanide,class-only,furosemide,alias of a card,P,3,12,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p182,183,188,196,207,219,220,313,319,445; Musculoskeletal_Complete_Project_Combined (2).pdf: p415; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p30"
+bupivacaine,partial,,compact entry (no card),,2,2,Musculoskeletal_Complete_Project_Combined (2).pdf: p453; Pain_Management_and_Urinary_System_Combined.pdf: p75
+buprenorphine,class-only,morphine,linked class entry,P,2,10,"Musculoskeletal_Complete_Project_Combined (2).pdf: p454,487,488,489,492; Pain_Management_and_Urinary_System_Combined.pdf: p8,9,10,13,76"
+bupropion,complete,bupropion,dedicated card,S,1,12,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p73,74,104,152,184,210,263,264,265,266,267,414"
+buspar,partial,buspirone,named on a card,P,1,1,Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p157
+buspirone,partial,buspirone,dedicated card,P,1,8,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p72,198,199,210,211,250,275,276"
+busulfan,partial,,compact entry (no card),,1,1,Med_Surg_All_Sources_Linear_Master_2026.pdf: p547
+butorphanol,class-only,morphine,linked class entry,P,3,9,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p112; Musculoskeletal_Complete_Project_Combined (2).pdf: p487,489,491,492; Pain_Management_and_Urinary_System_Combined.pdf: p8,10,12,13"
+cabergoline,partial,,compact entry (no card),,1,1,Med_Surg_All_Sources_Linear_Master_2026.pdf: p433
+calamine,partial,,compact entry (no card),,1,1,Integumentary_Complete_Linear_Combined.pdf: ptable
+calcitonin,class-only,alendronate,linked class entry,P,3,4,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p478,487; Musculoskeletal_Complete_Project_Combined (2).pdf: p388; PEDS_Complete_Linear_Word_Sources_2026.pdf: p239"
+calcitriol,partial,,compact entry (no card),,1,1,RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p33
+calcium acetate,partial,,compact entry (no card),,1,1,RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p33
+calcium carbonate,duplicate/alias,antacid,alias of a card,S,2,2,Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p32; Musculoskeletal_Complete_Project_Combined (2).pdf: p538
+calcium chloride,class-only,cagluc,linked class entry,S,3,3,Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p343; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p182; Musculoskeletal_Complete_Project_Combined (2).pdf: p538
+calcium gluconate,complete,cagluc,named on a card,S,3,8,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p255,343,345,346; Med_Surg_All_Sources_Linear_Master_2026.pdf: p488,496,498; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p182"
+candesartan,class-only,losartan,linked class entry,S,1,5,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p19,32,236,239,243"
+capecitabine,class-only,mercaptopurine,linked class entry,P,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p143
+captopril,class-only,enalapril,alias of a card,S,3,17,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p6,8,11,14,32,120,236,239,243,296,313,349…; PHARM HESI REVIEW (slides PDF): p5; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p36"
+carbamazepine,complete,carbamazepine,dedicated card,S,8,60,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1858,1870,1876,1878,1890,1896,1898,1909,2102,2143,2144,2148…; Med_Surg_All_Sources_Linear_Master_2026.pdf: p337; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p125,143,159,188; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p70,187,211,241,242,252,263,267,273,285,305; Musculoskeletal_Complete_Project_Combined (2).pdf: p415,441,460,486; PEDS_Complete_Linear_Word_Sources_2026.pdf: p269; PHARM HESI REVIEW (slides PDF): p20; Pain_Management_and_Urinary_System_Combined.pdf: p7,24,63"
+carbamide,complete,carbamide,named on a card,S,2,2,Eyes and Ears Disorders (slides PDF): p69; PHARM HESI REVIEW (slides PDF): p21
+carbamide peroxide,complete,carbamide,named on a card,S,2,2,Eyes and Ears Disorders (slides PDF): p69; PHARM HESI REVIEW (slides PDF): p21
+carbidopa,duplicate/alias,carbidopa,alias of a card,S,2,12,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p730,818,820,822,825,848,1588,1603,1604,1605,1606; ATI Pharmacology report (scores only; no identifiers): p2"
+carbidopa-levodopa,complete,carbidopa,dedicated card,S,1,10,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p730,818,822,825,848,1588,1603,1604,1605,1606"
+carboprost,class-only,methylergonovine,linked class entry,S,1,1,Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p113
+cardizem,complete,diltiazem,named on a card,S,1,5,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p34,35,99,382,410"
+carvedilol,class-only,metoprolol,linked class entry,P,2,20,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p8,17,23,27,32,38,43,46,175,176,195,296…; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p228,230"
+cefoxitin,class-only,cephalexin,linked class entry,P,1,1,Musculoskeletal_Complete_Project_Combined (2).pdf: p394
+ceftriaxone,class-only,cephalexin,linked class entry,P,1,1,Pain_Management_and_Urinary_System_Combined.pdf: p43
+celecoxib,class-only,ibuprofen,linked class entry,P,2,6,"Musculoskeletal_Complete_Project_Combined (2).pdf: p50,360,466,473; Pain_Management_and_Urinary_System_Combined.pdf: p30,37"
+cephalexin,partial,cephalexin,dedicated card,P,2,2,Musculoskeletal_Complete_Project_Combined (2).pdf: p394; Pain_Management_and_Urinary_System_Combined.pdf: p43
+cervidil,complete,dinoprostone,named on a card,S,1,2,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p117,368"
+cetirizine,class-only,diphenhydramine,linked class entry,S,1,4,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p57,136,144,147"
+chlorambucil,partial,,compact entry (no card),,1,1,Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p42
+chloramphenicol,partial,,compact entry (no card),,2,2,Neuro_Complete_Original_Sources_Word_for_Word.docx: p2102; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p14
+chlordiazepoxide,class-only,lorazepam,linked class entry,S,2,11,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p143; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p72,157,199,205,207,210,345,347,348,402"
+chlorhexidine,partial,,compact entry (no card),,1,1,Integumentary_Complete_Linear_Combined.pdf: ptable
+chloroquine,partial,,compact entry (no card),,1,1,Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p36
+chlorothiazide,class-only,hctz,linked class entry,P,1,4,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p229,230,313,445"
+chlorpheniramine,class-only,diphenhydramine,alias of a card,S,3,5,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p30; Med_Surg_All_Sources_Linear_Master_2026.pdf: p45,136,144; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p48"
+chlorpromazine,class-only,haloperidol,linked class entry,S,3,8,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2385; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p80,230; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p71,156,207,285,295"
+chlorthalidone,class-only,hctz,alias of a card,P,3,5,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p182,188,230; Musculoskeletal_Complete_Project_Combined (2).pdf: p415; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p30"
+cholestyramine,partial,cholestyramine,dedicated card,P,4,7,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p76,143,182,368; Musculoskeletal_Complete_Project_Combined (2).pdf: p478; Pain_Management_and_Urinary_System_Combined.pdf: p42; GI_Linear_Chapter_Sourcebook.pdf: p134"
+cilostazol,class-only,aspirin,linked class entry,P,1,5,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p114,115,116,120,249"
+cimetidine,class-only,famotidine,linked class entry,S,7,29,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2050,2102,2176; Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p32; Med_Surg_All_Sources_Linear_Master_2026.pdf: p210,296,337,375; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p23,29,38,76,80,88,91,93,143,378; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p210,252,256,264,267,306,319,326; PEDS_Complete_Linear_Word_Sources_2026.pdf: p221; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p14,36"
+cinacalcet,partial,,compact entry (no card),,1,1,RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p33
+ciprofloxacin,partial,ciprofloxacin,dedicated card,P,6,18,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p95,103,195,205,210,296,337; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p83,88,91,93,143,374,378; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p306; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p31; PHARM HESI REVIEW (slides PDF): p32; Pain_Management_and_Urinary_System_Combined.pdf: p43"
+cisplatin,class-only,vincristine,linked class entry,P,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p224
+citalopram,class-only,sertraline,linked class entry,S,3,7,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p991; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p143; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p74,152,247,252,253"
+clarithromycin,partial,,compact entry (no card),,7,15,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2176; Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p341; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p124,125,158,182,187; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p211,273,306; Musculoskeletal_Complete_Project_Combined (2).pdf: p417,486; PEDS_Complete_Linear_Word_Sources_2026.pdf: p196; Pain_Management_and_Urinary_System_Combined.pdf: p7,54"
+clindamycin,partial,,compact entry (no card),,3,3,Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p364; Musculoskeletal_Complete_Project_Combined (2).pdf: p414; PEDS_Complete_Linear_Word_Sources_2026.pdf: p286
+clobazam,class-only,lorazepam,linked class entry,S,1,1,Neuro_Complete_Original_Sources_Word_for_Word.docx: p2026
+clomipramine,class-only,amitriptyline,linked class entry,P,1,4,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p113,199,257,259"
+clonazepam,class-only,lorazepam,linked class entry,S,3,10,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1198,1878,1898,1992,1993,2026; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p199,210,403; Musculoskeletal_Complete_Project_Combined (2).pdf: p400"
+clonidine,partial,,compact entry (no card),,5,18,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2026; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p6,34,44,46,47,118,349; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p178,234,264,291,401,405; Musculoskeletal_Complete_Project_Combined (2).pdf: p441,498; Pain_Management_and_Urinary_System_Combined.pdf: p19,63"
+clopidogrel,class-only,aspirin,linked class entry,P,2,16,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1328,1421; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p120,135,152,153,154,156,159,163,249,252,283,392…"
+clorazepate,class-only,lorazepam,linked class entry,S,2,8,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1992,1997,2026; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p72,157,199,205,207"
+clotrimazole,class-only,itraconazole,linked class entry,S,3,3,Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p27; PEDS_Complete_Linear_Word_Sources_2026.pdf: p293; Reproductive_Health_Combined_Chapters.pdf: ptable
+clozapine,complete,clozapine,dedicated card,S,2,10,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p71,285,294,296,301,302,304,305,306; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p36"
+coal tar,duplicate/alias,salicylic,alias of a card,S,2,2,PHARM HESI REVIEW (slides PDF): p54; Integumentary_Complete_Linear_Combined.pdf: ptable
+codeine,complete,codeine,named on a card,S,6,18,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p33,160; Med_Surg_All_Sources_Linear_Master_2026.pdf: p93,288,308,309,311,312; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p35; Musculoskeletal_Complete_Project_Combined (2).pdf: p439,442,482; PHARM HESI REVIEW (slides PDF): p23,24,25; Pain_Management_and_Urinary_System_Combined.pdf: p3,61,64"
+cogentin,complete,benztropine,named on a card,S,2,2,Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p71; PHARM HESI REVIEW (slides PDF): p68
+colchicine,complete,colchicine,dedicated card,S,2,10,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p328; Musculoskeletal_Complete_Project_Combined (2).pdf: p54,57,382,383,384,403,416,417,422"
+colcrys,complete,colchicine,named on a card,S,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p328
+colesevelam,class-only,cholestyramine,linked class entry,P,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p368
+colestipol,class-only,cholestyramine,linked class entry,P,1,2,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p182,368"
+conjugated estrogens,complete,estrogen,dedicated card,S,1,1,Reproductive_Health_Combined_Chapters.pdf: ptable
+coumadin,complete,warfarin,named on a card,S,1,3,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p40,252,547"
+cozaar,complete,losartan,named on a card,S,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p20
+crestor,complete,atorvastatin,named on a card,S,1,3,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p303,435,472"
+cromolyn,class-only,montelukast,linked class entry,S,2,9,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p61,62,80,138,152,153,165,300; PEDS_Complete_Linear_Word_Sources_2026.pdf: p208"
+crotamiton,partial,,compact entry (no card),,1,1,Integumentary_Complete_Linear_Combined.pdf: ptable
+cyanocobalamin,partial,,compact entry (no card),,1,2,"Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p16,43"
+cyclobenzaprine,class-only,baclofen,linked class entry,P,3,7,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p144,145; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p241,242; Musculoskeletal_Complete_Project_Combined (2).pdf: p400,403,405"
+cyclophosphamide,class-only,vincristine,linked class entry,P,3,6,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1114; Musculoskeletal_Complete_Project_Combined (2).pdf: p367,424; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p42,72,75"
+cyclosporine,partial,cyclosporine,named on a card,P,5,7,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1113; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p366,798,799; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p14; EXIT EXAM Review Dec 2026 (slides PDF): p106; GI_Linear_Chapter_Sourcebook.pdf: p177"
+cyproheptadine,class-only,diphenhydramine,linked class entry,S,2,3,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p145,147; Musculoskeletal_Complete_Project_Combined (2).pdf: p405"
+cytarabine,class-only,mercaptopurine,linked class entry,P,1,1,PEDS_Complete_Linear_Word_Sources_2026.pdf: p175
+cytotec,complete,misoprostol,named on a card,S,1,3,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p115,142,369"
+dabigatran,partial,dabigatran,dedicated card,P,1,12,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p135,137,145,146,147,148,154,156,158,163,166,481"
+dacarbazine,partial,,compact entry (no card),,1,1,Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p72
+dalteparin,class-only,enoxaparin,linked class entry,P,2,8,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p250; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p130,137,138,139,145,163,265"
+danazol,partial,,compact entry (no card),,1,1,Reproductive_Health_Combined_Chapters.pdf: ptable
+dantrolene,complete,dantrolene,dedicated card,S,3,5,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p547; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p293; Musculoskeletal_Complete_Project_Combined (2).pdf: p403,409,410"
+dapagliflozin,class-only,empagliflozin,linked class entry,P,2,2,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p196; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p31
+daptomycin,class-only,vancomycin,linked class entry,R,1,1,Musculoskeletal_Complete_Project_Combined (2).pdf: p394
+darbepoetin,class-only,epoetin,linked class entry,P,1,1,RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p33
+daunorubicin,class-only,vincristine,linked class entry,P,1,1,PEDS_Complete_Linear_Word_Sources_2026.pdf: p175
+debrox,complete,carbamide,named on a card,S,1,1,PHARM HESI REVIEW (slides PDF): p21
+depakote,complete,valproate,named on a card,S,1,1,PEDS_Complete_Linear_Word_Sources_2026.pdf: p269
+desipramine,class-only,amitriptyline,linked class entry,P,2,7,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p46; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p72,152,199,245,257,259"
+desmopressin,partial,,compact entry (no card),,4,9,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p447,448,559; PEDS_Complete_Linear_Word_Sources_2026.pdf: p171; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p29,32; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p43,54,57"
+desvenlafaxine,class-only,venlafaxine,linked class entry,P,1,1,Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p254
+desyrel,partial,trazodone,named on a card,P,1,3,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p74,131,152"
+detemir,historical,glargine,search alias → compact,P,2,2,PEDS_Complete_Linear_Word_Sources_2026.pdf: p246; PHARM HESI REVIEW (slides PDF): p48
+deutetrabenazine,partial,,compact entry (no card),,1,1,Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p293
+dexamethasone,class-only,prednisone,linked class entry,S,6,9,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p540,1424,2112; Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p363; Med_Surg_All_Sources_Linear_Master_2026.pdf: p45; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p125,159; PEDS_Complete_Linear_Word_Sources_2026.pdf: p262; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p64"
+dextromethorphan,partial,codeine,alias of a card,S,3,11,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p93,288,308,310,311; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p241,242,253,264; PHARM HESI REVIEW (slides PDF): p24,25"
+dextromethorphan with codeine,complete,codeine,dedicated card,S,1,2,"PHARM HESI REVIEW (slides PDF): p24,25"
+dextrose,class-only,glucagon,linked class entry,S,6,12,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p203,344; Med_Surg_All_Sources_Linear_Master_2026.pdf: p393; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p70,184,225; Musculoskeletal_Complete_Project_Combined (2).pdf: p307,524; PEDS_Complete_Linear_Word_Sources_2026.pdf: p213,217; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p27,33"
+diazepam,complete,diazepam,dedicated card,S,6,27,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p546,1878,1898,1956,1992,1994,1998,1999,2026,2028,2029,2057; Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p367; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p295,427; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p79,199,205,206,208,210,290,291,315,402; Musculoskeletal_Complete_Project_Combined (2).pdf: p403; PEDS_Complete_Linear_Word_Sources_2026.pdf: p270"
+diclofenac,class-only,ibuprofen,linked class entry,P,2,4,"Musculoskeletal_Complete_Project_Combined (2).pdf: p466,468; Pain_Management_and_Urinary_System_Combined.pdf: p30,32"
+dicloxacillin,class-only,amoxicillin,linked class entry,P,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p143
+dicyclomine,class-only,oxybutynin,linked class entry,P,2,4,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p145,312; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p238,322"
+digoxin,complete,digoxin,dedicated card,S,6,58,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p254; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p6,17,34,38,46,76,83,85,86,88,91,92…; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p234,260; Musculoskeletal_Complete_Project_Combined (2).pdf: p309; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p28,30; Pain_Management_and_Urinary_System_Combined.pdf: p55"
+dilantin,complete,phenytoin,named on a card,S,4,7,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2094; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p314,446; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p347,348; PEDS_Complete_Linear_Word_Sources_2026.pdf: p154,269"
+diltiazem,complete,diltiazem,dedicated card,S,5,33,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2187; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p6,29,33,34,38,77,83,84,88,99,116,143…; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p211; Musculoskeletal_Complete_Project_Combined (2).pdf: p417,486; Pain_Management_and_Urinary_System_Combined.pdf: p7"
+dinoprostone,complete,dinoprostone,dedicated card,S,1,2,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p117,368"
+diphenhydramine,complete,diphenhydramine,dedicated card,S,8,25,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1739; Med_Surg_All_Sources_Linear_Master_2026.pdf: p57,136,145,147,149,288,301,310,312,343; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p71,78,155,289,291,319,322; Musculoskeletal_Complete_Project_Combined (2).pdf: p441; PEDS_Complete_Linear_Word_Sources_2026.pdf: p279,283,295; PHARM HESI REVIEW (slides PDF): p18; Pain_Management_and_Urinary_System_Combined.pdf: p63; Integumentary_Complete_Linear_Combined.pdf: ptable"
+diphenoxylate,partial,,compact entry (no card),,1,1,PEDS_Complete_Linear_Word_Sources_2026.pdf: p218
+dipyridamole,class-only,aspirin,linked class entry,P,4,10,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1327,1422; Med_Surg_All_Sources_Linear_Master_2026.pdf: p145,312; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p84,135,375,464,600; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p322"
+disulfiram,partial,,compact entry (no card),,3,5,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2102; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p143; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p319,326,348"
+ditropan,partial,oxybutynin,named on a card,P,3,3,Neuro_Complete_Original_Sources_Word_for_Word.docx: p2026; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p208; Pain_Management_and_Urinary_System_Combined.pdf: p51
+divalproex,duplicate/alias,valproate,alias of a card,S,1,2,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p70,305"
+dobutamine,class-only,epinephrine,linked class entry,S,3,11,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p190; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p196,296,312,314,319,428,444,446,488; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p223"
+docusate,class-only,bisacodyl,linked class entry,S,3,6,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p585; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p296,428; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p214,262,303"
+donepezil,complete,donepezil,dedicated card,S,3,16,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p848,996,1673,1716,1717,1724,1726,1727,1728,1733,1734,1739…; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p8,40; PHARM HESI REVIEW (slides PDF): p10"
+dopamine,class-only,epinephrine,linked class entry,S,4,65,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p38,39,683,684,686,687,704,705,710,711,712,713…; Med_Surg_All_Sources_Linear_Master_2026.pdf: p190,433; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p288,295,314,420,427,446,488; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p93,123,178,184,210,217,220,222,224,240,253,257…"
+doxazosin,class-only,tamsulosin,linked class entry,R,2,4,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p39,40,42; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p228"
+doxepin,class-only,amitriptyline,linked class entry,P,3,6,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p320; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p177; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p257,260,319,322"
+doxorubicin,class-only,vincristine,linked class entry,P,3,4,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p335; PEDS_Complete_Linear_Word_Sources_2026.pdf: p175; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p72,76"
+doxycycline,class-only,tetracycline,linked class entry,R,2,3,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2187,2385; PEDS_Complete_Linear_Word_Sources_2026.pdf: p286"
+droperidol,class-only,haloperidol,linked class entry,S,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p80
+duloxetine,class-only,venlafaxine,linked class entry,P,2,7,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p103,198,199,253,255,256; Musculoskeletal_Complete_Project_Combined (2).pdf: p400"
+duragesic,complete,fentanyl,named on a card,S,1,1,Nursing_Combined_Chapters_8_9_14_15_17_Combined.pdf: p196
+dutasteride,class-only,finasteride,linked class entry,S,1,2,"RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p15,32"
+ecotrin,partial,aspirin,named on a card,P,2,2,Musculoskeletal_Complete_Project_Combined (2).pdf: p462; Pain_Management_and_Urinary_System_Combined.pdf: p26
+edaravone,partial,,compact entry (no card),,1,1,Neuro_Complete_Original_Sources_Word_for_Word.docx: p658
+edoxaban,class-only,apixaban,linked class entry,R,1,4,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p121,123,124,125"
+edrophonium,historical,pyridostigmine,linked class entry,P,1,2,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1101,1103"
+efavirenz,partial,,compact entry (no card),,1,1,PEDS_Complete_Linear_Word_Sources_2026.pdf: p181
+effexor xr,partial,venlafaxine,named on a card,P,1,3,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p74,103,255"
+elagolix,partial,,compact entry (no card),,1,1,Reproductive_Health_Combined_Chapters.pdf: ptable
+elavil,partial,amitriptyline,named on a card,P,1,3,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p131,152,259"
+eliquis,complete,apixaban,named on a card,R,1,2,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p122,547"
+eltrombopag,partial,,compact entry (no card),,1,2,"Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p14,49"
+empagliflozin,partial,empagliflozin,dedicated card,P,1,1,RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p31
+enalapril,complete,enalapril,dedicated card,S,4,15,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p8,17,32,172,296,311,313,349,427,444,446,730; Musculoskeletal_Complete_Project_Combined (2).pdf: p378; PHARM HESI REVIEW (slides PDF): p5; ATI Pharmacology report (scores only; no identifiers): p2"
+enalaprilat,complete,enalapril,named on a card,S,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p8
+enoxaparin,partial,enoxaparin,dedicated card,P,4,11,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1416; Med_Surg_All_Sources_Linear_Master_2026.pdf: p250; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p130,132,133,134,135,137,263,265; Musculoskeletal_Complete_Project_Combined (2).pdf: p313"
+entacapone,class-only,carbidopa,linked class entry,S,2,3,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1590,1605; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p144"
+ephedrine,partial,,compact entry (no card),,1,5,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p227,241,242,253,264"
+epinephrine,complete,epinephrine,dedicated card,S,8,34,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p339; Med_Surg_All_Sources_Linear_Master_2026.pdf: p42,80,141,207,270,304,343,532; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p89,190,303,312,344,345,379,407,435,444,485,586; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p217,222,240,242,253,264; PEDS_Complete_Linear_Word_Sources_2026.pdf: p199,274,289; Fundamentals HESI review 3.pdf: p44; PHARM HESI REVIEW (slides PDF): p7,9; Respiratory System Disorders pt 2.pdf: p57"
+epipen,complete,epinephrine,named on a card,S,2,2,Musculoskeletal_Complete_Project_Combined (2).pdf: p494; Pain_Management_and_Urinary_System_Combined.pdf: p15
+eplerenone,class-only,spironolactone,alias of a card,P,3,18,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p18,22,23,26,28,29,30,31,32,33,60,176…; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p30; Pain_Management_and_Urinary_System_Combined.pdf: p47"
+epoetin,partial,epoetin,named on a card,P,3,3,Med_Surg_All_Sources_Linear_Master_2026.pdf: p530; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p33; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p14
+epoetin alfa,partial,epoetin,dedicated card,P,3,3,Med_Surg_All_Sources_Linear_Master_2026.pdf: p530; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p33; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p14
+eptifibatide,class-only,aspirin,linked class entry,P,1,4,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p159,163,297,429"
+erythromycin,partial,,compact entry (no card),,8,32,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2176; Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p341,346,347,348,373; Med_Surg_All_Sources_Linear_Master_2026.pdf: p74,108,190,210,218,264; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p29,116,144,182,187; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p211,273,306,319,326; Musculoskeletal_Complete_Project_Combined (2).pdf: p486; PEDS_Complete_Linear_Word_Sources_2026.pdf: p196,197,286,290,302,303,304; Pain_Management_and_Urinary_System_Combined.pdf: p7,54"
+escitalopram,class-only,sertraline,linked class entry,S,1,2,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p199,248"
+esmolol,class-only,metoprolol,linked class entry,P,2,7,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p95,99,182,382,487; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p228,230"
+esomeprazole,duplicate/alias,pantoprazole,alias of a card,S,1,1,PHARM HESI REVIEW (slides PDF): p38
+estradiol,class-only,estrogen,linked class entry,S,1,1,Reproductive_Health_Combined_Chapters.pdf: ptable
+eszopiclone,class-only,zolpidem,linked class entry,S,1,6,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p320,321,322,323,325,326"
+etanercept,partial,,compact entry (no card),,2,3,"Musculoskeletal_Complete_Project_Combined (2).pdf: p363,373; PEDS_Complete_Linear_Word_Sources_2026.pdf: p185"
+ethacrynic,class-only,furosemide,search alias → compact,P,2,7,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p182,183,224,225,226,228; Musculoskeletal_Complete_Project_Combined (2).pdf: p415"
+ethambutol,complete,ethambutol,dedicated card,S,1,3,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p102,204,207"
+ethosuximide,partial,,compact entry (no card),,2,7,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1878,1898,2117,2118,2133,2281; PEDS_Complete_Linear_Word_Sources_2026.pdf: p269"
+etoposide,class-only,vincristine,linked class entry,P,1,1,Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p72
+ezetimibe,class-only,atorvastatin,linked class entry,S,1,4,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p366,368,369,472"
+factor ix,partial,,compact entry (no card),,3,4,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p348; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p160; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p52,54"
+factor viii,partial,,compact entry (no card),,4,10,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p558; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p129,160; PEDS_Complete_Linear_Word_Sources_2026.pdf: p170; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p43,52,53,54,56,57"
+famotidine,complete,famotidine,dedicated card,S,3,4,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p220; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p248,264; PEDS_Complete_Linear_Word_Sources_2026.pdf: p221"
+febuxostat,class-only,allopurinol,alias of a card,P,1,4,"Musculoskeletal_Complete_Project_Combined (2).pdf: p383,420,421,422"
+felodipine,class-only,amlodipine,linked class entry,S,1,3,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p33,35,38"
+fenofibrate,class-only,atorvastatin,linked class entry,S,2,3,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p144,368; Musculoskeletal_Complete_Project_Combined (2).pdf: p417"
+fentanyl,complete,fentanyl,named on a card,S,7,14,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p113; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p76; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p250,275; Musculoskeletal_Complete_Project_Combined (2).pdf: p439,442,452,453; PHARM HESI REVIEW (slides PDF): p41; Pain_Management_and_Urinary_System_Combined.pdf: p61,64,74,75; Course review notes: p1"
+ferric citrate,partial,,compact entry (no card),,1,1,RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p33
+ferrous,complete,ferrous,named on a card,S,3,5,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p538; PEDS_Complete_Linear_Word_Sources_2026.pdf: p165; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p10,12,43"
+ferrous sulfate,complete,ferrous,dedicated card,S,3,5,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p538; PEDS_Complete_Linear_Word_Sources_2026.pdf: p165; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p10,12,43"
+fexofenadine,class-only,diphenhydramine,linked class entry,S,1,4,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p57,136,147,149"
+fidaxomicin,class-only,vancomycin,linked class entry,R,1,1,EXIT EXAM Review Dec 2026 (slides PDF): p72
+filgrastim,partial,filgrastim,dedicated card,P,3,5,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p552; PHARM HESI REVIEW (slides PDF): p63; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p14,38,43"
+finasteride,complete,finasteride,dedicated card,S,1,2,"RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p15,32"
+finerenone,class-only,spironolactone,linked class entry,P,1,1,RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p31
+flavoxate,class-only,oxybutynin,alias of a card,P,1,1,PHARM HESI REVIEW (slides PDF): p82
+flecainide,partial,,compact entry (no card),,2,10,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p89,90,91,92,98,379,380,382,480; Pain_Management_and_Urinary_System_Combined.pdf: p55"
+flovent,complete,fluticasone,named on a card,S,3,6,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p51,151,295,328; PEDS_Complete_Linear_Word_Sources_2026.pdf: p208; PHARM HESI REVIEW (slides PDF): p42"
+fluconazole,class-only,itraconazole,linked class entry,S,5,8,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2102; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p23,29,116,144; PEDS_Complete_Linear_Word_Sources_2026.pdf: p293; Reproductive_Health_Combined_Chapters.pdf: ptable; Integumentary_Complete_Linear_Combined.pdf: ptable"
+flumazenil,complete,flumazenil,dedicated card,R,1,1,Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p315
+fluocinonide,class-only,prednisone,linked class entry,S,1,1,Integumentary_Complete_Linear_Combined.pdf: ptable
+fluorouracil,class-only,mercaptopurine,linked class entry,P,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p144
+fluoxetine,complete,fluoxetine,dedicated card,S,5,25,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p988,1197,2176; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p93,144,220; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p73,74,103,131,149,152,199,210,212,246,247,248…; Pain_Management_and_Urinary_System_Combined.pdf: p54; ATI Pharmacology report (scores only; no identifiers): p2"
+fluphenazine,class-only,haloperidol,linked class entry,S,1,4,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p71,156,248,285"
+flurazepam,class-only,lorazepam,linked class entry,S,1,4,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p314,316,325,402"
+fluticasone,complete,fluticasone,named on a card,S,2,13,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p45,61,80,149,151,207,269,295,316,328,329,330; PEDS_Complete_Linear_Word_Sources_2026.pdf: p208"
+fluticasone/salmeterol,complete,advair,dedicated card,S,1,1,Med_Surg_All_Sources_Linear_Master_2026.pdf: p329
+fluvastatin,class-only,atorvastatin,alias of a card,S,3,4,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p144,368; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p248; Musculoskeletal_Complete_Project_Combined (2).pdf: p417"
+fluvoxamine,class-only,sertraline,linked class entry,S,4,15,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p990,2176; Med_Surg_All_Sources_Linear_Master_2026.pdf: p337; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p116,144; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p73,199,211,212,247,248,252,253,306,326"
+folic acid,partial,,compact entry (no card),,7,24,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2108; Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p220,352; Med_Surg_All_Sources_Linear_Master_2026.pdf: p510,530,539,540; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p337; Musculoskeletal_Complete_Project_Combined (2).pdf: p270,363; PEDS_Complete_Linear_Word_Sources_2026.pdf: p81,211,272; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p6,10,14,16,17,18,19,20,21,29,44"
+fondaparinux,class-only,enoxaparin,linked class entry,P,1,12,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p121,124,125,126,127,128,137,148,154,156,158,265"
+formoterol,class-only,salmeterol,linked class entry,S,1,9,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p166,167,269,315,316,318,324,329,330"
+fosamax,partial,alendronate,named on a card,P,1,2,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p484,485"
+fosfomycin,class-only,nitrofurantoin,linked class entry,P,2,5,"RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p10,11,31; Pain_Management_and_Urinary_System_Combined.pdf: p43,44"
+fosphenytoin,class-only,phenytoin,linked class entry,S,2,8,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1878,1898,1956,2062,2064,2088,2094; PEDS_Complete_Linear_Word_Sources_2026.pdf: p269"
+furosemide,partial,furosemide,dedicated card,P,8,28,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p243; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p9,182,183,185,188,196,207,208,218,220,222,296…; Musculoskeletal_Complete_Project_Combined (2).pdf: p361,415,477; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p30; PHARM HESI REVIEW (slides PDF): p35; Pain_Management_and_Urinary_System_Combined.pdf: p41; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p47; ATI Pharmacology report (scores only; no identifiers): p2"
+gabapentin,class-only,pregabalin,linked class entry,S,5,29,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1871,1891,1911,2188,2189,2191,2192,2193,2196,2200,2201,2205…; Musculoskeletal_Complete_Project_Combined (2).pdf: p441,485; PEDS_Complete_Linear_Word_Sources_2026.pdf: p269; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p30; Pain_Management_and_Urinary_System_Combined.pdf: p6,63"
+galantamine,class-only,donepezil,linked class entry,S,1,10,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p998,1673,1716,1719,1725,1726,1727,1728,1733,1734"
+gemcitabine,class-only,mercaptopurine,linked class entry,P,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p144
+gemfibrozil,class-only,atorvastatin,linked class entry,S,2,3,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p368,472; Musculoskeletal_Complete_Project_Combined (2).pdf: p417"
+gentamicin,partial,gentamicin,dedicated card,P,6,9,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p182,223,228; Musculoskeletal_Complete_Project_Combined (2).pdf: p394,414; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p32; PHARM HESI REVIEW (slides PDF): p51; Pain_Management_and_Urinary_System_Combined.pdf: p43; ATI Pharmacology report (scores only; no identifiers): p2"
+glargine,partial,glargine,named on a card,P,2,2,PEDS_Complete_Linear_Word_Sources_2026.pdf: p246; PHARM HESI REVIEW (slides PDF): p48
+glatiramer,partial,,compact entry (no card),,1,1,Neuro_Complete_Original_Sources_Word_for_Word.docx: p560
+glucagon,complete,glucagon,dedicated card,S,1,5,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p367,368,369,393,398"
+glucocorticoids,class-only,prednisone,linked class entry,S,2,2,Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p363; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p366
+glycerin,class-only,bisacodyl,linked class entry,S,2,2,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p402; Course review notes: p1
+glycopyrrolate,partial,,compact entry (no card),,2,5,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p320,321,323,330; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p238"
+golytely,complete,peg,named on a card,S,1,1,PHARM HESI REVIEW (slides PDF): p45
+griseofulvin,class-only,itraconazole,linked class entry,S,2,2,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p143; Integumentary_Complete_Linear_Combined.pdf: ptable
+growth hormone,partial,,compact entry (no card),,2,7,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p359,416,420,421,425,432; Musculoskeletal_Complete_Project_Combined (2).pdf: p400"
+guaifenesin,partial,,compact entry (no card),,1,5,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p74,264,286,288,307"
+guanfacine,partial,,compact entry (no card),,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p44
+haldol,complete,haloperidol,named on a card,S,2,4,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p314,446; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p156,317"
+haloperidol,complete,haloperidol,dedicated card,S,3,15,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p985,1196,1552; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p314,446; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p71,156,252,256,285,289,295,301,305,306"
+hctz,duplicate/alias,hctz,search alias,P,2,2,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p734; Course review notes: p1
+heparin,complete,heparin,dedicated card,S,6,42,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1415; Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p240,305; Med_Surg_All_Sources_Linear_Master_2026.pdf: p120,249,250,526,561; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p124,125,128,129,130,131,132,135,136,137,146,148…; Musculoskeletal_Complete_Project_Combined (2).pdf: p313,386; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p60,61"
+hepatitis b immune globulin,duplicate/alias,hepbvax,search alias,P,1,1,GI_Linear_Chapter_Sourcebook.pdf: p176
+hepatitis b vaccine,duplicate/alias,hepbvax,alias of a card,P,3,6,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p265,269,373; PEDS_Complete_Linear_Word_Sources_2026.pdf: p139; GI_Linear_Chapter_Sourcebook.pdf: p174,176"
+herbal supplements,class-only,,compact entry (no card),,2,3,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p143,145; ATI Pharmacology report (scores only; no identifiers): p2"
+humalog,partial,lispro,named on a card,P,1,1,PEDS_Complete_Linear_Word_Sources_2026.pdf: p246
+humulin n,partial,nph,named on a card,P,1,1,PEDS_Complete_Linear_Word_Sources_2026.pdf: p246
+humulin r,complete,regular,named on a card,S,1,1,PEDS_Complete_Linear_Word_Sources_2026.pdf: p246
+hydralazine,partial,,compact entry (no card),,3,11,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p206,367; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p6,24,47,48,195,312,326,444; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p234"
+hydrochlorothiazide,partial,hctz,dedicated card,P,3,10,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p20,188,208,230,244,313,445,734; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p30; PHARM HESI REVIEW (slides PDF): p35"
+hydrocortisone,class-only,prednisone,linked class entry,S,4,4,Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p32; Med_Surg_All_Sources_Linear_Master_2026.pdf: p206; Musculoskeletal_Complete_Project_Combined (2).pdf: p333; PEDS_Complete_Linear_Word_Sources_2026.pdf: p175
+hydrogen peroxide,class-only,carbamide,alias of a card,S,4,4,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p221; Musculoskeletal_Complete_Project_Combined (2).pdf: p321; PEDS_Complete_Linear_Word_Sources_2026.pdf: p308; PHARM HESI REVIEW (slides PDF): p21
+hydromorphone,complete,hydromorphone,dedicated card,S,2,4,"Musculoskeletal_Complete_Project_Combined (2).pdf: p442,494; Pain_Management_and_Urinary_System_Combined.pdf: p15,64"
+hydroxychloroquine,partial,,compact entry (no card),,3,4,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p230; Musculoskeletal_Complete_Project_Combined (2).pdf: p32,362; PEDS_Complete_Linear_Word_Sources_2026.pdf: p185"
+hydroxyurea,partial,,compact entry (no card),,3,5,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p547,555; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p212; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p29,42"
+hydroxyzine,class-only,diphenhydramine,linked class entry,S,4,9,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p113; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p198,199,212,213,214; PEDS_Complete_Linear_Word_Sources_2026.pdf: p283,295; Integumentary_Complete_Linear_Combined.pdf: ptable"
+ibandronate,class-only,alendronate,linked class entry,P,1,2,"Musculoskeletal_Complete_Project_Combined (2).pdf: p387,388"
+ibuprofen,partial,ibuprofen,named on a card,P,9,25,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p160; Med_Surg_All_Sources_Linear_Master_2026.pdf: p174; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p224,228,233,236,240,243; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p280; Musculoskeletal_Complete_Project_Combined (2).pdf: p50,275,358,378,457,466,467,469; PEDS_Complete_Linear_Word_Sources_2026.pdf: p185,232; PHARM HESI REVIEW (slides PDF): p62; Pain_Management_and_Urinary_System_Combined.pdf: p21,30,31,33; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p47"
+ibutilide,partial,,compact entry (no card),,1,3,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p99,382,480"
+idarucizumab,class-only,dabigatran,linked class entry,P,1,2,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p148,481"
+imipramine,class-only,amitriptyline,alias of a card,P,4,11,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p320; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p46,118; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p72,152,198,227,245,257,260; PHARM HESI REVIEW (slides PDF): p75"
+immune globulin,complete,rhogam,named on a card,S,2,8,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1121; Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p156,216,220,349,368,370,374"
+indapamide,class-only,hctz,alias of a card,P,1,2,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p188,230"
+indomethacin,class-only,ibuprofen,alias of a card,P,8,23,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p27,33,341,363; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p7,224,228,233,236,240,243,328; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p234; Musculoskeletal_Complete_Project_Combined (2).pdf: p357,358,378,383,419,470; PEDS_Complete_Linear_Word_Sources_2026.pdf: p156; PHARM HESI REVIEW (slides PDF): p62; Pain_Management_and_Urinary_System_Combined.pdf: p34; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p47"
+infliximab,partial,,compact entry (no card),,1,2,"Musculoskeletal_Complete_Project_Combined (2).pdf: p364,373"
+insulin,duplicate/alias,regular,alias of a card,S,11,71,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2100; Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p5,25,183,275,279,280,282,365; Med_Surg_All_Sources_Linear_Master_2026.pdf: p38,361,366,367,368,379,381,382,383,390,392,393…; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p107,222,228,232,234,279,352,353,359,361,362,370; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p10,35,80,229,241,246,306; Nursing_Combined_Chapters_8_9_14_15_17_Combined.pdf: p214,228,229,230,231,232; Musculoskeletal_Complete_Project_Combined (2).pdf: p532; PEDS_Complete_Linear_Word_Sources_2026.pdf: p242,243,244,245,246,247,248; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p27,33,44; PHARM HESI REVIEW (slides PDF): p48; Course review notes: p1"
+interferon,partial,,search alias → compact,,3,7,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p550,553,554,558,562; Med_Surg_All_Sources_Linear_Master_2026.pdf: p237; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p76"
+interferon beta,partial,,compact entry (no card),,1,4,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p550,553,554,558"
+ipratropium,partial,ipratropium,dedicated card,P,2,11,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p68,74,259,264,293,302,320,321,322,324; PHARM HESI REVIEW (slides PDF): p19"
+irbesartan,class-only,losartan,linked class entry,S,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p20
+iron,duplicate/alias,ferrous,alias of a card,S,7,47,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p57,65,182,224,286; Med_Surg_All_Sources_Linear_Master_2026.pdf: p100,510,530,535,537,538,545; Musculoskeletal_Complete_Project_Combined (2).pdf: p339,365; PEDS_Complete_Linear_Word_Sources_2026.pdf: p31,76,81,94,163,164,165,166,167,219,275,276…; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p7,24,25,33; PHARM HESI REVIEW (slides PDF): p58; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p2,3,6,8,9,10,11,12,15,21,25,29…"
+iron dextran,class-only,ferrous,linked class entry,S,1,2,"Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p10,44"
+iron sucrose,class-only,ferrous,linked class entry,S,1,1,Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p10
+isoniazid,complete,isoniazid,named on a card,S,6,12,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2102,2176; Med_Surg_All_Sources_Linear_Master_2026.pdf: p51,102,204,207; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p144; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p210,319,326; Musculoskeletal_Complete_Project_Combined (2).pdf: p486; Pain_Management_and_Urinary_System_Combined.pdf: p7"
+isoproterenol,class-only,epinephrine,linked class entry,S,3,5,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p320; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p6,482; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p224,234"
+isosorbide,partial,isosorbide,dedicated card,P,1,9,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p47,284,295,312,400,401,415,427,444"
+isosorbide dinitrate,duplicate/alias,isosorbide,alias of a card,P,1,6,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p47,284,312,400,415,444"
+isosorbide mononitrate,partial,isosorbide,named on a card,P,1,2,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p284,415"
+isotretinoin,complete,isotretinoin,dedicated card,S,2,2,PEDS_Complete_Linear_Word_Sources_2026.pdf: p287; Integumentary_Complete_Linear_Combined.pdf: ptable
+istradefylline,class-only,carbidopa,linked class entry,S,1,1,Neuro_Complete_Original_Sources_Word_for_Word.docx: p1607
+itraconazole,complete,itraconazole,dedicated card,S,8,15,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2102; Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p341; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p27,29,124,144,158,188; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p211; Musculoskeletal_Complete_Project_Combined (2).pdf: p417,486; PHARM HESI REVIEW (slides PDF): p50; Pain_Management_and_Urinary_System_Combined.pdf: p7,54; Integumentary_Complete_Linear_Combined.pdf: ptable"
+jantoven,complete,warfarin,named on a card,S,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p140
+jardiance,partial,empagliflozin,named on a card,P,1,1,Med_Surg_All_Sources_Linear_Master_2026.pdf: p397
+keppra,complete,levetiracetam,named on a card,S,1,2,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2287,2288"
+ketamine,partial,,compact entry (no card),,1,4,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p388,396,417,420"
+ketoconazole,class-only,itraconazole,linked class entry,S,4,16,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2112,2176; Med_Surg_All_Sources_Linear_Master_2026.pdf: p337; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p27,29,32,80,83,88,116,144,374,378; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p210,306,326"
+ketorolac,complete,ketorolac,dedicated card,S,3,3,Musculoskeletal_Complete_Project_Combined (2).pdf: p471; PHARM HESI REVIEW (slides PDF): p53; Pain_Management_and_Urinary_System_Combined.pdf: p35
+kloxxado,complete,naloxone,named on a card,S,2,2,Musculoskeletal_Complete_Project_Combined (2).pdf: p494; Pain_Management_and_Urinary_System_Combined.pdf: p15
+labetalol,class-only,metoprolol,linked class entry,P,2,3,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2244; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p228,231"
+lactulose,partial,lactulose,dedicated card,P,1,1,PHARM HESI REVIEW (slides PDF): p57
+lamivudine,partial,,compact entry (no card),,2,2,Neuro_Complete_Original_Sources_Word_for_Word.docx: p2242; PEDS_Complete_Linear_Word_Sources_2026.pdf: p181
+lamotrigine,class-only,carbamazepine,linked class entry,S,3,27,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1870,1874,1878,1890,1894,1898,1912,2187,2234,2235,2241,2242…; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p187; PEDS_Complete_Linear_Word_Sources_2026.pdf: p269"
+lanoxin,complete,digoxin,named on a card,S,1,7,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p86,99,132,177,220,376,382"
+lansoprazole,class-only,omeprazole,linked class entry,S,1,1,PEDS_Complete_Linear_Word_Sources_2026.pdf: p221
+lantus,partial,glargine,named on a card,P,1,1,PEDS_Complete_Linear_Word_Sources_2026.pdf: p246
+lasix,partial,furosemide,named on a card,P,5,12,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p455; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p182,183,218,220,733,742; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p212; Musculoskeletal_Complete_Project_Combined (2).pdf: p509,528,534; Course review notes: p1"
+leflunomide,class-only,methotrexate,linked class entry,P,1,2,"Musculoskeletal_Complete_Project_Combined (2).pdf: p32,364"
+levalbuterol,class-only,albuterol,linked class entry,S,2,4,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p291,315,318; PEDS_Complete_Linear_Word_Sources_2026.pdf: p209"
+levetiracetam,complete,levetiracetam,dedicated card,S,1,20,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1874,1878,1894,1898,1913,1956,2282,2283,2286,2289,2292,2293…"
+levocetirizine,class-only,diphenhydramine,linked class entry,S,1,1,Med_Surg_All_Sources_Linear_Master_2026.pdf: p147
+levodopa,duplicate/alias,carbidopa,alias of a card,S,3,22,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p730,816,818,820,821,822,825,848,1588,1603,1604,1605…; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p178,241,242,267,305,310; ATI Pharmacology report (scores only; no identifiers): p2"
+levofloxacin,class-only,ciprofloxacin,alias of a card,P,5,5,Med_Surg_All_Sources_Linear_Master_2026.pdf: p205; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p144; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p31; PHARM HESI REVIEW (slides PDF): p32; Pain_Management_and_Urinary_System_Combined.pdf: p43
+levothyroxine,complete,levothyroxine,dedicated card,S,4,6,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p464,470,473; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p477; PHARM HESI REVIEW (slides PDF): p58; ATI Pharmacology report (scores only; no identifiers): p2"
+levoxyl,complete,levothyroxine,named on a card,S,2,2,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p177; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p212
+lidocaine,partial,,compact entry (no card),,5,13,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p555; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p89,98,296,379,382,428,486,584; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p234; Musculoskeletal_Complete_Project_Combined (2).pdf: p368,414; PEDS_Complete_Linear_Word_Sources_2026.pdf: p137"
+lindane,partial,,compact entry (no card),,1,1,PEDS_Complete_Linear_Word_Sources_2026.pdf: p295
+linezolid,partial,linezolid,dedicated card,P,3,7,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p242,250,253,264,275; Musculoskeletal_Complete_Project_Combined (2).pdf: p394; EXIT EXAM Review Dec 2026 (slides PDF): p97"
+lioresal,partial,baclofen,named on a card,P,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p8
+lipitor,complete,atorvastatin,named on a card,S,1,3,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p303,435,472"
+lisinopril,complete,lisinopril,dedicated card,S,4,13,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p9,32,236,239,243,311,314,444,446,730; Musculoskeletal_Complete_Project_Combined (2).pdf: p378; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p31; PHARM HESI REVIEW (slides PDF): p5"
+lispro,partial,lispro,named on a card,P,2,2,PEDS_Complete_Linear_Word_Sources_2026.pdf: p246; PHARM HESI REVIEW (slides PDF): p48
+lithium,complete,lithium,named on a card,S,10,39,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2151,2501; Med_Surg_All_Sources_Linear_Master_2026.pdf: p455; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p18,32,176,233,236,491; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p70,76,77,103,106,107,131,153,184,185,186,192…; Musculoskeletal_Complete_Project_Combined (2).pdf: p361,415,477,530,531,539; PEDS_Complete_Linear_Word_Sources_2026.pdf: p154; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p30; PHARM HESI REVIEW (slides PDF): p55; Pain_Management_and_Urinary_System_Combined.pdf: p41; Course review notes: p1"
+lithium carbonate,complete,lithium,dedicated card,S,2,6,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p455; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p70,76,153,276,277"
+lithobid,complete,lithium,named on a card,S,1,1,Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p153
+loperamide,partial,,compact entry (no card),,2,3,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2026; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p208,317"
+lopinavir,partial,,compact entry (no card),,1,1,PEDS_Complete_Linear_Word_Sources_2026.pdf: p181
+lopressor,partial,metoprolol,named on a card,P,2,5,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p99,382,632,732; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p231"
+loratadine,class-only,diphenhydramine,linked class entry,S,2,6,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p57,136,146,147,149; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p20"
+lorazepam,complete,lorazepam,dedicated card,S,3,24,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p985,1878,1898,1956,1992,1994,2026,2028,2029,2057; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p72,78,157,199,205,206,208,290,291,315,317,345…; PEDS_Complete_Linear_Word_Sources_2026.pdf: p270"
+losartan,complete,losartan,dedicated card,S,4,10,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p146; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p20,23,32,236,239,243,349; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p31; PHARM HESI REVIEW (slides PDF): p7"
+lovastatin,class-only,atorvastatin,alias of a card,S,2,7,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p8,38,144,303,368,435; Musculoskeletal_Complete_Project_Combined (2).pdf: p417"
+lovenox,partial,enoxaparin,named on a card,P,2,3,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p132,177; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p212"
+loxapine,class-only,haloperidol,linked class entry,S,2,4,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2108; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p248,285,301"
+lurasidone,class-only,risperidone,linked class entry,P,1,5,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p285,295,301,305,306"
+lyrica,complete,pregabalin,named on a card,S,3,3,Neuro_Complete_Original_Sources_Word_for_Word.docx: p2388; PHARM HESI REVIEW (slides PDF): p69; Course review notes: p1
+maalox,complete,antacid,named on a card,S,1,1,Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p32
+macrobid,partial,nitrofurantoin,named on a card,P,2,2,RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p45; Pain_Management_and_Urinary_System_Combined.pdf: p45
+magnesium,complete,magsulfate,named on a card,S,7,56,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p32,113,203,242,253,255,341,342,343,344,345,346…; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p103,200,218,222,232,237,309,348,386,441,468,656; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p276,337,344,346,348,372; Musculoskeletal_Complete_Project_Combined (2).pdf: p297,357,463,503,504,505,512,513,529,537,538,539…; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p7,27,28,33; Pain_Management_and_Urinary_System_Combined.pdf: p27,47; Course review notes: p1"
+magnesium sulfate,complete,magsulfate,dedicated card,S,2,16,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p113,242,253,255,341,342,343,344,345,346,355,359…; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p346,348"
+mannitol,complete,mannitol,dedicated card,S,2,2,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p207; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p30
+meclizine,partial,meclizine,dedicated card,P,2,3,"Eyes and Ears Disorders (slides PDF): p68,72; GI_Linear_Chapter_Sourcebook.pdf: p50"
+medroxyprogesterone,class-only,coc,linked class entry,S,3,3,Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p294; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p230; Reproductive_Health_Combined_Chapters.pdf: ptable
+meloxicam,class-only,ibuprofen,alias of a card,P,3,6,"Musculoskeletal_Complete_Project_Combined (2).pdf: p358,471,472; PHARM HESI REVIEW (slides PDF): p62; Pain_Management_and_Urinary_System_Combined.pdf: p35,36"
+memantine,complete,memantine,dedicated card,S,1,17,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p848,999,1674,1742,1744,1745,1746,1747,1748,1749,1760,1761…"
+meperidine,class-only,morphine,linked class entry,P,4,13,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p114,117; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p241,246,250; Musculoskeletal_Complete_Project_Combined (2).pdf: p439,480,482,493; Pain_Management_and_Urinary_System_Combined.pdf: p1,3,14,61"
+mercaptopurine,partial,mercaptopurine,dedicated card,P,3,3,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p143; Musculoskeletal_Complete_Project_Combined (2).pdf: p424; PEDS_Complete_Linear_Word_Sources_2026.pdf: p176
+mesalamine,partial,mesalamine,named on a card,P,2,3,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p143; GI_Linear_Chapter_Sourcebook.pdf: p73,78"
+mestinon,partial,pyridostigmine,named on a card,P,1,1,Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p235
+metaproterenol,class-only,albuterol,linked class entry,S,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p6
+metformin,partial,metformin,dedicated card,P,3,4,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p398; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p361,362; Course review notes: p1"
+methadone,class-only,morphine,linked class entry,P,6,14,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2447; Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p324; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p401,404,405; Musculoskeletal_Complete_Project_Combined (2).pdf: p480,485,486,493; PEDS_Complete_Linear_Word_Sources_2026.pdf: p278; Pain_Management_and_Urinary_System_Combined.pdf: p1,6,7,14"
+methenamine,class-only,nitrofurantoin,linked class entry,P,1,1,RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p32
+methergine,complete,methylergonovine,named on a card,S,1,3,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p112,114,244"
+methimazole,complete,methimazole,dedicated card,R,1,1,PEDS_Complete_Linear_Word_Sources_2026.pdf: p241
+methocarbamol,class-only,baclofen,linked class entry,P,1,2,"Musculoskeletal_Complete_Project_Combined (2).pdf: p403,405"
+methotrexate,partial,methotrexate,dedicated card,P,6,12,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p205,220; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p230; Musculoskeletal_Complete_Project_Combined (2).pdf: p32,367,420,465; PEDS_Complete_Linear_Word_Sources_2026.pdf: p175,176,185; Pain_Management_and_Urinary_System_Combined.pdf: p29; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p76"
+methoxsalen,partial,,compact entry (no card),,1,1,Integumentary_Complete_Linear_Combined.pdf: ptable
+methylcellulose,class-only,bisacodyl,linked class entry,S,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p73
+methyldopa,partial,,compact entry (no card),,3,11,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p59,143; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p6,44,45,46,47; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p178,234,242,280"
+methylergonovine,complete,methylergonovine,dedicated card,S,1,5,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p112,333,339,340,341"
+methylphenidate,complete,methylphenidate,dedicated card,R,1,4,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p241,242,263,416"
+methylprednisolone,class-only,prednisone,linked class entry,S,2,5,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p51,206,302,303; Musculoskeletal_Complete_Project_Combined (2).pdf: p362"
+metoclopramide,complete,metoclopramide,dedicated card,S,6,7,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1552,1627; Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p205; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p230; Musculoskeletal_Complete_Project_Combined (2).pdf: p415; PEDS_Complete_Linear_Word_Sources_2026.pdf: p221; Pain_Management_and_Urinary_System_Combined.pdf: p44"
+metolazone,class-only,hctz,linked class entry,P,3,5,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p182,224,230; Musculoskeletal_Complete_Project_Combined (2).pdf: p405; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p30"
+metoprolol,partial,metoprolol,dedicated card,P,3,38,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p6,17,23,27,32,38,43,46,88,94,95,99…; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p210,227,228,231,234,252; Pain_Management_and_Urinary_System_Combined.pdf: p55"
+metronidazole,partial,,compact entry (no card),,5,6,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2102,2385; Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p27; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p144; PEDS_Complete_Linear_Word_Sources_2026.pdf: p286; Reproductive_Health_Combined_Chapters.pdf: ptable"
+mexiletine,partial,,compact entry (no card),,2,4,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2112; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p98,382,487"
+miconazole,class-only,itraconazole,linked class entry,S,4,4,Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p27; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p144; PEDS_Complete_Linear_Word_Sources_2026.pdf: p293; Reproductive_Health_Combined_Chapters.pdf: ptable
+midazolam,class-only,lorazepam,linked class entry,S,2,3,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1999; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p315,317"
+mifepristone,partial,,compact entry (no card),,1,2,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p333,369"
+milrinone,partial,,compact entry (no card),,1,6,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p183,184,185,196,312,444"
+mineral oil,class-only,bisacodyl,alias of a card,S,3,5,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p32; PEDS_Complete_Linear_Word_Sources_2026.pdf: p69,281,284; PHARM HESI REVIEW (slides PDF): p21"
+minocycline,class-only,tetracycline,linked class entry,R,1,1,PEDS_Complete_Linear_Word_Sources_2026.pdf: p286
+minoxidil,partial,,compact entry (no card),,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p220
+mirabegron,class-only,oxybutynin,linked class entry,P,3,6,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p225; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p32; Pain_Management_and_Urinary_System_Combined.pdf: p49,54,55,56"
+mirtazapine,class-only,trazodone,linked class entry,P,2,6,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p46; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p73,104,184,199,268"
+misoprostol,complete,misoprostol,dedicated card,S,1,4,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p115,142,333,369"
+mometasone,class-only,fluticasone,linked class entry,S,1,3,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p151,328,329"
+montelukast,complete,montelukast,dedicated card,S,3,12,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p45,51,80,135,136,208,270,299,332,333; PEDS_Complete_Linear_Word_Sources_2026.pdf: p208; PHARM HESI REVIEW (slides PDF): p59"
+morphine,partial,morphine,dedicated card,P,8,52,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p114,324; Med_Surg_All_Sources_Linear_Master_2026.pdf: p119,121,243,245,254; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p291,294,295,299,313,318,422,425,426,427,431,445…; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p246,384,404,405; Musculoskeletal_Complete_Project_Combined (2).pdf: p275,439,442,445,452,453,480,487,488,489,490,493…; Pain_Management_and_Urinary_System_Combined.pdf: p1,8,9,10,11,14,15,61,64,67,74,75; Respiratory System Disorders pt 2.pdf: p34; Course review notes: p1"
+motrin,partial,ibuprofen,named on a card,P,4,6,"Musculoskeletal_Complete_Project_Combined (2).pdf: p50,378,469; PEDS_Complete_Linear_Word_Sources_2026.pdf: p185; Pain_Management_and_Urinary_System_Combined.pdf: p33; Course review notes: p1"
+moxifloxacin,class-only,ciprofloxacin,linked class entry,P,2,2,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p80; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p295
+mucomyst,partial,acetylcysteine,named on a card,P,1,2,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p51,289"
+mupirocin,partial,,compact entry (no card),,1,1,PEDS_Complete_Linear_Word_Sources_2026.pdf: p290
+mycophenolate,partial,,compact entry (no card),,1,1,RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p33
+mylanta,complete,antacid,named on a card,S,2,2,Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p32; PHARM HESI REVIEW (slides PDF): p70
+nabumetone,class-only,ibuprofen,linked class entry,P,2,3,"Musculoskeletal_Complete_Project_Combined (2).pdf: p360,472; Pain_Management_and_Urinary_System_Combined.pdf: p36"
+nadolol,class-only,metoprolol,linked class entry,P,4,11,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p320; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p6,77,182,295,427; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p227,228,231,234; Musculoskeletal_Complete_Project_Combined (2).pdf: p415"
+nafcillin,class-only,amoxicillin,linked class entry,P,2,2,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p144; Musculoskeletal_Complete_Project_Combined (2).pdf: p394
+nalbuphine,class-only,morphine,linked class entry,P,3,7,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p115; Musculoskeletal_Complete_Project_Combined (2).pdf: p487,490,491; Pain_Management_and_Urinary_System_Combined.pdf: p8,11,12"
+naloxone,complete,naloxone,dedicated card,S,5,16,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p116,207; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p405; Musculoskeletal_Complete_Project_Combined (2).pdf: p482,490,494,495,496,497; PHARM HESI REVIEW (slides PDF): p64; Pain_Management_and_Urinary_System_Combined.pdf: p3,11,15,16,17,18"
+naltrexone,class-only,naloxone,linked class entry,S,3,8,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p348,401; Musculoskeletal_Complete_Project_Combined (2).pdf: p496,497,498; Pain_Management_and_Urinary_System_Combined.pdf: p17,18,19"
+namenda,complete,memantine,named on a card,S,1,1,Neuro_Complete_Original_Sources_Word_for_Word.docx: p1743
+naproxen,class-only,ibuprofen,linked class entry,P,8,19,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p302; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p224,228,233,236,240,243; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p280; Musculoskeletal_Complete_Project_Combined (2).pdf: p358,420,466,467,472; PEDS_Complete_Linear_Word_Sources_2026.pdf: p185; PHARM HESI REVIEW (slides PDF): p62; Pain_Management_and_Urinary_System_Combined.pdf: p30,31,36; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p36"
+narcan,complete,naloxone,named on a card,S,6,8,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p116,207; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p384,405; Musculoskeletal_Complete_Project_Combined (2).pdf: p494; PHARM HESI REVIEW (slides PDF): p64; Pain_Management_and_Urinary_System_Combined.pdf: p15; Course review notes: p1"
+nardil,complete,phenelzine,named on a card,S,1,2,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p152,243"
+nebivolol,class-only,metoprolol,linked class entry,P,2,2,Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p231; Pain_Management_and_Urinary_System_Combined.pdf: p55
+nefazodone,class-only,trazodone,linked class entry,P,1,1,Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p73
+neomycin,class-only,gentamicin,alias of a card,P,3,5,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p182,183; Musculoskeletal_Complete_Project_Combined (2).pdf: p394,414; Course review notes: p1"
+neostigmine,class-only,pyridostigmine,linked class entry,P,3,6,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1108; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p235,237; Musculoskeletal_Complete_Project_Combined (2).pdf: p412,413,415"
+nesiritide,partial,,compact entry (no card),,1,4,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p312,315,444,447"
+neupogen,partial,filgrastim,named on a card,P,1,1,PHARM HESI REVIEW (slides PDF): p63
+nevirapine,partial,,compact entry (no card),,1,1,PEDS_Complete_Linear_Word_Sources_2026.pdf: p181
+niacin,class-only,atorvastatin,linked class entry,S,1,2,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p368,472"
+nicardipine,class-only,amlodipine,linked class entry,S,1,5,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p33,35,38,409,410"
+nicotine,partial,,compact entry (no card),,7,30,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p351,378; Med_Surg_All_Sources_Linear_Master_2026.pdf: p260; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p106,118,250,258,284,286,338,345,416,417,474,490…; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p267,310,328,329,331,385,413,414; Musculoskeletal_Complete_Project_Combined (2).pdf: p401,451; PEDS_Complete_Linear_Word_Sources_2026.pdf: p13,14,15; Pain_Management_and_Urinary_System_Combined.pdf: p73"
+nifedipine,class-only,amlodipine,linked class entry,S,3,18,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p208,242,341,363; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p33,36,38,60,77,120,261,296,409,411,427,632…; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p346"
+nimodipine,class-only,amlodipine,linked class entry,S,2,2,Neuro_Complete_Original_Sources_Word_for_Word.docx: p1385; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p33
+nirsevimab,partial,rsvmab,named on a card,P,1,1,EXIT EXAM Review Dec 2026 (slides PDF): p43
+nitro-dur,complete,nitroglycerin,named on a card,S,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p402
+nitrofurantoin,partial,nitrofurantoin,dedicated card,P,3,10,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p578,2108; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p10,11,31; Pain_Management_and_Urinary_System_Combined.pdf: p43,45,46,47,83"
+nitroglycerin,complete,nitroglycerin,dedicated card,S,4,56,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p120,195,275,280,282,283,284,285,286,289,290,291…; PHARM HESI REVIEW (slides PDF): p71; ATI Pharmacology report (scores only; no identifiers): p2; Course review notes: p1"
+nitrolingual,complete,nitroglycerin,named on a card,S,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p402
+nitroprusside,partial,,compact entry (no card),,2,9,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p119,244,254; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p47,49,195,312,319,444"
+nitrostat,complete,nitroglycerin,named on a card,S,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p401
+nizatidine,class-only,famotidine,linked class entry,S,1,1,Musculoskeletal_Complete_Project_Combined (2).pdf: p406
+norelgestromin,class-only,coc,linked class entry,S,1,1,Reproductive_Health_Combined_Chapters.pdf: ptable
+norepinephrine,class-only,epinephrine,linked class entry,S,7,39,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p37,715,2145; Med_Surg_All_Sources_Linear_Master_2026.pdf: p141; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p190,303,312,344,345,407,435,444; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p100,129,178,184,198,199,217,218,221,222,225,240…; Musculoskeletal_Complete_Project_Combined (2).pdf: p400,441,481; PEDS_Complete_Linear_Word_Sources_2026.pdf: p274; Pain_Management_and_Urinary_System_Combined.pdf: p2,63"
+nortriptyline,class-only,amitriptyline,alias of a card,P,3,5,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p320; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p72,152,260; PHARM HESI REVIEW (slides PDF): p75"
+norvasc,complete,amlodipine,named on a card,S,1,4,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p8,10,34,410"
+novolin n,partial,nph,named on a card,P,1,1,PEDS_Complete_Linear_Word_Sources_2026.pdf: p246
+novolin r,complete,regular,named on a card,S,1,1,PEDS_Complete_Linear_Word_Sources_2026.pdf: p246
+nystatin,class-only,itraconazole,linked class entry,S,4,5,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p27,174; Med_Surg_All_Sources_Linear_Master_2026.pdf: p331; PEDS_Complete_Linear_Word_Sources_2026.pdf: p293; Reproductive_Health_Combined_Chapters.pdf: ptable"
+ofloxacin,class-only,ciprofloxacin,linked class entry,P,2,2,Med_Surg_All_Sources_Linear_Master_2026.pdf: p205; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p144
+olanzapine,complete,olanzapine,dedicated card,S,2,9,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2327; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p71,186,285,294,295,301,305,306"
+olmesartan,class-only,losartan,linked class entry,S,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p20
+omalizumab,partial,,compact entry (no card),,2,9,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p168,174,301,338,339,341,342,343; PEDS_Complete_Linear_Word_Sources_2026.pdf: p208"
+omeprazole,complete,omeprazole,dedicated card,S,3,4,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2102; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p116,144; PEDS_Complete_Linear_Word_Sources_2026.pdf: p221"
+opicapone,class-only,carbidopa,linked class entry,S,1,2,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1590,1605"
+oxazepam,class-only,lorazepam,linked class entry,S,1,5,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p72,157,199,205,208"
+oxcarbazepine,partial,oxcarbazepine,dedicated card,P,2,27,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1876,1878,1896,1898,1914,2102,2281,2318,2319,2322,2326,2327…; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p187"
+oxybutynin,partial,oxybutynin,dedicated card,P,3,4,"RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p32; PHARM HESI REVIEW (slides PDF): p82; Pain_Management_and_Urinary_System_Combined.pdf: p49,51"
+oxycodone,class-only,morphine,linked class entry,P,3,9,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2448; Musculoskeletal_Complete_Project_Combined (2).pdf: p442,486,487,494; Pain_Management_and_Urinary_System_Combined.pdf: p7,8,15,64"
+oxymetazoline,partial,,compact entry (no card),,1,4,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p59,133,141,208"
+oxytocin,partial,oxytocin,dedicated card,P,2,25,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p37,47,48,87,102,112,116,137,139,142,145,153…; Med_Surg_All_Sources_Linear_Master_2026.pdf: p358,359,360,452"
+ozempic,partial,semaglutide,named on a card,P,1,1,Med_Surg_All_Sources_Linear_Master_2026.pdf: p398
+paclitaxel,class-only,vincristine,linked class entry,P,2,2,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p144; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p249
+paliperidone,class-only,risperidone,linked class entry,P,1,2,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p285,305"
+palivizumab,partial,rsvmab,named on a card,P,2,2,PEDS_Complete_Linear_Word_Sources_2026.pdf: p191; EXIT EXAM Review Dec 2026 (slides PDF): p43
+pamidronate,class-only,alendronate,linked class entry,P,2,3,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p484,486; Musculoskeletal_Complete_Project_Combined (2).pdf: p388"
+pancrelipase,partial,pancrelipase,dedicated card,P,1,1,GI_Linear_Chapter_Sourcebook.pdf: p159
+pancuronium,partial,,compact entry (no card),,1,1,Musculoskeletal_Complete_Project_Combined (2).pdf: p412
+pantoprazole,complete,pantoprazole,named on a card,S,1,1,PHARM HESI REVIEW (slides PDF): p39
+parnate,complete,phenelzine,named on a card,S,1,2,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p152,243"
+paroxetine,class-only,sertraline,linked class entry,S,2,13,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p93; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p73,74,103,152,199,246,247,248,249,252,253,306"
+patiromer,class-only,sps,linked class entry,S,1,1,RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p33
+pegfilgrastim,class-only,filgrastim,linked class entry,P,1,2,"Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p14,38"
+penicillin,class-only,amoxicillin,linked class entry,P,6,19,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p208,220,364; Med_Surg_All_Sources_Linear_Master_2026.pdf: p218,225; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p182,324,325,771; Musculoskeletal_Complete_Project_Combined (2).pdf: p311,394; PEDS_Complete_Linear_Word_Sources_2026.pdf: p173,196,197,290,302,303; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p36,47"
+penicillin g,class-only,amoxicillin,linked class entry,P,3,3,Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p364; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p182; Musculoskeletal_Complete_Project_Combined (2).pdf: p311
+pentazocine,class-only,morphine,linked class entry,P,2,10,"Musculoskeletal_Complete_Project_Combined (2).pdf: p487,490,491,492,494; Pain_Management_and_Urinary_System_Combined.pdf: p8,11,12,13,15"
+pentobarbital,partial,,compact entry (no card),,1,1,Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p234
+pentoxifylline,partial,,compact entry (no card),,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p249
+pepcid,complete,famotidine,named on a card,S,1,1,PEDS_Complete_Linear_Word_Sources_2026.pdf: p221
+perindopril,class-only,enalapril,linked class entry,S,1,3,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p9,314,446"
+perphenazine,class-only,haloperidol,linked class entry,S,1,2,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p71,156"
+phenazopyridine,complete,phenazopyridine,dedicated card,S,3,7,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p146; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p10,32; Pain_Management_and_Urinary_System_Combined.pdf: p57,58,83,87"
+phenelzine,complete,phenelzine,named on a card,S,2,9,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p143,320; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p73,152,227,240,243,244,245"
+phenobarbital,class-only,lorazepam,linked class entry,S,8,45,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1858,1871,1878,1891,1898,1956,2066,2108,2187,2269,2281,2351…; Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p367; Med_Surg_All_Sources_Linear_Master_2026.pdf: p337; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p6,33,46,125,144,159,188; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p211,234,252,263,267,273; Musculoskeletal_Complete_Project_Combined (2).pdf: p460; PEDS_Complete_Linear_Word_Sources_2026.pdf: p270; Pain_Management_and_Urinary_System_Combined.pdf: p24"
+phentolamine,partial,,compact entry (no card),,1,1,Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p227
+phenylephrine,class-only,epinephrine,linked class entry,S,2,6,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2094; Med_Surg_All_Sources_Linear_Master_2026.pdf: p45,59,134,141,308"
+phenytoin,complete,phenytoin,dedicated card,S,9,65,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1858,1870,1876,1878,1890,1896,1898,1956,1959,2057,2061,2062…; Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p367; Med_Surg_All_Sources_Linear_Master_2026.pdf: p141,337; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p77,125,144,159,179,314,446; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p211,234,252,267,273,305,347,348; Musculoskeletal_Complete_Project_Combined (2).pdf: p460,476,486; PEDS_Complete_Linear_Word_Sources_2026.pdf: p154,269,270,305; Pain_Management_and_Urinary_System_Combined.pdf: p7,24,40; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p36"
+physostigmine,partial,,compact entry (no card),,1,1,Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p235
+phytonadione,partial,vitk,named on a card,P,1,2,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p347,348"
+pilocarpine,partial,pilocarpine,named on a card,P,1,1,Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p235
+pitavastatin,class-only,atorvastatin,alias of a card,S,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p368
+pitocin,partial,oxytocin,named on a card,P,1,5,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p112,116,139,244,333"
+polyethylene,complete,peg,named on a card,S,1,1,PHARM HESI REVIEW (slides PDF): p45
+polyethylene glycol,duplicate/alias,peg,search alias,S,1,1,PHARM HESI REVIEW (slides PDF): p45
+polystyrene,complete,sps,named on a card,S,1,1,PEDS_Complete_Linear_Word_Sources_2026.pdf: p193
+potassium chloride,partial,kcl,dedicated card,P,2,3,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p203,204; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p183"
+potassium citrate,partial,,compact entry (no card),,1,1,RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p32
+pradaxa,partial,dabigatran,named on a card,P,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p145
+pramipexole,class-only,carbidopa,linked class entry,S,2,2,Neuro_Complete_Original_Sources_Word_for_Word.docx: p1588; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p305
+prasugrel,class-only,aspirin,linked class entry,P,1,4,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p152,154,155,156"
+pravastatin,class-only,atorvastatin,alias of a card,S,2,6,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p303,368,435,472,473; Musculoskeletal_Complete_Project_Combined (2).pdf: p417"
+prazosin,class-only,tamsulosin,linked class entry,R,2,5,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p39,40,42,120; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p228"
+prednisolone,class-only,prednisone,linked class entry,S,1,1,Neuro_Complete_Original_Sources_Word_for_Word.docx: p2112
+prednisone,complete,prednisone,named on a card,S,6,20,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p540; Med_Surg_All_Sources_Linear_Master_2026.pdf: p43,51,142,171,173,206,327; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p224,228,233; Musculoskeletal_Complete_Project_Combined (2).pdf: p361,373; PEDS_Complete_Linear_Word_Sources_2026.pdf: p175,176,209,232; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p64,72,75"
+pregabalin,complete,pregabalin,dedicated card,S,4,29,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1871,1878,1891,1898,1915,2212,2386,2389,2397,2400,2407,2408…; Musculoskeletal_Complete_Project_Combined (2).pdf: p400,441,485; PHARM HESI REVIEW (slides PDF): p67,69; Pain_Management_and_Urinary_System_Combined.pdf: p6,63"
+prepidil,complete,dinoprostone,named on a card,S,1,2,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p117,369"
+prilosec,complete,omeprazole,named on a card,S,3,3,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p9; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p248; PEDS_Complete_Linear_Word_Sources_2026.pdf: p221
+primidone,partial,,compact entry (no card),,1,7,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1858,1878,1898,2281,2351,2485,2529"
+prinivil,complete,lisinopril,named on a card,S,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p9
+proair,complete,albuterol,named on a card,S,3,3,Med_Surg_All_Sources_Linear_Master_2026.pdf: p317; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p223; PEDS_Complete_Linear_Word_Sources_2026.pdf: p209
+probenecid,class-only,allopurinol,linked class entry,P,3,11,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p210; Musculoskeletal_Complete_Project_Combined (2).pdf: p383,384,418,419,420,464,477; Pain_Management_and_Urinary_System_Combined.pdf: p28,41,47"
+procainamide,partial,,compact entry (no card),,3,15,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p87,88,89,98,326,377,378,379,382,483,484,486…; Musculoskeletal_Complete_Project_Combined (2).pdf: p414; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p36"
+prochlorperazine,class-only,ondansetron,linked class entry,P,2,3,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p146; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p87,377"
+progesterone,class-only,coc,linked class entry,S,1,14,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p5,6,20,23,24,34,58,66,87,146,155,217…"
+promethazine,class-only,ondansetron,linked class entry,P,2,3,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p116; Med_Surg_All_Sources_Linear_Master_2026.pdf: p57,146"
+propafenone,partial,,compact entry (no card),,1,12,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p6,92,93,94,98,144,182,360,361,382,480,487"
+propranolol,class-only,metoprolol,linked class entry,P,4,33,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p320; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p6,42,46,48,77,83,88,94,99,144,182,295…; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p198,199,210,227,228,232,234,252,262,285,291,346; Musculoskeletal_Complete_Project_Combined (2).pdf: p415"
+propylthiouracil,partial,ptu,named on a card,P,2,2,PEDS_Complete_Linear_Word_Sources_2026.pdf: p241; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p36
+proscar,complete,finasteride,named on a card,S,1,1,Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p248
+protamine,partial,protamine,named on a card,P,2,2,Med_Surg_All_Sources_Linear_Master_2026.pdf: p250; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p130
+protamine sulfate,partial,protamine,dedicated card,P,2,2,Med_Surg_All_Sources_Linear_Master_2026.pdf: p250; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p130
+protonix,complete,pantoprazole,named on a card,S,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p132
+proventil,complete,albuterol,named on a card,S,3,3,Med_Surg_All_Sources_Linear_Master_2026.pdf: p317; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p223; Respiratory System Disorders pt 2.pdf: p57
+prozac,complete,fluoxetine,named on a card,S,1,6,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p74,103,131,149,152,248"
+pseudoephedrine,partial,,compact entry (no card),,3,10,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p30; Med_Surg_All_Sources_Linear_Master_2026.pdf: p45,59,141,142,308; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p227,253,264,310"
+psyllium,class-only,bisacodyl,linked class entry,S,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p143
+pyrazinamide,complete,pyrazinamide,dedicated card,S,1,3,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p102,204,209"
+pyridium,complete,phenazopyridine,named on a card,S,1,1,Pain_Management_and_Urinary_System_Combined.pdf: p83
+pyridostigmine,partial,pyridostigmine,dedicated card,P,3,6,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p848,1109; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p235; Musculoskeletal_Complete_Project_Combined (2).pdf: p412,413,415"
+pyridoxine,partial,,compact entry (no card),,5,6,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1657; Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p204,205; Med_Surg_All_Sources_Linear_Master_2026.pdf: p510; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p467; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p249"
+quetiapine,class-only,olanzapine,linked class entry,S,1,6,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p286,294,295,301,305,306"
+quinapril,class-only,enalapril,linked class entry,S,1,3,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p9,314,446"
+quinidine,historical,,compact entry (no card),,4,11,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2112,2385; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p87,98,144,182,377,382,484; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p295; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p47"
+racemic epinephrine,class-only,epinephrine,linked class entry,S,1,1,EXIT EXAM Review Dec 2026 (slides PDF): p29
+radioactive iodine,class-only,methimazole,linked class entry,R,1,1,PEDS_Complete_Linear_Word_Sources_2026.pdf: p241
+raloxifene,class-only,alendronate,linked class entry,P,1,2,"Musculoskeletal_Complete_Project_Combined (2).pdf: p388,389"
+ramelteon,class-only,zolpidem,linked class entry,S,1,3,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p320,323,326"
+ramipril,class-only,enalapril,alias of a card,S,2,8,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p10,32,236,239,243,314,446; PHARM HESI REVIEW (slides PDF): p5"
+ranitidine,historical,famotidine,linked class entry,S,2,2,PEDS_Complete_Linear_Word_Sources_2026.pdf: p221; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p36
+ranolazine,class-only,nitroglycerin,linked class entry,S,2,5,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p182,361,391,392; Musculoskeletal_Complete_Project_Combined (2).pdf: p417"
+rasagiline,class-only,carbidopa,linked class entry,S,1,3,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1587,1602,1605"
+reglan,complete,metoclopramide,named on a card,S,2,2,Med_Surg_All_Sources_Linear_Master_2026.pdf: p311; PEDS_Complete_Linear_Word_Sources_2026.pdf: p221
+regular insulin,complete,regular,dedicated card,S,4,5,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p394,400; PEDS_Complete_Linear_Word_Sources_2026.pdf: p246; PHARM HESI REVIEW (slides PDF): p48; Course review notes: p1"
+reteplase,partial,,compact entry (no card),,1,5,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p149,150,163,294,426"
+rho(d) immune globulin,complete,rhogam,dedicated card,S,1,6,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p156,216,220,368,370,374"
+rhogam,complete,rhogam,named on a card,S,1,6,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p156,220,224,318,349,370"
+rifampin,complete,rifampin,dedicated card,S,8,36,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2108,2269,2281; Med_Surg_All_Sources_Linear_Master_2026.pdf: p51,102,190,204,209,210,303,337; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p6,10,17,23,33,76,94,125,144,159,182,188; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p210,211,234,305,319,326; Musculoskeletal_Complete_Project_Combined (2).pdf: p394,420,486; PEDS_Complete_Linear_Word_Sources_2026.pdf: p261; PHARM HESI REVIEW (slides PDF): p76; Pain_Management_and_Urinary_System_Combined.pdf: p7,83"
+riluzole,partial,,compact entry (no card),,1,1,Neuro_Complete_Original_Sources_Word_for_Word.docx: p655
+risedronate,class-only,alendronate,linked class entry,P,1,1,Musculoskeletal_Complete_Project_Combined (2).pdf: p388
+risperdal,partial,risperidone,named on a card,P,1,1,Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p317
+risperidone,partial,risperidone,dedicated card,P,1,8,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p72,186,286,294,295,301,305,306"
+ritonavir,partial,,compact entry (no card),,5,8,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p341; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p91,93,144,158; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p267; PEDS_Complete_Linear_Word_Sources_2026.pdf: p181; Pain_Management_and_Urinary_System_Combined.pdf: p54"
+rituximab,partial,,compact entry (no card),,4,5,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p557; Musculoskeletal_Complete_Project_Combined (2).pdf: p367; PEDS_Complete_Linear_Word_Sources_2026.pdf: p185; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p49,76"
+rivaroxaban,class-only,apixaban,linked class entry,R,1,5,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p121,123,124,163,481"
+rivastigmine,class-only,donepezil,linked class entry,S,1,9,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p997,1673,1716,1721,1724,1726,1727,1728,1733"
+rocuronium,partial,,compact entry (no card),,1,2,"Musculoskeletal_Complete_Project_Combined (2).pdf: p412,413"
+romiplostim,partial,,compact entry (no card),,1,1,Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p49
+ropinirole,class-only,carbidopa,linked class entry,S,3,3,Neuro_Complete_Original_Sources_Word_for_Word.docx: p1588; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p144; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p305
+rosuvastatin,class-only,atorvastatin,alias of a card,S,1,4,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p303,368,435,472"
+rubella vaccine,duplicate/alias,mmr,search alias,P,1,1,EXIT EXAM Review Dec 2026 (slides PDF): p35
+sacubitril,class-only,enalapril,linked class entry,S,1,8,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p170,171,172,173,174,175,176,196"
+safinamide,class-only,carbidopa,linked class entry,S,1,3,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1587,1602,1605"
+salicylic,complete,salicylic,named on a card,S,1,1,PHARM HESI REVIEW (slides PDF): p54
+salicylic acid,complete,salicylic,named on a card,S,2,2,PHARM HESI REVIEW (slides PDF): p54; Integumentary_Complete_Linear_Combined.pdf: ptable
+salmeterol,complete,salmeterol,dedicated card,S,3,14,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p51,68,80,206,259,264,269,292,315,316,318,329; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p225; PHARM HESI REVIEW (slides PDF): p19"
+sargramostim,class-only,filgrastim,linked class entry,P,1,1,Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p38
+selegiline,class-only,carbidopa,linked class entry,S,2,7,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p848,1587,1602,1605; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p240,243,249"
+senna,class-only,bisacodyl,linked class entry,S,1,1,Musculoskeletal_Complete_Project_Combined (2).pdf: p405
+serevent,complete,salmeterol,named on a card,S,3,3,Med_Surg_All_Sources_Linear_Master_2026.pdf: p318; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p225; Respiratory System Disorders pt 2.pdf: p57
+sertraline,complete,sertraline,dedicated card,S,3,13,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p989,1197; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p145; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p73,74,149,152,199,243,247,249,252,253"
+sevelamer,partial,,compact entry (no card),,1,1,RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p33
+sildenafil,partial,sildenafil,dedicated card,P,2,4,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p285,407,417; PHARM HESI REVIEW (slides PDF): p71"
+silodosin,class-only,tamsulosin,linked class entry,R,1,1,Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p228
+simvastatin,class-only,atorvastatin,alias of a card,S,2,8,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p38,145,303,368,435,472,473; Musculoskeletal_Complete_Project_Combined (2).pdf: p417"
+singulair,complete,montelukast,named on a card,S,3,3,Med_Surg_All_Sources_Linear_Master_2026.pdf: p299; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p249; PEDS_Complete_Linear_Word_Sources_2026.pdf: p208
+sodium bicarbonate,duplicate/alias,antacid,alias of a card,S,6,8,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1769; Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p32; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p66,288,420; Musculoskeletal_Complete_Project_Combined (2).pdf: p464; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p33; Pain_Management_and_Urinary_System_Combined.pdf: p28"
+sodium chloride,partial,,compact entry (no card),,6,11,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p333,344; Med_Surg_All_Sources_Linear_Master_2026.pdf: p308; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p66,184,218,225; Musculoskeletal_Complete_Project_Combined (2).pdf: p514; PEDS_Complete_Linear_Word_Sources_2026.pdf: p204; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p4,5"
+sodium zirconium cyclosilicate,class-only,sps,linked class entry,S,1,1,RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p33
+solifenacin,class-only,oxybutynin,linked class entry,P,1,3,"Pain_Management_and_Urinary_System_Combined.pdf: p49,52,54"
+sotalol,class-only,metoprolol,linked class entry,P,2,12,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p80,81,82,83,99,374,382,484,487; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p228,232,295"
+spironolactone,partial,spironolactone,dedicated card,P,4,28,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p18,23,28,29,32,60,176,182,196,207,208,236…; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p30; PHARM HESI REVIEW (slides PDF): p35,36; Pain_Management_and_Urinary_System_Combined.pdf: p47"
+statins,complete,atorvastatin,named on a card,S,4,16,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p295,300,360,361,366,367,368,369,391,392,426,432…; Musculoskeletal_Complete_Project_Combined (2).pdf: p519; PHARM HESI REVIEW (slides PDF): p72; Course review notes: p1"
+streptokinase,historical,,compact entry (no card),,2,8,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1388; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p252,263,265,294,295,426,427"
+streptomycin,class-only,gentamicin,alias of a card,P,2,3,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p102,204; Musculoskeletal_Complete_Project_Combined (2).pdf: p414"
+succinylcholine,class-only,dantrolene,linked class entry,S,3,6,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1740; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p89,182,379; Musculoskeletal_Complete_Project_Combined (2).pdf: p412,413"
+sucralfate,complete,sucralfate,dedicated card,S,2,2,Neuro_Complete_Original_Sources_Word_for_Word.docx: p2108; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p144
+sulfamethoxazole,duplicate/alias,smxtmp,alias of a card,P,2,3,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p578; PEDS_Complete_Linear_Word_Sources_2026.pdf: p286,304"
+sulfasalazine,class-only,mesalamine,linked class entry,P,3,4,"Musculoskeletal_Complete_Project_Combined (2).pdf: p32,365; PEDS_Complete_Linear_Word_Sources_2026.pdf: p185; GI_Linear_Chapter_Sourcebook.pdf: p57"
+surfactant,partial,,compact entry (no card),,1,1,EXIT EXAM Review Dec 2026 (slides PDF): p39
+synthroid,complete,levothyroxine,named on a card,S,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p477
+tacrolimus,duplicate/alias,cyclosporine,alias of a card,P,3,3,PEDS_Complete_Linear_Word_Sources_2026.pdf: p283; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p33; GI_Linear_Chapter_Sourcebook.pdf: p177
+tadalafil,class-only,sildenafil,linked class entry,P,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p407
+tamoxifen,partial,,compact entry (no card),,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p145
+tamsulosin,complete,tamsulosin,dedicated card,R,3,3,Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p228; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p32; PHARM HESI REVIEW (slides PDF): p77
+tapazole,complete,methimazole,named on a card,R,1,1,PEDS_Complete_Linear_Word_Sources_2026.pdf: p241
+tapentadol,class-only,morphine,linked class entry,P,2,4,"Musculoskeletal_Complete_Project_Combined (2).pdf: p481,486; Pain_Management_and_Urinary_System_Combined.pdf: p2,7"
+tegretol,complete,carbamazepine,named on a card,S,3,5,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2161,2162,2329; PEDS_Complete_Linear_Word_Sources_2026.pdf: p269; PHARM HESI REVIEW (slides PDF): p80"
+telmisartan,class-only,losartan,linked class entry,S,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p20
+temazepam,class-only,lorazepam,linked class entry,S,2,4,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p313,445; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p314,317"
+tenecteplase,partial,,compact entry (no card),,1,4,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p149,150,294,426"
+terazosin,class-only,tamsulosin,linked class entry,R,3,5,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p39,41,42; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p228; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p32"
+terbinafine,class-only,itraconazole,linked class entry,S,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p144
+terbutaline,class-only,albuterol,linked class entry,S,3,6,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p208,209,341; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p6; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p226,234"
+terconazole,class-only,itraconazole,linked class entry,S,1,1,Reproductive_Health_Combined_Chapters.pdf: ptable
+teriparatide,class-only,alendronate,linked class entry,P,1,2,"Musculoskeletal_Complete_Project_Combined (2).pdf: p388,389"
+testosterone,partial,,compact entry (no card),,3,3,Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p407; Musculoskeletal_Complete_Project_Combined (2).pdf: p65; Reproductive_Health_Combined_Chapters.pdf: ptable
+tetracycline,complete,tetracycline,alias of a card,R,6,8,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p30; Med_Surg_All_Sources_Linear_Master_2026.pdf: p108,218; Musculoskeletal_Complete_Project_Combined (2).pdf: p414,433; PEDS_Complete_Linear_Word_Sources_2026.pdf: p286; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p12; ATI Pharmacology report (scores only; no identifiers): p2"
+theophylline,complete,theophylline,dedicated card,S,6,20,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p848,2108,2112; Med_Surg_All_Sources_Linear_Master_2026.pdf: p51,80,205,209,210,259,264,269,296; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p77,85,376; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p310,413; Musculoskeletal_Complete_Project_Combined (2).pdf: p423,424; PHARM HESI REVIEW (slides PDF): p81"
+thiamine,partial,,compact entry (no card),,2,6,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p202,204; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p337,340,347,348"
+thioridazine,class-only,haloperidol,linked class entry,S,1,5,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p71,156,285,295,306"
+thiothixene,class-only,haloperidol,linked class entry,S,1,3,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p71,156,285"
+tiagabine,partial,,compact entry (no card),,2,6,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1871,1878,1891,1898,1916; Musculoskeletal_Complete_Project_Combined (2).pdf: p406"
+ticagrelor,class-only,aspirin,linked class entry,P,1,4,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p156,157,158,159"
+ticlopidine,historical,aspirin,linked class entry,P,2,4,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1326,1420; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p295,427"
+timolol,partial,timolol,named on a card,P,3,7,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p6,77; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p227,228,232,234; Musculoskeletal_Complete_Project_Combined (2).pdf: p415"
+tioconazole,class-only,itraconazole,linked class entry,S,1,1,Reproductive_Health_Combined_Chapters.pdf: ptable
+tiotropium,complete,tiotropium,dedicated card,S,2,6,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p293,320,321,323,324; PHARM HESI REVIEW (slides PDF): p19"
+tizanidine,class-only,baclofen,linked class entry,P,1,3,"Musculoskeletal_Complete_Project_Combined (2).pdf: p400,403,406"
+tobramycin,class-only,gentamicin,alias of a card,P,2,4,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p182,223,228; Musculoskeletal_Complete_Project_Combined (2).pdf: p414"
+tolterodine,class-only,oxybutynin,alias of a card,P,4,6,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p145; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p32; PHARM HESI REVIEW (slides PDF): p82; Pain_Management_and_Urinary_System_Combined.pdf: p50,52,54"
+tolvaptan,partial,,compact entry (no card),,1,2,"RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p22,23"
+topiramate,class-only,valproate,linked class entry,S,2,28,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1863,1874,1878,1883,1894,1898,1917,2102,2451,2452,2453,2455…; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p221"
+toprol-xl,partial,metoprolol,named on a card,P,2,2,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p176; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p231
+toradol,complete,ketorolac,named on a card,S,3,3,Neuro_Complete_Original_Sources_Word_for_Word.docx: p2162; PHARM HESI REVIEW (slides PDF): p53; Course review notes: p1
+torsemide,class-only,furosemide,alias of a card,P,4,8,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2453; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p182,188,219,220,221; Musculoskeletal_Complete_Project_Combined (2).pdf: p415; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p30"
+tramadol,class-only,morphine,linked class entry,P,4,14,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p10,145; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p241,246,273,275; Musculoskeletal_Complete_Project_Combined (2).pdf: p378,400,481,482,486; Pain_Management_and_Urinary_System_Combined.pdf: p2,3,7"
+trandolapril,class-only,enalapril,linked class entry,S,1,3,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p10,314,446"
+transdermal patch,complete,fentanyl,named on a card,S,2,2,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p405; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p240
+tranylcypromine,class-only,phenelzine,linked class entry,S,2,9,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p143,320; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p73,152,227,240,243,244,245"
+trazodone,partial,trazodone,dedicated card,P,3,15,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p992; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p46,70,144; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p73,74,103,131,152,184,256,269,270,271,275"
+tretinoin,class-only,isotretinoin,linked class entry,S,2,2,PEDS_Complete_Linear_Word_Sources_2026.pdf: p286; Integumentary_Complete_Linear_Combined.pdf: ptable
+trexall,partial,methotrexate,named on a card,P,1,1,PEDS_Complete_Linear_Word_Sources_2026.pdf: p185
+triamcinolone,class-only,prednisone,linked class entry,S,2,2,Med_Surg_All_Sources_Linear_Master_2026.pdf: p151; Integumentary_Complete_Linear_Combined.pdf: ptable
+triamterene,class-only,spironolactone,alias of a card,P,1,12,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p18,23,28,29,32,176,183,207,236,241,243,244"
+triazolam,class-only,lorazepam,linked class entry,S,1,2,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p314,317"
+trihexyphenidyl,class-only,benztropine,linked class entry,S,2,5,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p848,1739; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p78,263,291"
+trimethoprim,duplicate/alias,smxtmp,alias of a card,P,4,11,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p578; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p18,23,28,32,80,176,183; PEDS_Complete_Linear_Word_Sources_2026.pdf: p286,304; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p31"
+trimethoprim-sulfamethoxazole,duplicate/alias,smxtmp,search alias,P,2,2,Neuro_Complete_Original_Sources_Word_for_Word.docx: p578; PEDS_Complete_Linear_Word_Sources_2026.pdf: p286
+tums,complete,antacid,named on a card,S,1,1,PHARM HESI REVIEW (slides PDF): p70
+tylenol,complete,acetaminophen,named on a card,S,7,11,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p33; Med_Surg_All_Sources_Linear_Master_2026.pdf: p85; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p104; Musculoskeletal_Complete_Project_Combined (2).pdf: p275,378,442,457; PEDS_Complete_Linear_Word_Sources_2026.pdf: p173; Pain_Management_and_Urinary_System_Combined.pdf: p21,64; Course review notes: p1"
+urokinase,partial,,compact entry (no card),,2,3,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1388; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p294,426"
+valacyclovir,class-only,acyclovir,linked class entry,P,2,2,Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p206; Musculoskeletal_Complete_Project_Combined (2).pdf: p419
+valbenazine,partial,,compact entry (no card),,1,1,Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p293
+valium,complete,diazepam,named on a card,S,4,6,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2026; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p208,324,402; PEDS_Complete_Linear_Word_Sources_2026.pdf: p270; PHARM HESI REVIEW (slides PDF): p84"
+valproate,complete,valproate,dedicated card,S,3,7,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1863,1883,1918; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p145; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p184,186,187"
+valproic,complete,valproate,named on a card,S,5,38,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1870,1874,1878,1890,1894,1898,1956,2112,2187,2254,2263,2268…; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p210,263,285; Musculoskeletal_Complete_Project_Combined (2).pdf: p465,476; PEDS_Complete_Linear_Word_Sources_2026.pdf: p269; Pain_Management_and_Urinary_System_Combined.pdf: p29,40"
+valproic acid,complete,valproate,dedicated card,S,5,37,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1870,1874,1878,1890,1894,1898,1956,2112,2187,2254,2263,2268…; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p210,263,285; Musculoskeletal_Complete_Project_Combined (2).pdf: p465,476; PEDS_Complete_Linear_Word_Sources_2026.pdf: p269; Pain_Management_and_Urinary_System_Combined.pdf: p29,40"
+valsartan,class-only,losartan,linked class entry,S,1,11,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p20,32,170,171,172,173,174,175,176,196,349"
+vancomycin,complete,vancomycin,dedicated card,R,4,5,"Musculoskeletal_Complete_Project_Combined (2).pdf: p394,412; PHARM HESI REVIEW (slides PDF): p51; Course review notes: p1; EXIT EXAM Review Dec 2026 (slides PDF): p97"
+vardenafil,class-only,sildenafil,linked class entry,P,1,1,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p407
+varicella,complete,varicella,named on a card,R,3,7,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p265,269; PEDS_Complete_Linear_Word_Sources_2026.pdf: p181,261,299,300; ATI Pharmacology report (scores only; no identifiers): p2"
+varicella vaccine,complete,varicella,alias of a card,R,1,1,ATI Pharmacology report (scores only; no identifiers): p2
+vasopressin,partial,,compact entry (no card),,3,5,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p447,448; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p190,207; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p57"
+vasotec,complete,enalapril,named on a card,S,1,3,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p8,34,410"
+vecuronium,partial,,compact entry (no card),,1,2,"Musculoskeletal_Complete_Project_Combined (2).pdf: p412,413"
+venlafaxine,partial,venlafaxine,dedicated card,P,1,10,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p73,74,103,131,152,198,199,253,255,256"
+ventolin,complete,albuterol,named on a card,S,3,3,Med_Surg_All_Sources_Linear_Master_2026.pdf: p317; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p223; PEDS_Complete_Linear_Word_Sources_2026.pdf: p209
+verapamil,class-only,diltiazem,linked class entry,S,5,34,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2187,2351; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p6,29,33,34,36,38,46,77,83,84,88,91…; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p211; Musculoskeletal_Complete_Project_Combined (2).pdf: p417,486; Pain_Management_and_Urinary_System_Combined.pdf: p7"
+viagra,partial,sildenafil,named on a card,P,2,2,Med_Surg_All_Sources_Linear_Master_2026.pdf: p145; Course review notes: p1
+vibegron,class-only,oxybutynin,linked class entry,P,1,1,RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p32
+vigabatrin,partial,,compact entry (no card),,1,4,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1864,1878,1884,1898"
+vilazodone,class-only,sertraline,linked class entry,S,1,5,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p184,250,271,272,273"
+vinblastine,class-only,vincristine,linked class entry,P,2,2,Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p118; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p72
+vincristine,partial,vincristine,dedicated card,P,2,4,"PEDS_Complete_Linear_Word_Sources_2026.pdf: p175,176; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p72,75"
+vitamin d,partial,,compact entry (no card),,5,24,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p182; Med_Surg_All_Sources_Linear_Master_2026.pdf: p497,498; Musculoskeletal_Complete_Project_Combined (2).pdf: p65,154,230,269,271,285,297,386,387,390,391,511…; PEDS_Complete_Linear_Word_Sources_2026.pdf: p76; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p5,24,25,33"
+vitamin k,partial,vitk,named on a card,P,5,18,"Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p180,348,373; Med_Surg_All_Sources_Linear_Master_2026.pdf: p250; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p140,141,142,144,163,167,254,266,372,481,488,826; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p396; PEDS_Complete_Linear_Word_Sources_2026.pdf: p204"
+voriconazole,class-only,itraconazole,linked class entry,S,3,5,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p2102; Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p341; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p124,145,158"
+vortioxetine,class-only,sertraline,linked class entry,S,1,6,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p184,250,273,274,275,276"
+warfarin,complete,warfarin,dedicated card,S,9,58,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1329,1417,2102,2187,2385; Maternal_Health_Linear_Chapter_Sources_Updated.pdf: p305,307; Med_Surg_All_Sources_Linear_Master_2026.pdf: p120,209,250,303,526; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p76,94,124,125,127,128,132,135,136,140,141,142…; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p253,273,275; Musculoskeletal_Complete_Project_Combined (2).pdf: p313,361,465,476,486; RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf: p31; PHARM HESI REVIEW (slides PDF): p50; Pain_Management_and_Urinary_System_Combined.pdf: p7,29,40"
+wellbutrin,complete,bupropion,named on a card,S,1,4,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p74,104,152,265"
+zafirlukast,class-only,montelukast,linked class entry,S,3,7,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p45,80,208,270,299; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p145; PEDS_Complete_Linear_Word_Sources_2026.pdf: p208"
+zaleplon,class-only,zolpidem,linked class entry,S,1,6,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p320,321,322,324,325,326"
+zestril,complete,lisinopril,named on a card,S,3,3,Med_Surg_All_Sources_Linear_Master_2026.pdf: p144; Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p9; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p212
+zidovudine,partial,,compact entry (no card),,2,2,PEDS_Complete_Linear_Word_Sources_2026.pdf: p181; Blood_and_Lymph_Complete_Linear_Source_Packet.pdf: p36
+ziprasidone,class-only,risperidone,linked class entry,P,2,8,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p80,91,93; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p286,294,295,305,306"
+zocor,complete,atorvastatin,named on a card,S,2,6,"Cardiovascular_System_Part_2_COMPLETE_Linear.pdf: p9,20,303,435,472; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p249"
+zoledronic,class-only,alendronate,search alias → compact,P,2,3,"Musculoskeletal_Complete_Project_Combined (2).pdf: p387,441; Pain_Management_and_Urinary_System_Combined.pdf: p63"
+zoledronic acid,class-only,alendronate,linked class entry,P,2,3,"Musculoskeletal_Complete_Project_Combined (2).pdf: p387,441; Pain_Management_and_Urinary_System_Combined.pdf: p63"
+zoloft,complete,sertraline,named on a card,S,1,4,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p74,149,152,249"
+zolpidem,complete,zolpidem,dedicated card,S,2,7,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p320,321,322,324,325,326; PHARM HESI REVIEW (slides PDF): p87"
+zonisamide,class-only,valproate,linked class entry,S,1,20,"Neuro_Complete_Original_Sources_Word_for_Word.docx: p1870,1874,1878,1890,1894,1898,1919,2535,2536,2538,2542,2543…"
+zyloprim,partial,allopurinol,named on a card,P,2,3,"Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p249; Musculoskeletal_Complete_Project_Combined (2).pdf: p54,421"
+zyprexa,complete,olanzapine,named on a card,S,2,3,"Med_Surg_All_Sources_Linear_Master_2026.pdf: p144; Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf: p247,255"

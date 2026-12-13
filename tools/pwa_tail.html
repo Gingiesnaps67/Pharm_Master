@@ -1,0 +1,12 @@
+<script>
+// Installing from Safari is manual on iPhone: Share → Add to Home Screen.
+// This service worker makes the app usable offline once hosted over HTTPS and opened online once.
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js", { scope: "./" })
+      .catch(err => console.warn("Offline installation is unavailable:", err));
+  });
+}
+</script>
+</body>
+</html>

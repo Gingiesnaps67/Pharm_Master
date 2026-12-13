@@ -15,7 +15,7 @@ with sync_playwright() as pw:
   ok('Nick progress migrated: days/minutes/games kept', s['days']==o['days'] and s['mins']==o['mins'] and s['games']==o['games'] and s['schema']==2)
   ok('pre-v2 copy stored', pg.evaluate('!!localStorage.getItem("pharm-master-v1-pre-v2")'))
   ok('html lang=en', pg.evaluate('document.documentElement.lang')=='en')
-  ok('five nav areas', pg.locator('.nav a').count()==5)
+  ok('six nav areas (Labs added in 2.4)', pg.locator('.nav a').count()==6)
   # search from home
   pg.fill('#hq','coumadin'); ok('home search finds warfarin', pg.locator('#hqres a[href="#library/warfarin"]').count()==1)
   pg.keyboard.press('Enter'); pg.wait_for_selector('.steps'); ok('enter opens drug lesson', pg.evaluate('location.hash')=='#library/warfarin')

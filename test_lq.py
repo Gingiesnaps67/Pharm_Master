@@ -101,7 +101,7 @@ with sync_playwright() as pw:
   for i in range(70): answer(pg,'#mkz',False)
   if pg.locator('#mkz [data-act=submit]').count(): pg.click('#mkz [data-act=submit]')
   # possible confirm step
-  for sel in ['#doSub']:
+  for sel in ['#doSub','#mkz [data-act=confirm]']:
     if pg.locator(sel).count(): pg.click(sel)
   pg.wait_for_timeout(300)
   ok('mock: attempt stored, previous attempts kept', pg.evaluate('S.lq.mock.length')==before+1, pg.inner_text('#mkz')[:200])
@@ -110,7 +110,7 @@ with sync_playwright() as pw:
   # weak areas & quick reviews
   pg.goto(U+'#review/weak'); ok('weak areas table lists topics', pg.locator('[aria-label="Performance by topic"] tbody tr').count()>=10)
   pg.click('#view [data-qr="10"]'); pg.wait_for_selector('#wkz .q'); ok('10-min quick review = 12 items', 'of 12' in pg.inner_text('#wkz').lower())
-  ok('quick pool skips mastered items', pg.evaluate('(()=>{const q=LQ_Q[0];S.qs[q.id]={att:3,cor:3,first:true,last:Date.now()};delete S.missed[q.id];return !quickPool(24).includes(q)})()'))
+  ok('quick pool skips mastered items', pg.evaluate('(()=>{const q=LQ_Q[0];S.qs[q.id]={att:3,cor:3,first:true,last:Date.now()};return !quickPool(24).includes(q)})()'))
   pg.goto(U+'#progress'); ok('Progress page shows MY PHARM WEAK AREAS', 'pharm weak areas' in pg.inner_text('#view').lower())
   # drug pages
   pg.goto(U+'#library/lisinopril'); pg.wait_for_selector('.steps'); ok('drug page shows instructor emphasis box', pg.locator('.ie-box').count()==1 and 'HESI clinical judgment' in pg.inner_text('.ie-box'))
@@ -118,7 +118,7 @@ with sync_playwright() as pw:
     pg.goto(U+'#library/'+d); pg.wait_for_selector('.steps'); ok(f'new drug page {d} renders', pg.locator('.drughead h1').count()==1 and 'Something went wrong' not in pg.inner_text('#view'))
   # reports
   pg.goto(U+'#review/acc'); ok('accuracy report lists all discrepancies', pg.locator('#rvz .updbox').count()==pg.evaluate('LQ_DISC.length'))
-  pg.goto(U+'#review/audit'); ok('audit table covers all sources', pg.locator('[aria-label="Coverage audit table"] tbody tr').count()==pg.evaluate('LQ_AUDIT.length'))
+  pg.goto(U+'#review/audit'); ok('audit table covers PDF + lecture', pg.locator('[aria-label="Coverage audit table"] tbody tr').count()==pg.evaluate('LQ_AUDIT.length'))
   # layout
   for k in ['', 'ace','labs','inh','ins','thy','herb','games','mock','weak','audit','acc']:
     pg.goto(U+'#review'+('/'+k if k else '')); pg.wait_for_timeout(50)
