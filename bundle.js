@@ -449,7 +449,7 @@ const DRUGS = [
  exam:"Levothyroxine: morning, empty stomach, lifelong; watch for hyperthyroid signs.",aid:"Levo 'Levels up' metabolism — too much feels like hyperthyroid.",
  src:["MS","Hypothyroid interventions; myxedema coma"],v:"S"},
 
-{id:"ptu",g:"Propylthiouracil / methimazole",b:"PTU / Tapazole",cls:"Antithyroid agents",sys:["endo","peds"],p:2,
+{id:"ptu",g:"Propylthiouracil (PTU)",b:"PTU",cls:"Antithyroid agents",sys:["endo","peds"],p:2,
  moa:"Block thyroid hormone synthesis.",chain:["Blocks hormone synthesis","Less T3/T4","Hyperthyroid symptoms ease"],
  ind:"Hyperthyroidism (Graves disease); preparation for thyroidectomy",out:"Improvement often within 2 weeks; remission may take 1–2 years",
  ae:"Rash, GI upset",sae:"Agranulocytosis†; hepatotoxicity (PTU)†; hypothyroidism",ci:"",ix:"Warfarin†",mon:"CBC†, LFTs†, thyroid levels",
@@ -788,7 +788,7 @@ const DRUGS = [
  exam:"Weekly dosing errors are deadly.",aid:"",src:["PEDS","ALL protocol (weekly methotrexate)"],v:"P"},
 
 /* ───────── GASTROINTESTINAL ───────── */
-{id:"omeprazole",g:"Omeprazole / pantoprazole",b:"Prilosec / Protonix",cls:"Proton pump inhibitor (PPI)",sys:["gi"],p:1,
+{id:"omeprazole",g:"Omeprazole",b:"Prilosec",cls:"Proton pump inhibitor (PPI)",sys:["gi"],p:1,
  moa:"Blocks the stomach's acid pump, stopping hydrochloric acid formation.",chain:["H⁺/K⁺ pump blocked","Acid production stops","Ulcer/esophagitis heals"],
  ind:"Severe GERD, PUD, H. pylori (combination), NSAID ulcers",out:"Symptom relief, healed mucosa",ae:"Diarrhea, headache, fatigue",
  sae:"Fractures, hypomagnesemia, vitamin B12 deficiency, C. diff infection",ci:"",ix:"Clopidogrel, warfarin, phenytoin, benzodiazepines",mon:"Mg²⁺ with long-term use",
@@ -2435,6 +2435,711 @@ const LQ_FOLLOW = [ // statement/order, needs follow-up?, why
   ["Client on gentamicin reports ringing in ears", true, "Ototoxicity."],
   ["Client on apixaban scheduled for a spinal tap", true, "Spinal/epidural hematoma risk (boxed warning)."]
 ];
+
+/* ================= PHARM MASTER 2.3 — data additions =================
+   New dedicated profiles (ATI focus + review-deck gaps), remaining review-deck safety corrections,
+   references. All new drug facts checked against the references listed in REFS (accessed 2026-11-22). */
+Object.assign(REFS, {
+  cdcVarPink: { t: "CDC Pink Book, Ch. 22 Varicella — contraindications and precautions", u: "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-22-varicella.html" },
+  cdcVarRec: { t: "CDC — Varicella vaccine recommendations (HCP)", u: "https://www.cdc.gov/vaccines/vpd/varicella/hcp/recommendations.html" },
+  fdaCodeine: { t: "FDA Drug Safety Communication (Jan 11, 2018) — prescription opioid cough/cold products limited to adults 18+", u: "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-requires-labeling-changes-prescription-opioid-cough-and-cold" },
+  itraLabel: { t: "Sporanox (itraconazole) capsules prescribing information, 2024 — boxed CHF warning; capsules and solution not interchangeable", u: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/020083s070lbl.pdf" },
+  ketoLabel: { t: "Ketorolac tromethamine prescribing information (Drugs.com) — contraindicated in labor & delivery; caution in nursing women; ≤5 days total", u: "https://www.drugs.com/pro/ketorolac.html" },
+  ketoLact: { t: "LactMed via Drugs.com — Ketorolac use while breastfeeding (low milk levels with usual oral doses)", u: "https://www.drugs.com/breastfeeding/ketorolac.html" },
+  cochraneTx: { t: "Cochrane CD007539 — pre-transfusion medication does not reduce allergic/febrile non-hemolytic reactions", u: "https://www.cochrane.org/evidence/CD007539_pre-transfusion-drugs-preventing-side-effects-blood-transfusions" },
+  uspstfCx: { t: "USPSTF — Cervical cancer screening recommendation (interval-based, not annual)", u: "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/cervical-cancer-screening" },
+  naloxLabel: { t: "Naloxone HCl injection prescribing information (Pfizer) — repeat dosing; duration shorter than many opioids", u: "https://labeling.pfizer.com/showlabeling.aspx?id=4542" },
+  elsevierWP: { t: "Elsevier — Scientific Evidence for Elsevier HESI PN Exams (2023 white paper), Table 1", u: "https://evolve.elsevier.com/education/wp-content/uploads/sites/2/2023/10/23-NHPlholl-0400-HESI_PN_2023_White_Paper_HR.pdf" },
+  ncsbn26: { t: "NCSBN — 2026 NCLEX-PN Test Plan (effective April 2026)", u: "https://www.ncsbn.org/public-files/2026_pn_test-plan.pdf" }
+});
+SRC.ATI = "ATI Pharmacology report (Nov 22, 2026) — topic list only";
+
+/* ---- dedicated profiles ---- */
+DRUGS.push(
+  LQD("enalapril", "Enalapril", "Vasotec (IV form: enalaprilat)", "ACE inhibitor (-pril)", ["cardio"], 1, {
+    moa: "Blocks angiotensin-converting enzyme → less angiotensin II (vessels relax) and less aldosterone; bradykinin builds up.",
+    chain: ["Less angiotensin II and aldosterone", "Vasodilation; less sodium and water retention", "Lower BP; less heart-failure strain"],
+    ind: "Hypertension; heart failure; asymptomatic left-ventricular dysfunction", out: "BP at goal; fewer heart-failure symptoms",
+    ae: "Dry nonproductive cough, dizziness/orthostatic hypotension (first dose), headache", sae: "Angioedema (face, lips, tongue, airway) — can occur after years of use; hyperkalemia; acute kidney injury; fetal toxicity",
+    ci: "History of ACE-inhibitor angioedema; pregnancy (boxed warning: stop when pregnancy is detected); use with aliskiren in diabetes",
+    ix: "Potassium supplements, salt substitutes, potassium-sparing diuretics → hyperkalemia; NSAIDs → less effect + kidney risk; diuretics → first-dose hypotension; lithium levels rise",
+    mon: "BP (incl. orthostatic), K⁺, creatinine/BUN, swelling of face/lips/tongue, cough",
+    nur: "Check BP and the ordered hold parameter before each dose; check K⁺ and creatinine trends; first dose at bedtime / fall precautions, especially with diuretics or volume depletion.",
+    teach: "Rise slowly; no potassium salt substitutes unless prescribed; report swelling of face/lips/tongue or trouble breathing immediately (emergency); report persistent dry cough; report pregnancy; don't stop abruptly without the prescriber.",
+    anti: "", exam: "Cough = annoying, report. Swollen tongue/lips = airway emergency: stop the drug, call for help, stay with the client.",
+    aid: "-PRIL = 'PRILL' cough and K⁺ up; enalapril 'E for Edema of the face — emergency'.", src: ["LQ", "PDF pp. 2–9 (ACE inhibitors)"], v: "S",
+    ie: "ATI focus topic: cough vs angioedema, hyperkalemia, BP, renal function, pregnancy.", iesrc: "ATI topic 11 · PDF pp. 2–9", fu: "Facial/tongue swelling or stridor; K⁺ above range; SBP below parameter; rising creatinine with low urine output", cj: "Two answers often look right: 'hold and report cough' vs 'stop drug and call rapid response for lip swelling' — airway always wins."
+  }),
+  LQD("varicella", "Varicella vaccine (live)", "Varivax; MMRV: ProQuad", "Live attenuated viral vaccine", ["infect", "peds"], 1, {
+    moa: "Live weakened varicella-zoster virus stimulates immunity without causing typical chickenpox in an immunocompetent person.",
+    chain: ["Live attenuated virus replicates briefly", "Antibody and cell-mediated immunity develop", "Protection against chickenpox"],
+    ind: "Children 12 months and older, and susceptible adolescents/adults without evidence of immunity (2 doses)", out: "Immunity — no varicella after exposure",
+    ae: "Injection-site soreness/redness, fever, mild varicella-like rash", sae: "Anaphylaxis (rare); disseminated vaccine-strain infection in an immunocompromised person",
+    ci: "Severe allergic reaction to a component or a prior dose; pregnancy (or planning pregnancy — avoid pregnancy for 1 month after); significant immunosuppression (leukemia, lymphoma, generalized malignancy, immunodeficiency, immunosuppressive therapy); family history of congenital/hereditary immunodeficiency unless the recipient's immunity is verified",
+    ix: "Antibody-containing blood products (wait 3–11 months); acyclovir/famciclovir/valacyclovir within 24 h before (avoid for 14 days after if possible); salicylates — avoid for 6 weeks after (Reye syndrome concern)",
+    mon: "Screen before giving: pregnancy, immune status and medications, allergies, recent blood products, acute illness; observe for allergic reaction after",
+    nur: "Screen for contraindications before administering; give subcutaneously per product label; document lot and VIS given. Low-dose steroids are not a contraindication — use the CDC/Pink Book guidance and ask the provider when unsure.",
+    teach: "Avoid pregnancy for 1 month; avoid aspirin/salicylates for 6 weeks; a mild rash can occur — if a rash develops, avoid contact with immunocompromised people and pregnant people without immunity until it crusts.",
+    anti: "", exam: "LIVE vaccine → not in pregnancy, not in severe immunosuppression.", aid: "Live = 'Leave out the Immunosuppressed and the Very pregnant'.", src: null, v: "R",
+    ie: "ATI focus topic: live-vaccine contraindications.", iesrc: "ATI topic 1 · CDC Pink Book Ch. 22", fu: "Pregnancy reported at screening; chemotherapy/high-dose immunosuppressive therapy; anaphylaxis to a prior dose", cj: "Precaution ≠ contraindication: recent blood products and acute moderate illness delay the vaccine; pregnancy and severe immunosuppression rule it out."
+  }),
+  LQD("tetracycline", "Tetracycline (and doxycycline)", "Sumycin (doxycycline: Vibramycin, Doryx)", "Tetracycline antibiotic", ["infect"], 2, {
+    moa: "Binds the bacterial 30S ribosome and stops protein synthesis (bacteriostatic).",
+    chain: ["Bacterial protein synthesis blocked", "Bacteria stop multiplying", "Infection controlled (acne, Lyme, chlamydia, etc.)"],
+    ind: "Acne, rickettsial infections, Lyme disease (doxycycline), chlamydia, some respiratory infections", out: "Infection resolves",
+    ae: "Nausea, diarrhea, photosensitivity (sunburn easily), esophageal irritation", sae: "C. difficile diarrhea; tooth discoloration/enamel effects in young children and with fetal exposure; intracranial hypertension; severe skin reactions",
+    ci: "Allergy to tetracyclines; generally avoided in pregnancy and in children under 8 for non-urgent uses (doxycycline is used short-term for some serious infections, e.g., rickettsial disease, per guidelines)",
+    ix: "Calcium, magnesium, aluminum, iron, zinc (dairy, antacids, supplements) bind tetracycline and reduce absorption — separate per product label; warfarin effect may increase. (Per CDC contraceptive guidance, only rifampin/rifabutin among antibiotics clearly reduce combined hormonal contraceptive effect.)",
+    mon: "Infection response, diarrhea, skin after sun exposure",
+    nur: "Check the specific product's food guidance: tetracycline is best taken on an empty stomach with water; doxycycline can be taken with food if GI upset (but still separate from cation supplements). Give with a full glass of water and keep upright to prevent esophageal irritation.",
+    teach: "Use sunscreen/protective clothing; take with a full glass of water and don't lie down for 30 minutes; separate from dairy, antacids, iron and calcium as the label directs; finish the course; report severe diarrhea.",
+    anti: "", exam: "Tetracycline + milk/antacid/iron = less absorbed. Teeth + sun + upright.", aid: "TETRA-cycline: Teeth, Esophagus, Tan (sun), Remove dairy/antacids.", src: null, v: "R",
+    ie: "ATI focus topic: photosensitivity, formulation-specific food and cation separation, pregnancy/age considerations.", iesrc: "ATI topic 16", fu: "Severe watery diarrhea; severe headache with vision changes; blistering rash", cj: "Food rules differ by drug: don't apply the tetracycline empty-stomach rule to every drug in the class."
+  }),
+  LQD("diphenhydramine", "Diphenhydramine", "Benadryl", "First-generation antihistamine (H1 blocker)", ["blood", "resp"], 2, {
+    moa: "Blocks histamine H1 receptors; also strongly anticholinergic and sedating.",
+    chain: ["H1 receptors blocked", "Less itching, hives, rhinorrhea", "Relief of mild allergic symptoms"],
+    ind: "Mild allergic reactions (itching, hives), motion sickness, short-term insomnia; adjunct (not replacement) after epinephrine in anaphylaxis", out: "Itching/hives subside",
+    ae: "Drowsiness, dry mouth, urinary retention, constipation, blurred vision", sae: "Confusion/falls in older adults; paradoxical excitation in children; respiratory depression in overdose",
+    ci: "Neonates; use caution with narrow-angle glaucoma, urinary retention/BPH, older adults (Beers list)",
+    ix: "Additive sedation with opioids, benzodiazepines, alcohol; additive anticholinergic effects",
+    mon: "Sedation, fall risk, urinary retention, effect on itching/hives",
+    nur: "Before giving for a 'reaction', assess airway/breathing/circulation — if anaphylaxis is suspected, epinephrine is the first-line drug, not diphenhydramine. Fall precautions after a dose.",
+    teach: "Avoid driving and alcohol; may cause dry mouth and trouble urinating; older adults are at higher risk for confusion.",
+    anti: "", exam: "Antihistamine = symptom relief only. Stridor, wheeze, hypotension → epinephrine IM per protocol.", aid: "Benadryl 'dries and drowses'.", src: ["LQ", "PDF p. 18"], v: "S",
+    ie: "Transfusion slide: diphenhydramine before transfusion only when prescribed (history of reactions).", iesrc: "PDF p. 18", fu: "Stridor, wheezing, hypotension (anaphylaxis); new confusion in an older adult", cj: "In a reaction question, the nurse stops the cause and assesses airway before giving an antihistamine."
+  })
+);
+
+/* ---- remaining review-deck corrections (2.3) ---- */
+LQ_DISC.push(
+  { t: "Diphenhydramine before every transfusion", o: "Diphenhydramine may be given before a blood transfusion to prevent allergic reactions… Administer 30 minutes before transfusion, if prescribed.", s: "PDF p. 18", w: "Premedication is ordered for specific patients (e.g., prior allergic reactions); evidence does not show it prevents reactions, and it can mask early signs.", v: "Give premedication only when ordered. It is not routine prevention. Still monitor closely (first 15 minutes), and for any suspected reaction: stop, keep the line open with normal saline, notify.", r: ["cochraneTx"], c: "Diphenhydramine profile + transfusion questions say 'if ordered'; no scored item treats premedication as routine." },
+  { t: "Opioid cough products and children", o: "Do not use in children <12 years old (risk of respiratory depression).", s: "PDF p. 25", w: "Since 2018, FDA labeling limits prescription codeine/hydrocodone cough and cold products to adults 18 and older.", v: "Prescription opioid cough/cold products: adults 18+ only. Codeine for pain in children under 12 is also contraindicated. Dextromethorphan alone is not an opioid and has its own age labeling.", r: ["fdaCodeine"], c: "Codeine profile updated; questions use 'under 18' for prescription opioid cough products." },
+  { t: "Codeine and breastfeeding", o: "Codeine can cause… trouble breastfeeding, or limpness in breastfed infants.", s: "PDF p. 23", w: "Kept — this is accurate and important (ultra-rapid metabolizers).", v: "Breastfeeding is not recommended during codeine use; infants can develop sedation and breathing problems.", r: ["fdaCodeine"], c: "Kept as written; added to the codeine profile." },
+  { t: "Loop diuretics and sodium", o: "Loop diuretic side effects: hypernatremia, hypokalemia, dizziness/dehydration.", s: "PDF p. 29 (diuretics table, image slide)", w: "Loop diuretics usually lower sodium (hyponatremia) along with K⁺, Mg²⁺ and Ca²⁺; high sodium can happen with severe free-water loss but is not the expected pattern.", v: "Loop diuretics: watch K⁺, Na⁺, Mg²⁺ (often LOW), volume depletion, orthostasis, ototoxicity (rapid IV / high dose).", r: [], c: "Scored items never use 'hypernatremia' as the expected loop effect." },
+  { t: "Potassium-sparing diuretics", o: "Side effects: hypo/hyperkalemia… Do not use with sulfonamides.", s: "PDF p. 29", w: "The key danger is HYPERkalemia, especially with ACE inhibitors/ARBs, potassium supplements or kidney disease. The sulfonamide line could not be verified for this class.", v: "Spironolactone, eplerenone, triamterene, amiloride → monitor K⁺ (risk HIGH), avoid potassium supplements/salt substitutes unless ordered. Sulfonamide statement: Needs review — not used in scored items.", r: [], c: "Class entries for triamterene, amiloride and eplerenone link to the spironolactone card." },
+  { t: "Potassium-rich foods with every diuretic", o: "Diuretic teaching to eat potassium-rich foods (course notes).", s: "PDF pp. 29–31", w: "Only appropriate for potassium-WASTING diuretics, and only when kidney function and the ordered diet allow.", v: "Loop/thiazide: potassium foods may be encouraged if ordered. K-sparing or CKD: avoid extra potassium unless prescribed.", r: [], c: "ATI furosemide micro-lesson teaches the context." },
+  { t: "Itraconazole absorption", o: "Take itraconazole with food for better absorption and avoid antacids.", s: "PDF p. 50", w: "True for capsules, but the capsules and oral solution are not interchangeable; acid suppressants reduce capsule absorption. The label carries a boxed warning for heart failure.", v: "Capsules: after a full meal; separate antacids ≥2 h. Oral solution: different instructions (empty stomach). Boxed warning: don't use for onychomycosis with heart failure; report edema/dyspnea; serious CYP3A4 interactions.", r: ["itraLabel"], c: "Itraconazole profile updated with formulation and boxed warning." },
+  { t: "'IM gentamicin' infused over 30 minutes", o: "IM Gentamicin… Administer over 30 minutes to prevent phlebitis at the injection site.", s: "PDF p. 51", w: "A 30-minute infusion describes IV administration; an IM injection is not infused. Peak/trough targets depend on the dosing strategy (traditional vs extended-interval).", v: "IV gentamicin is commonly infused over about 30–60 minutes per the order/pharmacy; draw levels at the times ordered. 'Do not mix with nephrotoxic drugs' means use together increases risk and needs monitoring — not an absolute ban.", r: [], c: "Gentamicin items specify IV route and 'per the ordered dosing strategy'." },
+  { t: "Ketorolac and breastfeeding (resolved)", o: "Do not give while breastfeeding.", s: "PDF p. 53", w: "Labels differ by manufacturer/formulation: some list nursing as a contraindication, current generic labeling says to exercise caution; LactMed reports low milk levels with usual oral doses.", v: "Follow the specific product label and prescriber. What is firm on every label: contraindicated in labor and delivery; total therapy ≤5 days; kidney/GI bleeding risk.", r: ["ketoLabel", "ketoLact"], c: "Changed from 'Needs review' to 'product-specific'. No scored item asks for a breastfeeding rule." },
+  { t: "Lactulose effectiveness", o: "Monitor ammonia levels to evaluate the effectiveness in hepatic encephalopathy.", s: "PDF p. 57", w: "Ammonia levels correlate poorly with symptoms; response is judged mainly by mental status and stool pattern.", v: "Best evidence of effect: improved mental status (orientation, less asterixis) with the targeted soft stools (often 2–3/day per order). Watch for dehydration/hypokalemia from excessive diarrhea.", r: [], c: "Lactulose evaluation items key on mental status, not an ammonia number." },
+  { t: "Filgrastim and infection risk", o: "Assess for fever… as Neupogen can increase the risk of infection despite increased WBC counts.", s: "PDF p. 63", w: "Filgrastim lowers infection risk by raising neutrophils; it does not cause infection. Fever in a neutropenic patient is still an emergency.", v: "Expected: bone pain. Report: fever (possible neutropenic infection), left-upper-quadrant/shoulder pain (splenic rupture), dyspnea.", r: [], c: "Filgrastim emphasis updated." },
+  { t: "Naloxone trigger and follow-up", o: "Naloxone is administered if there are signs of opioid overdose (e.g., RR <10, cyanosis).", s: "PDF p. 64", w: "No single respiratory rate is the trigger — decide on responsiveness, breathing quality, SpO₂ and the protocol. Support ventilation; naloxone can wear off before the opioid.", v: "Stimulate, support breathing (bag-valve-mask/oxygen), give naloxone per protocol, call for help, monitor for recurrent respiratory depression and withdrawal; repeat doses may be needed.", r: ["naloxLabel"], c: "Naloxone items use the whole picture, not 'RR <10' alone." },
+  { t: "Annual Pap test during hormone therapy", o: "Recommend a yearly mammogram and Pap smear during therapy.", s: "PDF p. 66", w: "Cervical screening intervals are set by age/test (e.g., every 3 or 5 years), not 'yearly because of HRT'; mammography intervals are individualized.", v: "Hormone therapy: individualized risk review (VTE, stroke, breast and endometrial cancer); follow current screening guidelines for Pap/HPV and mammography.", r: ["uspstfCx"], c: "Estrogen profile teaching updated." }
+);
+(() => {
+  const set = (id, k, v) => { if (DRUG_PRE[id]) DRUG_PRE[id][k] = v; };
+  const DRUG_PRE = Object.fromEntries(DRUGS.map(d => [d.id, d]));
+  set("itraconazole", "teach", "Capsules: take after a full meal, swallow whole; keep antacids at least 2 hours apart. The oral solution has different instructions — the two forms are not interchangeable. Report swelling, shortness of breath (heart failure — boxed warning), dark urine or yellow skin.");
+  set("itraconazole", "sae", "Heart failure (boxed warning); hepatotoxicity; dangerous CYP3A4 interactions (boxed warning)");
+  set("codeine", "ci", "Children and adolescents under 18 for prescription opioid cough/cold products (FDA 2018); respiratory depression; breastfeeding not recommended");
+  set("estrogen", "teach", "Report leg pain/swelling, chest pain, sudden vision or speech changes, abnormal vaginal bleeding, breast lumps. Screening (Pap/HPV, mammogram) follows current guidelines for age and history — not automatically yearly.");
+  set("filgrastim", "ie", "Expected bone pain; check CBC/ANC; fever is still urgent (neutropenic infection); LUQ or shoulder pain → splenic rupture.");
+  set("ketorolac", "flag", "");
+  set("ketorolac", "ci", "Labor and delivery; active GI bleeding; advanced kidney disease or volume depletion; before CABG; bleeding risk; total course >5 days. Breastfeeding: labels differ by product — follow the specific label/prescriber.");
+})();
+
+/* ---- review-deck & ATI-list adjudication (coverage aliases) ----
+   term → [cardId, status, note]. status: complete | partial | class-only | duplicate/alias | historical */
+const COVER_ALIAS = {
+  "amikacin": ["gentamicin", "class-only", "Aminoglycoside — same ototoxicity/nephrotoxicity monitoring; levels per its own order."],
+  "tobramycin": ["gentamicin", "class-only", "Aminoglycoside (IV, inhaled, ophthalmic forms) — monitoring per formulation."],
+  "streptomycin": ["gentamicin", "class-only", "Aminoglycoside used in some TB regimens; ototoxicity (vestibular)."],
+  "neomycin": ["gentamicin", "class-only", "Aminoglycoside used orally/topically (poorly absorbed orally); still ototoxic/nephrotoxic if absorbed."],
+  "amiloride": ["spironolactone", "class-only", "Potassium-sparing diuretic (ENaC blocker) — hyperkalemia risk."],
+  "triamterene": ["spironolactone", "class-only", "Potassium-sparing diuretic, often combined with HCTZ — hyperkalemia risk."],
+  "eplerenone": ["spironolactone", "class-only", "Aldosterone antagonist — less gynecomastia than spironolactone; hyperkalemia risk."],
+  "bumetanide": ["furosemide", "class-only", "Loop diuretic — much more potent per mg than furosemide; same electrolyte/volume monitoring."],
+  "torsemide": ["furosemide", "class-only", "Loop diuretic — longer acting; same monitoring."],
+  "chlorthalidone": ["hctz", "class-only", "Thiazide-like diuretic — longer acting; hypokalemia, hyperuricemia."],
+  "indapamide": ["hctz", "class-only", "Thiazide-like diuretic."],
+  "benazepril": ["enalapril", "class-only", "ACE inhibitor (-pril)."],
+  "captopril": ["enalapril", "class-only", "ACE inhibitor — shorter acting; taken on an empty stomach per label."],
+  "ramipril": ["enalapril", "class-only", "ACE inhibitor (-pril)."],
+  "enalapril": ["enalapril", "complete", "Dedicated profile added in 2.3 (ATI focus)."],
+  "fluvastatin": ["atorvastatin", "class-only", "Statin."], "lovastatin": ["atorvastatin", "class-only", "Statin — take with evening meal per label; grapefruit interaction."],
+  "pitavastatin": ["atorvastatin", "class-only", "Statin."], "pravastatin": ["atorvastatin", "class-only", "Statin — fewer CYP3A4 interactions."],
+  "rosuvastatin": ["atorvastatin", "class-only", "Statin."], "simvastatin": ["atorvastatin", "class-only", "Statin — grapefruit and CYP3A4 interactions; myopathy risk."],
+  "atorvastatin": ["atorvastatin", "complete", "Class card."],
+  "insulin aspart": ["lispro", "class-only", "Rapid-acting insulin (NovoLog) — taught in the Insulin Lab chart and mixing gate."],
+  "insulin glulisine": ["lispro", "class-only", "Rapid-acting insulin (Apidra)."],
+  "insulin detemir": ["glargine", "historical", "Levemir — discontinued in the U.S. (end of 2024); recognition only."],
+  "imipramine": ["amitriptyline", "class-only", "Tricyclic antidepressant — anticholinergic effects; overdose cardiotoxicity."],
+  "nortriptyline": ["amitriptyline", "class-only", "Tricyclic antidepressant."],
+  "flavoxate": ["oxybutynin", "class-only", "Urinary antispasmodic — anticholinergic effects."],
+  "tolterodine": ["oxybutynin", "class-only", "Antimuscarinic for overactive bladder — dry mouth, retention."],
+  "meloxicam": ["ibuprofen", "class-only", "NSAID — GI bleeding, kidney, CV risk."],
+  "indomethacin": ["ibuprofen", "class-only", "NSAID — also used for acute gout; GI/CNS effects."],
+  "febuxostat": ["allopurinol", "class-only", "Xanthine oxidase inhibitor — boxed CV-death warning; flares when starting."],
+  "mineral oil": ["bisacodyl", "class-only", "Lubricant laxative — aspiration risk; don't take with fat-soluble vitamins long-term."],
+  "hydrogen peroxide": ["carbamide", "class-only", "Ear cerumen softener — not with perforated eardrum or ear tubes."],
+  "chlorpheniramine": ["diphenhydramine", "class-only", "First-generation antihistamine — sedation, anticholinergic."],
+  "diphenhydramine": ["diphenhydramine", "complete", "Dedicated profile added in 2.3."],
+  "levofloxacin": ["ciprofloxacin", "class-only", "Fluoroquinolone — tendon rupture, QT, dysglycemia, separate from cations."],
+  "esomeprazole": ["pantoprazole", "duplicate/alias", "PPI listed on the pantoprazole card."],
+  "peg 3350 with electrolytes": ["peg", "complete", "Bowel prep card."],
+  "coal tar": ["salicylic", "duplicate/alias", "Listed on the keratolytics card."],
+  "calcium carbonate": ["antacid", "duplicate/alias", "Listed on the antacids card."],
+  "sodium bicarbonate": ["antacid", "duplicate/alias", "Listed on the antacids card."],
+  "dextromethorphan": ["codeine", "partial", "Covered with the codeine combination product; plain dextromethorphan is non-opioid."],
+  "fluticasone/salmeterol": ["advair", "complete", "Dedicated card."],
+  "varicella vaccine": ["varicella", "complete", "Dedicated profile added in 2.3 (ATI focus)."],
+  "tetracycline": ["tetracycline", "complete", "Dedicated profile added in 2.3 (ATI focus)."]
+};
+
+/* ================= 2.3 — compact entries for screening-CSV terms without a dedicated card =================
+   term → [card, sys, class, distinction, status?]
+   card: "" = no class card (compact entry only) · "=id" = this term IS that card · "~id" = alias/component of that card · "id" = linked class card
+   Distinctions are standard drug-reference facts (not verified line-by-line against course text) — verify with your drug guide. */
+const COMPACT = {
+  "acetazolamide": ["", "uri", "Carbonic anhydrase inhibitor diuretic", "Glaucoma, altitude sickness, some seizures; hypokalemia and metabolic acidosis; sulfonamide — check allergy."],
+  "adalimumab": ["", "msk", "TNF-alpha inhibitor (biologic, SubQ)", "Serious infections and TB reactivation — TB test before starting; no live vaccines; report fever."],
+  "adenosine": ["", "cardio", "Antiarrhythmic (IV push for SVT)", "Very short half-life: rapid IV push followed by a fast saline flush; brief asystole, flushing or chest pressure expected; continuous ECG."],
+  "alfuzosin": ["tamsulosin", "uri", "Alpha-1 blocker (BPH)", "Same orthostatic precautions as tamsulosin; take after the same meal daily; extended-release — don't crush."],
+  "alprazolam": ["lorazepam", "psych", "Benzodiazepine (short-acting)", "Anxiety/panic; CNS and respiratory depression with opioids or alcohol; taper — abrupt stop can cause withdrawal seizures; flumazenil reverses."],
+  "alteplase": ["", "blood", "Thrombolytic (tPA)", "Ischemic stroke or MI within strict time windows after bleeding is ruled out; main risk is bleeding — neuro checks, BP limits, avoid punctures."],
+  "aminophylline": ["theophylline", "resp", "Methylxanthine bronchodilator (IV theophylline salt)", "Narrow therapeutic range — tachycardia, nausea, seizures signal toxicity; same interactions as theophylline."],
+  "amiodarone": ["", "cardio", "Class III antiarrhythmic", "Bradycardia, hypotension, QT prolongation; long-term lung, thyroid and liver toxicity; photosensitivity; raises digoxin and warfarin levels."],
+  "amphetamine": ["methylphenidate", "psych", "CNS stimulant (ADHD)", "Give early in the day (insomnia); monitor BP, HR, appetite and growth in children; controlled substance."],
+  "ampicillin": ["amoxicillin", "infect", "Aminopenicillin", "Ask about penicillin allergy; rash and diarrhea (C. diff); watch for anaphylaxis with early doses."],
+  "anastrozole": ["", "onc", "Aromatase inhibitor", "Postmenopausal breast cancer; lowers estrogen → bone loss, joint pain, hot flashes; bone density monitoring."],
+  "argatroban": ["heparin", "blood", "Direct thrombin inhibitor (IV)", "Used when heparin can't be (HIT); monitored by aPTT; bleeding risk; no specific reversal agent."],
+  "aripiprazole": ["risperidone", "psych", "Second-generation antipsychotic", "Less weight gain and sedation than many; akathisia common; metabolic monitoring; watch for NMS."],
+  "atenolol": ["metoprolol", "cardio", "Cardioselective beta-1 blocker", "Pulse and BP before dosing; kidney-cleared — dose adjusted in kidney disease; don't stop abruptly."],
+  "atropine": ["", "cardio", "Anticholinergic (antimuscarinic)", "Raises heart rate in symptomatic bradycardia; reverses cholinergic crisis; dry mouth, urinary retention, tachycardia, blurred vision."],
+  "azithromycin": ["", "infect", "Macrolide antibiotic", "QT prolongation; GI upset; don't take at the same time as aluminum/magnesium antacids; finish the course."],
+  "bacitracin": ["", "integ", "Topical antibiotic ointment", "Minor skin wounds only; contact dermatitis possible."],
+  "benzonatate": ["", "resp", "Non-opioid antitussive", "Swallow capsules whole — chewing numbs the mouth and throat (choking); keep away from children (overdose can be fatal)."],
+  "beta blockers": ["metoprolol", "cardio", "Beta-adrenergic blockers (class)", "Apical pulse and BP before dosing; nonselective agents (propranolol) can cause bronchospasm and mask hypoglycemia; never stop abruptly. See ATI topic: diabetes + beta blockers."],
+  "betamethasone": ["prednisone", "mat", "Corticosteroid (antenatal IM; topical)", "Given IM to the mother when preterm birth is likely (generally 24–34 weeks) to speed fetal lung maturity; maternal glucose may rise."],
+  "bisoprolol": ["metoprolol", "cardio", "Cardioselective beta-1 blocker (HF, HTN)", "Pulse and BP before dose; watch for HF symptoms when starting or increasing."],
+  "bleomycin": ["vincristine", "onc", "Antitumor antibiotic", "Pulmonary toxicity (fibrosis) is the key risk — monitor breath sounds and lung function; fever and chills with infusion."],
+  "budesonide": ["fluticasone", "resp", "Corticosteroid (inhaled, nasal; oral for Crohn disease)", "Rinse mouth after inhaled use (thrush); controller — not a rescue drug."],
+  "buprenorphine": ["morphine", "pain", "Partial opioid agonist (OUD, pain)", "Can precipitate withdrawal if started too soon after full agonists; respiratory depression with benzodiazepines/alcohol; sublingual — let it dissolve, don't swallow."],
+  "butorphanol": ["morphine", "pain", "Mixed opioid agonist-antagonist", "Can precipitate withdrawal in opioid-dependent clients; sedation; ceiling effect on respiratory depression."],
+  "calcitonin": ["alendronate", "msk", "Calcitonin (nasal spray, injection)", "Lowers calcium — watch for hypocalcemia; alternate nostrils; nasal irritation."],
+  "calcitriol": ["", "uri", "Active vitamin D (CKD, hypocalcemia)", "Monitor calcium and phosphorus; hypercalcemia signs: nausea, constipation, confusion."],
+  "calcium acetate": ["", "uri", "Phosphate binder", "Take with meals to bind dietary phosphate (CKD); monitor calcium and phosphorus; constipation."],
+  "candesartan": ["losartan", "cardio", "ARB", "Like losartan: hyperkalemia, hypotension, contraindicated in pregnancy; no ACE-inhibitor cough."],
+  "carbidopa": ["~carbidopa", "neuro", "Component of carbidopa-levodopa", "Carbidopa blocks levodopa breakdown outside the brain, so more reaches the brain with less nausea."],
+  "carboprost": ["methylergonovine", "mat", "Prostaglandin F2α (postpartum hemorrhage)", "IM; avoid or use caution in asthma (bronchospasm); diarrhea and fever common."],
+  "carvedilol": ["metoprolol", "cardio", "Nonselective beta blocker + alpha-1 blocker (HF)", "Take with food; orthostatic hypotension; pulse/BP checks; can mask hypoglycemia; bronchospasm caution."],
+  "ceftriaxone": ["cephalexin", "infect", "Third-generation cephalosporin (IV/IM)", "Check penicillin/cephalosporin allergy; not given with calcium-containing IV solutions in neonates; C. diff."],
+  "celecoxib": ["ibuprofen", "pain", "COX-2 selective NSAID", "Less GI bleeding than nonselective NSAIDs but MI/stroke risk; sulfonamide — check allergy; kidney effects."],
+  "chlordiazepoxide": ["lorazepam", "psych", "Benzodiazepine (long-acting)", "Used for alcohol withdrawal; sedation and fall risk; respiratory depression with alcohol or opioids."],
+  "chlorpromazine": ["haloperidol", "psych", "First-generation (phenothiazine) antipsychotic", "Sedation, orthostatic hypotension, anticholinergic effects, EPS; photosensitivity; NMS."],
+  "cimetidine": ["famotidine", "gi", "H2-receptor antagonist", "Many CYP interactions (warfarin, phenytoin, theophylline); confusion in older adults; gynecomastia."],
+  "cinacalcet": ["", "endo", "Calcimimetic", "Lowers PTH and calcium (secondary hyperparathyroidism in CKD) — watch for hypocalcemia (tingling, spasms); take with food."],
+  "cisplatin": ["vincristine", "onc", "Platinum antineoplastic", "Nephrotoxic (aggressive hydration), ototoxic, severe nausea/vomiting (premedicate), neuropathy, low magnesium."],
+  "citalopram": ["sertraline", "psych", "SSRI", "Dose-related QT prolongation; serotonin syndrome with other serotonergic drugs; weeks to full effect; suicide-risk monitoring."],
+  "clarithromycin": ["", "infect", "Macrolide antibiotic", "Strong CYP3A4 inhibitor (raises statins, carbamazepine and others); QT; part of H. pylori regimens."],
+  "clindamycin": ["", "infect", "Lincosamide antibiotic", "High C. diff risk — report frequent watery stools; take capsules with a full glass of water."],
+  "clomipramine": ["amitriptyline", "psych", "Tricyclic antidepressant (OCD)", "Anticholinergic effects, sedation, orthostasis; overdose is cardiotoxic; seizure risk at high doses."],
+  "clonazepam": ["lorazepam", "neuro", "Benzodiazepine (seizures, panic)", "Sedation and falls; taper slowly — abrupt stop can trigger seizures; respiratory depression with opioids."],
+  "clonidine": ["", "cardio", "Central alpha-2 agonist", "Hypotension, bradycardia, dry mouth, sedation; never stop abruptly (rebound hypertension); patch — rotate sites."],
+  "clopidogrel": ["aspirin", "blood", "P2Y12 antiplatelet", "Bleeding risk; don't stop after a stent without the cardiologist; omeprazole may reduce its effect."],
+  "clotrimazole": ["itraconazole", "integ", "Azole antifungal (topical, troche)", "Troches dissolve slowly in the mouth for thrush; local irritation."],
+  "cromolyn": ["montelukast", "resp", "Mast-cell stabilizer", "Preventive only — not for acute attacks; full benefit takes weeks."],
+  "cyanocobalamin": ["", "blood", "Vitamin B12", "Pernicious anemia needs lifelong replacement (injections, or high-dose oral/nasal as ordered); hypokalemia possible early in treatment."],
+  "cyclobenzaprine": ["baclofen", "msk", "Centrally acting muscle relaxant", "Sedation, anticholinergic effects; avoid alcohol; short-term use; avoid in older adults (Beers)."],
+  "cyclophosphamide": ["vincristine", "onc", "Alkylating antineoplastic", "Hemorrhagic cystitis — push fluids and void often; bone marrow suppression; nausea."],
+  "cytarabine": ["mercaptopurine", "onc", "Antimetabolite antineoplastic", "Bone marrow suppression — infection precautions; conjunctivitis with high doses (steroid eye drops)."],
+  "dalteparin": ["enoxaparin", "blood", "Low-molecular-weight heparin", "SubQ; bleeding risk; platelet monitoring (HIT); same technique as enoxaparin."],
+  "dapagliflozin": ["empagliflozin", "endo", "SGLT2 inhibitor", "Genital yeast infections, UTI, volume depletion; euglycemic DKA risk — held before surgery per order."],
+  "darbepoetin": ["epoetin", "blood", "Erythropoiesis-stimulating agent (long-acting)", "Like epoetin: hypertension, clot risk; report if Hgb is above target."],
+  "daunorubicin": ["vincristine", "onc", "Anthracycline antineoplastic", "Cardiotoxic (cumulative dose); vesicant; red urine; bone marrow suppression."],
+  "desmopressin": ["", "endo", "Synthetic ADH (vasopressin analog)", "Diabetes insipidus, bedwetting; water retention and hyponatremia — monitor sodium, weight, I&O; limit fluids as ordered."],
+  "desvenlafaxine": ["venlafaxine", "psych", "SNRI", "Can raise BP; taper to avoid discontinuation syndrome; serotonin syndrome risk."],
+  "dexamethasone": ["prednisone", "endo", "Long-acting corticosteroid", "Cerebral edema, chemo antiemetic, inflammation; hyperglycemia, infection risk, mood changes; taper after long use."],
+  "dextrose": ["glucagon", "endo", "IV glucose (D50W, D10W)", "Severe hypoglycemia when IV access exists; D50 irritates veins — confirm IV patency; recheck glucose."],
+  "diclofenac": ["ibuprofen", "pain", "NSAID (oral, topical gel)", "GI bleeding, kidney and CV risk; topical gel has less systemic exposure."],
+  "dicyclomine": ["oxybutynin", "gi", "Anticholinergic antispasmodic (IBS)", "Dry mouth, constipation, urinary retention; confusion in older adults."],
+  "diphenoxylate": ["", "gi", "Antidiarrheal (with atropine — Lomotil)", "Opioid-related; sedation; not for children under 2 or for infectious diarrhea (C. diff); anticholinergic effects."],
+  "disulfiram": ["", "psych", "Alcohol deterrent", "Severe reaction with any alcohol (mouthwash, sauces, hand sanitizer) — flushing, vomiting, hypotension; client must be alcohol-free ≥12 h before starting."],
+  "divalproex": ["~valproate", "neuro", "Delayed-release valproate", "Same as valproic acid: hepatotoxicity, pancreatitis, teratogenic; levels and liver tests."],
+  "dobutamine": ["epinephrine", "cardio", "Beta-1 agonist inotrope (IV)", "Increases contractility; tachycardia and dysrhythmias; continuous ECG and BP; infusion pump."],
+  "docusate": ["bisacodyl", "gi", "Stool softener", "Prevents straining (post-MI, post-op, opioids); 1–3 days to work; doesn't stimulate peristalsis."],
+  "dopamine": ["epinephrine", "cardio", "Catecholamine vasopressor/inotrope (IV)", "Dose-dependent effects; extravasation causes tissue necrosis (phentolamine); central line preferred; continuous monitoring."],
+  "doxazosin": ["tamsulosin", "uri", "Nonselective alpha-1 blocker (HTN, BPH)", "First-dose orthostatic hypotension — give at bedtime and rise slowly."],
+  "doxorubicin": ["vincristine", "onc", "Anthracycline antineoplastic", "Cardiotoxic (cumulative), vesicant, red-orange urine, alopecia, bone marrow suppression."],
+  "duloxetine": ["venlafaxine", "psych", "SNRI (depression, neuropathic pain)", "Nausea, BP increase, liver caution with heavy alcohol; taper to stop; serotonin syndrome."],
+  "dutasteride": ["finasteride", "uri", "5-alpha reductase inhibitor", "Shrinks the prostate over 6+ months; pregnant women shouldn't handle capsules; lowers PSA."],
+  "edoxaban": ["apixaban", "blood", "Factor Xa inhibitor (DOAC)", "Bleeding risk; no routine INR; don't stop without the prescriber."],
+  "edrophonium": ["pyridostigmine", "neuro", "Short-acting cholinesterase inhibitor (Tensilon test)", "Historical myasthenia gravis test — no longer marketed in the U.S.; recognition only.", "historical"],
+  "entacapone": ["carbidopa", "neuro", "COMT inhibitor (Parkinson add-on)", "Prolongs levodopa effect; dyskinesia, brownish-orange urine, diarrhea."],
+  "erythromycin": ["", "infect", "Macrolide antibiotic", "GI upset common; QT prolongation; CYP3A4 interactions; ophthalmic ointment for newborn eye prophylaxis."],
+  "escitalopram": ["sertraline", "psych", "SSRI", "Weeks to effect; serotonin syndrome; hyponatremia in older adults; watch for suicidal thoughts in young people."],
+  "esmolol": ["metoprolol", "cardio", "Ultra-short-acting IV beta-1 blocker", "Rapid rate control; continuous BP/HR monitoring; hypotension."],
+  "eszopiclone": ["zolpidem", "psych", "Non-benzodiazepine hypnotic", "Complex sleep behaviors; next-day impairment; metallic taste; take only with 7–8 h available for sleep."],
+  "estradiol": ["estrogen", "repro", "Estrogen (estradiol — oral, patch, vaginal)", "Same cautions as conjugated estrogens: clots, stroke, endometrial cancer risk without a progestin when the uterus is present."],
+  "etanercept": ["", "msk", "TNF-alpha inhibitor (SubQ)", "Serious infections and TB reactivation — screen first; no live vaccines; injection-site reactions."],
+  "ethosuximide": ["", "neuro", "Succinimide anticonvulsant (absence seizures)", "GI upset, drowsiness; rare blood dyscrasias — report sore throat or fever; don't stop abruptly."],
+  "etonogestrel": ["coc", "repro", "Progestin (implant; vaginal ring component)", "Implant lasts up to 3 years; irregular bleeding common; ring: 3 weeks in, 1 week out."],
+  "etoposide": ["vincristine", "onc", "Topoisomerase inhibitor antineoplastic", "Hypotension if infused too fast; bone marrow suppression; alopecia."],
+  "ezetimibe": ["atorvastatin", "cardio", "Cholesterol absorption inhibitor", "Often combined with a statin; generally well tolerated; myopathy risk rises with statins."],
+  "factor ix": ["", "blood", "Clotting factor replacement (hemophilia B)", "IV for bleeding episodes or prophylaxis; watch for allergic reactions and inhibitor development."],
+  "factor viii": ["", "blood", "Clotting factor replacement (hemophilia A)", "IV infusion; avoid IM injections and aspirin; watch for bleeding and allergic reactions."],
+  "fenofibrate": ["atorvastatin", "cardio", "Fibrate (triglycerides)", "Myopathy risk (especially with statins); gallstones; enhances warfarin."],
+  "ferric citrate": ["", "uri", "Iron-based phosphate binder", "Taken with meals in CKD; dark stools expected; monitor iron and phosphorus."],
+  "finerenone": ["spironolactone", "uri", "Nonsteroidal mineralocorticoid antagonist (CKD with type 2 diabetes)", "Hyperkalemia — monitor K⁺; avoid strong CYP3A4 inhibitors."],
+  "flecainide": ["", "cardio", "Class IC antiarrhythmic", "Can be proarrhythmic; avoided in structural heart disease; ECG monitoring; dizziness, visual changes."],
+  "fluconazole": ["itraconazole", "infect", "Azole antifungal", "QT prolongation; liver enzymes; raises warfarin and phenytoin levels; single dose for vaginal candidiasis."],
+  "fluorouracil": ["mercaptopurine", "onc", "Antimetabolite antineoplastic (5-FU)", "Mucositis, diarrhea, hand-foot syndrome, bone marrow suppression; topical form causes local inflammation."],
+  "fluphenazine": ["haloperidol", "psych", "First-generation antipsychotic (oral, long-acting injection)", "High EPS risk (benztropine); tardive dyskinesia; NMS."],
+  "fluvoxamine": ["sertraline", "psych", "SSRI (OCD)", "Many CYP interactions (raises theophylline, warfarin, clozapine, tizanidine levels); serotonin syndrome."],
+  "folic acid": ["", "blood", "Vitamin B9", "Prevents neural tube defects (start before conception); treats folate-deficiency anemia; can mask B12 deficiency."],
+  "fondaparinux": ["enoxaparin", "blood", "Factor Xa inhibitor (SubQ)", "Bleeding risk; not reversed by protamine; contraindicated in severe kidney impairment and low body weight."],
+  "fosfomycin": ["nitrofurantoin", "uri", "Urinary antibiotic (single-dose sachet)", "Dissolve granules in water — never take dry; diarrhea."],
+  "fosphenytoin": ["phenytoin", "neuro", "Phenytoin prodrug (IV/IM)", "Dosed in phenytoin equivalents (PE); faster IV rate than phenytoin but still ECG/BP monitoring; itching and tingling during infusion."],
+  "gabapentin": ["pregabalin", "neuro", "Anticonvulsant / neuropathic pain", "Dizziness, sedation; dose reduced in kidney disease; respiratory depression with opioids; taper to stop."],
+  "galantamine": ["donepezil", "neuro", "Cholinesterase inhibitor (Alzheimer)", "Take with food; nausea; bradycardia; doesn't stop disease progression."],
+  "gemfibrozil": ["atorvastatin", "cardio", "Fibrate", "High myopathy risk with statins; taken 30 minutes before meals; enhances warfarin."],
+  "glatiramer": ["", "neuro", "Immunomodulator (multiple sclerosis, SubQ)", "Injection-site reactions; brief chest tightness or flushing right after injection; rotate sites."],
+  "glucocorticoids": ["prednisone", "endo", "Corticosteroids (class)", "Hyperglycemia, infection risk, bone loss, mood changes; take with food; never stop abruptly after long use."],
+  "griseofulvin": ["itraconazole", "integ", "Oral antifungal (tinea capitis)", "Take with a fatty meal; photosensitivity; weeks of therapy; reduces oral contraceptive effect."],
+  "growth hormone": ["", "endo", "Somatropin", "SubQ for growth hormone deficiency; monitor growth and glucose; rotate injection sites."],
+  "guanfacine": ["", "psych", "Alpha-2 agonist (ADHD, HTN)", "Sedation, hypotension, bradycardia; don't stop abruptly (rebound hypertension)."],
+  "hepatitis b vaccine": ["", "infect", "Recombinant (inactivated) vaccine", "Birth dose within 24 hours, then the series; IM — vastus lateralis in infants, deltoid in adults; not a live vaccine."],
+  "herbal supplements": ["", "endo", "Dietary supplements (category)", "Ask about every supplement; many interact (St. John's wort speeds drug metabolism; ginkgo and garlic raise bleeding risk; some lower glucose). See ATI topic: diabetes and herbal supplements.", "class-only"],
+  "hydralazine": ["", "cardio", "Direct vasodilator", "Reflex tachycardia, headache; IV for severe hypertension in pregnancy; lupus-like syndrome with long use."],
+  "hydrocortisone": ["prednisone", "endo", "Corticosteroid (adrenal replacement, topical)", "Adrenal insufficiency — stress doses during illness per plan; topical: thin layer, avoid long use on the face."],
+  "hydroxychloroquine": ["", "msk", "Antimalarial DMARD (lupus, RA)", "Retinal toxicity — baseline and yearly eye exams; GI upset — take with food."],
+  "hydroxyurea": ["", "blood", "Antimetabolite (sickle cell disease, cancers)", "Bone marrow suppression — CBC monitoring; teratogenic; caregivers wear gloves to handle capsules."],
+  "hydroxyzine": ["diphenhydramine", "psych", "First-generation antihistamine (anxiety, itching)", "Sedation, anticholinergic effects, QT; avoid in older adults (Beers)."],
+  "ibandronate": ["alendronate", "msk", "Bisphosphonate (monthly oral or IV)", "Oral: empty stomach, full glass of water, upright 60 minutes; jaw osteonecrosis risk."],
+  "ibutilide": ["", "cardio", "Class III antiarrhythmic (IV, AF conversion)", "Torsades risk — continuous ECG for hours after infusion; correct K⁺ and Mg²⁺ first."],
+  "infliximab": ["", "gi", "TNF-alpha inhibitor (IV infusion)", "Infusion reactions; TB screening first; serious infections; no live vaccines."],
+  "irbesartan": ["losartan", "cardio", "ARB", "Hyperkalemia, hypotension; contraindicated in pregnancy."],
+  "insulin": ["~regular", "endo", "Insulin (all types)", "General term — each insulin type has its own card; the Insulin Lab compares onset, peak, duration and mixing."],
+  "iron": ["~ferrous", "blood", "Iron (oral, IV)", "See ferrous sulfate; IV iron products carry infusion-reaction risk."],
+  "iron dextran": ["ferrous", "blood", "Parenteral iron", "Anaphylaxis risk — test dose; IM by Z-track; monitor during infusion."],
+  "iron sucrose": ["ferrous", "blood", "Parenteral iron (IV)", "Lower anaphylaxis risk than iron dextran; hypotension during infusion; CKD anemia."],
+  "isosorbide": ["nitroglycerin", "cardio", "Long-acting nitrate (mononitrate, dinitrate)", "Angina prevention, not rescue; headache; orthostasis; never with PDE5 inhibitors; nitrate-free interval."],
+  "ketoconazole": ["itraconazole", "integ", "Azole antifungal (mostly topical/shampoo)", "Oral use limited by liver toxicity; strong CYP3A4 inhibitor."],
+  "labetalol": ["metoprolol", "cardio", "Alpha/beta blocker", "IV/PO for hypertension, including in pregnancy; orthostatic hypotension — keep supine during IV doses; bronchospasm caution."],
+  "lamivudine": ["", "infect", "Nucleoside reverse transcriptase inhibitor (HIV, hepatitis B)", "Don't stop abruptly with hepatitis B (flare); adherence prevents resistance; lactic acidosis is rare."],
+  "lamotrigine": ["carbamazepine", "neuro", "Anticonvulsant / mood stabilizer", "Serious rash (SJS) — slow titration; report any rash; valproate raises levels."],
+  "leflunomide": ["methotrexate", "msk", "DMARD", "Hepatotoxic; teratogenic (requires a washout); monitor liver tests and CBC."],
+  "letrozole": ["", "onc", "Aromatase inhibitor", "Postmenopausal breast cancer; bone loss, hot flashes, joint pain."],
+  "levalbuterol": ["albuterol", "resp", "Short-acting beta-2 agonist (R-isomer)", "Rescue bronchodilator like albuterol; tachycardia and tremor possible."],
+  "levodopa": ["~carbidopa", "neuro", "Dopamine precursor", "Given with carbidopa; avoid high-protein meals at dose time; orthostatic hypotension; dark urine or sweat."],
+  "levonorgestrel": ["coc", "repro", "Progestin (IUD, pills, emergency contraception)", "Emergency pill works best as soon as possible after sex (labeled within 72 h); IUD: check strings, irregular bleeding."],
+  "lidocaine": ["", "pain", "Local anesthetic / class IB antiarrhythmic", "Throat/mouth use: nothing by mouth until the gag reflex returns; IV: CNS toxicity (confusion, seizures)."],
+  "loperamide": ["", "gi", "Antidiarrheal (gut opioid receptor agonist)", "Not for bloody diarrhea, fever or C. diff; constipation; overdose can cause dangerous arrhythmias."],
+  "loratadine": ["diphenhydramine", "resp", "Second-generation antihistamine", "Less sedating than diphenhydramine; once daily; dose adjusted in liver or kidney disease."],
+  "lurasidone": ["risperidone", "psych", "Second-generation antipsychotic", "Take with food (at least 350 calories) for absorption; akathisia; metabolic monitoring."],
+  "medroxyprogesterone": ["coc", "repro", "Progestin (Depo-Provera injection; oral)", "IM every 3 months; bone density loss with long use — calcium and vitamin D; irregular bleeding; delayed return of fertility."],
+  "meperidine": ["morphine", "pain", "Opioid agonist", "Toxic metabolite can cause seizures — avoided in older adults and kidney disease; dangerous with MAOIs."],
+  "mercaptopurine": ["=mercaptopurine", "onc", "Antimetabolite antineoplastic (6-MP)", "Dedicated card."],
+  "methadone": ["morphine", "pain", "Long-acting opioid agonist (OUD, pain)", "QT prolongation — ECG; long half-life → accumulation and delayed respiratory depression; many interactions."],
+  "methenamine": ["nitrofurantoin", "uri", "Urinary antiseptic (UTI prevention)", "Needs acidic urine — avoid antacids/alkalinizers; not for an active infection."],
+  "methocarbamol": ["baclofen", "msk", "Centrally acting muscle relaxant", "Sedation, dizziness; urine may darken; avoid alcohol."],
+  "methyldopa": ["", "mat", "Central alpha-2 agonist (hypertension in pregnancy)", "Sedation, orthostatic hypotension; positive Coombs test/hemolytic anemia; liver monitoring."],
+  "metolazone": ["hctz", "uri", "Thiazide-like diuretic", "Very potent with loop diuretics — watch closely for hypokalemia, hyponatremia and dehydration."],
+  "metronidazole": ["", "infect", "Nitroimidazole antibiotic/antiprotozoal", "No alcohol during and for 3 days after (disulfiram-like reaction); metallic taste; dark urine; enhances warfarin."],
+  "midazolam": ["lorazepam", "psych", "Short-acting benzodiazepine (sedation)", "Procedural sedation — respiratory depression; continuous SpO₂; flumazenil and airway equipment ready; nasal form for seizure clusters."],
+  "mifepristone": ["", "repro", "Progesterone receptor antagonist", "Used with misoprostol for early pregnancy termination; cramping and bleeding expected; report soaking 2 thick pads an hour for 2 hours, or fever."],
+  "milrinone": ["", "cardio", "Phosphodiesterase-3 inhibitor inotrope (IV)", "Hypotension and dysrhythmias; continuous monitoring; dose adjusted in kidney disease."],
+  "minocycline": ["tetracycline", "infect", "Tetracycline antibiotic", "Dizziness/vertigo; photosensitivity; tooth discoloration in young children; separate from dairy, antacids and iron."],
+  "minoxidil": ["", "cardio", "Vasodilator (oral) / hair regrowth (topical)", "Oral: fluid retention and reflex tachycardia — given with a diuretic and beta blocker; topical: scalp irritation."],
+  "mirabegron": ["oxybutynin", "uri", "Beta-3 agonist (overactive bladder)", "Can raise BP; fewer anticholinergic effects; urinary retention possible."],
+  "mirtazapine": ["trazodone", "psych", "Atypical antidepressant", "Sedation, increased appetite and weight gain; take at bedtime; rare agranulocytosis (report fever, sore throat)."],
+  "moxifloxacin": ["ciprofloxacin", "infect", "Fluoroquinolone", "QT prolongation; tendon rupture; separate from cations; dysglycemia."],
+  "mupirocin": ["", "integ", "Topical antibiotic", "Impetigo and nasal MRSA decolonization; thin layer; local burning."],
+  "mycophenolate": ["", "onc", "Immunosuppressant (transplant)", "Teratogenic — contraception required; infection risk; GI upset; CBC monitoring."],
+  "nadolol": ["metoprolol", "cardio", "Nonselective beta blocker", "Bronchospasm risk; masks hypoglycemia; used to prevent variceal bleeding."],
+  "nafcillin": ["amoxicillin", "infect", "Penicillinase-resistant penicillin (IV)", "Penicillin allergy check; vein irritation/phlebitis; hypokalemia."],
+  "nalbuphine": ["morphine", "pain", "Mixed agonist-antagonist opioid", "Can precipitate withdrawal; ceiling on respiratory depression; also used for opioid-induced itching."],
+  "naltrexone": ["naloxone", "psych", "Long-acting opioid antagonist (alcohol/opioid use disorder)", "Must be opioid-free 7–10 days first (precipitated withdrawal); blocks opioid pain relief; liver monitoring."],
+  "neostigmine": ["pyridostigmine", "neuro", "Cholinesterase inhibitor", "Reverses non-depolarizing neuromuscular blockers; myasthenia gravis; bradycardia and secretions — atropine available."],
+  "niacin": ["atorvastatin", "cardio", "Nicotinic acid (lipids)", "Flushing — aspirin 30 minutes before may reduce it; hepatotoxicity; hyperglycemia; gout."],
+  "nicardipine": ["amlodipine", "cardio", "Dihydropyridine calcium channel blocker (IV)", "Titrated infusion for severe hypertension; hypotension, reflex tachycardia, headache; rotate peripheral IV sites."],
+  "nifedipine": ["amlodipine", "cardio", "Dihydropyridine calcium channel blocker", "Headache, flushing, edema; ER tablets swallowed whole; used in pregnancy hypertension and preterm labor; avoid grapefruit."],
+  "nitroprusside": ["", "cardio", "Direct vasodilator (IV)", "Hypertensive emergency; rapid BP drops — arterial line; protect from light; cyanide/thiocyanate toxicity with prolonged use."],
+  "norepinephrine": ["epinephrine", "cardio", "Vasopressor (alpha/beta-1 agonist)", "Central line preferred; extravasation → tissue necrosis (phentolamine); continuous BP monitoring; correct volume first."],
+  "nystatin": ["itraconazole", "infect", "Polyene antifungal (oral suspension, topical)", "Swish and swallow for thrush (swab an infant's mouth); not absorbed; give after feeds or meals."],
+  "olmesartan": ["losartan", "cardio", "ARB", "Hyperkalemia; contraindicated in pregnancy; rare sprue-like diarrhea."],
+  "omalizumab": ["", "resp", "Anti-IgE monoclonal antibody (SubQ)", "Severe allergic asthma; anaphylaxis risk — observe after injections with epinephrine available; not for acute attacks."],
+  "oxycodone": ["morphine", "pain", "Opioid agonist", "Respiratory depression, constipation; ER tablets never crushed; check acetaminophen in combination products."],
+  "paclitaxel": ["vincristine", "onc", "Taxane antineoplastic", "Hypersensitivity reactions (premedicate); peripheral neuropathy; bone marrow suppression; alopecia."],
+  "paliperidone": ["risperidone", "psych", "Second-generation antipsychotic (oral, monthly injection)", "Active metabolite of risperidone; EPS, prolactin rise, metabolic effects."],
+  "pancuronium": ["", "msk", "Non-depolarizing neuromuscular blocker", "Paralysis without sedation or pain relief — always with sedation and ventilation; reversed by neostigmine."],
+  "paroxetine": ["sertraline", "psych", "SSRI", "Most anticholinergic SSRI; strong discontinuation symptoms — taper; generally avoided in pregnancy."],
+  "patiromer": ["sps", "uri", "Potassium binder", "Separate from other oral drugs by 3 hours; hypomagnesemia; constipation; slow onset — not for emergencies."],
+  "pegfilgrastim": ["filgrastim", "blood", "Long-acting G-CSF", "One dose per chemo cycle; bone pain; rare splenic rupture (report left upper abdominal or shoulder pain)."],
+  "penicillin g": ["amoxicillin", "infect", "Natural penicillin (IV, IM)", "Allergy check; benzathine form is IM only — never IV; observe 30 minutes after injection."],
+  "pentazocine": ["morphine", "pain", "Mixed agonist-antagonist opioid", "May precipitate withdrawal; hallucinations; avoid in older adults."],
+  "permethrin": ["", "integ", "Pediculicide/scabicide", "Lice: apply to washed, towel-dried hair (no conditioner), rinse after 10 minutes, comb out nits, repeat in 7–10 days if live lice; scabies: neck down for 8–14 h; treat contacts, hot-wash bedding."],
+  "phenobarbital": ["lorazepam", "neuro", "Barbiturate anticonvulsant", "Sedation, respiratory depression; enzyme inducer (many interactions, reduces oral contraceptives); taper slowly."],
+  "phenylephrine": ["epinephrine", "cardio", "Alpha-1 agonist vasopressor / decongestant", "Reflex bradycardia; hypertension; nasal spray rebound congestion after 3 days."],
+  "polyethylene glycol 3350 with electrolytes": ["=peg", "gi", "Osmotic bowel prep", "Dedicated card."],
+  "potassium citrate": ["", "uri", "Urinary alkalinizer", "Prevents some kidney stones; take with meals and a full glass of water; hyperkalemia risk in CKD."],
+  "pramipexole": ["carbidopa", "neuro", "Dopamine agonist (Parkinson, restless legs)", "Sudden sleep attacks, orthostatic hypotension, hallucinations, impulse-control problems."],
+  "prasugrel": ["aspirin", "blood", "P2Y12 antiplatelet", "Higher bleeding risk; contraindicated with prior stroke/TIA; caution at age 75+."],
+  "prazosin": ["tamsulosin", "cardio", "Alpha-1 blocker", "First-dose syncope — bedtime dosing; used for hypertension and PTSD nightmares."],
+  "prednisolone": ["prednisone", "endo", "Corticosteroid (oral liquid, eye drops)", "Pediatric liquid dosing; same systemic precautions; long-term eye drops raise eye pressure."],
+  "probenecid": ["allopurinol", "msk", "Uricosuric (gout prevention)", "2–3 L fluids/day to prevent stones; not started during an acute attack; raises penicillin levels; avoid aspirin."],
+  "procainamide": ["", "cardio", "Class IA antiarrhythmic", "QRS/QT widening — ECG; hypotension with IV; lupus-like syndrome; blood dyscrasias."],
+  "prochlorperazine": ["ondansetron", "gi", "Phenothiazine antiemetic", "EPS/dystonia (treated with diphenhydramine or benztropine); sedation; hypotension."],
+  "progesterone": ["coc", "mat", "Progestin (preterm birth prevention, fertility, HRT)", "Drowsiness — bedtime dosing; report signs of clots; vaginal irritation with gels."],
+  "promethazine": ["ondansetron", "gi", "Phenothiazine antihistamine antiemetic", "IV use can cause severe tissue injury — deep IM preferred; follow dilution/rate policy if IV; sedation; contraindicated under age 2."],
+  "propranolol": ["metoprolol", "cardio", "Nonselective beta blocker", "Bronchospasm (avoid in asthma); masks hypoglycemia; used for HTN, migraine, tremor, thyroid storm symptoms; don't stop abruptly."],
+  "psyllium": ["bisacodyl", "gi", "Bulk-forming laxative", "Mix in a full glass of liquid and drink right away — obstruction/choking otherwise; separate from other drugs."],
+  "quetiapine": ["olanzapine", "psych", "Second-generation antipsychotic", "Sedation, orthostatic hypotension, weight gain and metabolic effects; QT prolongation."],
+  "quinidine": ["", "cardio", "Class IA antiarrhythmic", "Largely unavailable in the U.S.; recognition only — QT prolongation/torsades, diarrhea, tinnitus (cinchonism), raises digoxin levels.", "historical"],
+  "radioactive iodine": ["methimazole", "endo", "I-131 (hyperthyroidism, thyroid cancer)", "Radiation precautions per facility (distance, double-flush, separate utensils for days); contraindicated in pregnancy and breastfeeding; usually leads to hypothyroidism → lifelong levothyroxine."],
+  "ramelteon": ["zolpidem", "psych", "Melatonin receptor agonist (hypnotic)", "Not a controlled substance; avoid with fluvoxamine; take 30 minutes before bed, not with a high-fat meal."],
+  "ranolazine": ["nitroglycerin", "cardio", "Antianginal (late sodium current inhibitor)", "QT prolongation; CYP3A4 interactions; dizziness; doesn't relieve an acute attack."],
+  "rasagiline": ["carbidopa", "neuro", "MAO-B inhibitor (Parkinson)", "Serotonin syndrome with serotonergic drugs; caution with very high-tyramine foods; orthostasis."],
+  "regular insulin": ["=regular", "endo", "Short-acting insulin", "Dedicated card."],
+  "risedronate": ["alendronate", "msk", "Bisphosphonate", "Immediate-release: empty stomach, full glass of water, upright 30 minutes (the delayed-release form is taken right after breakfast per label)."],
+  "rituximab": ["", "onc", "Anti-CD20 monoclonal antibody", "Infusion reactions (premedicate, slow first infusion); hepatitis B reactivation; infections."],
+  "rivaroxaban": ["apixaban", "blood", "Factor Xa inhibitor (DOAC)", "15–20 mg doses taken with food; bleeding; reversal with andexanet alfa; stopping early raises clot risk."],
+  "rivastigmine": ["donepezil", "neuro", "Cholinesterase inhibitor (patch, capsule)", "Patch: one at a time, remove the old one, rotate sites; GI effects; bradycardia."],
+  "rocuronium": ["", "msk", "Non-depolarizing neuromuscular blocker", "Paralysis only — sedation and ventilation required; reversed by sugammadex or neostigmine."],
+  "ropinirole": ["carbidopa", "neuro", "Dopamine agonist", "Sleep attacks, orthostasis, hallucinations, compulsive behaviors."],
+  "sacubitril": ["enalapril", "cardio", "Neprilysin inhibitor (with valsartan — Entresto)", "Never within 36 hours of an ACE inhibitor (angioedema); hypotension, hyperkalemia; contraindicated in pregnancy."],
+  "selegiline": ["carbidopa", "neuro", "MAO-B inhibitor", "Insomnia — morning dosing; serotonin syndrome with SSRIs or meperidine; tyramine caution at higher doses."],
+  "senna": ["bisacodyl", "gi", "Stimulant laxative", "Works in 6–12 hours; cramping; urine may turn brown-red; not for long-term daily use without guidance."],
+  "sevelamer": ["", "uri", "Non-calcium phosphate binder", "Take with meals; constipation; may reduce absorption of other drugs."],
+  "silodosin": ["tamsulosin", "uri", "Alpha-1A blocker (BPH)", "Take with a meal; orthostasis; retrograde ejaculation common."],
+  "sodium zirconium cyclosilicate": ["sps", "uri", "Potassium binder", "Faster onset than patiromer; edema (sodium content); separate other oral drugs by 2 hours."],
+  "solifenacin": ["oxybutynin", "uri", "Antimuscarinic (overactive bladder)", "Dry mouth, constipation, urinary retention; caution in older adults."],
+  "sotalol": ["metoprolol", "cardio", "Beta blocker with class III antiarrhythmic action", "QT prolongation — started in hospital with ECG monitoring; bradycardia; kidney dosing."],
+  "succinylcholine": ["dantrolene", "msk", "Depolarizing neuromuscular blocker", "Malignant hyperthermia trigger (dantrolene is the antidote); hyperkalemia; fasciculations; short duration."],
+  "sulfamethoxazole": ["~smxtmp", "infect", "Component of TMP-SMX (Bactrim)", "Sulfa allergy; fluids to prevent crystalluria; photosensitivity; hyperkalemia."],
+  "sulfasalazine": ["", "gi", "Aminosalicylate (ulcerative colitis, RA)", "Sulfa — check allergy; orange-yellow urine and skin; fluids to prevent crystalluria; folate deficiency."],
+  "tacrolimus": ["", "onc", "Calcineurin inhibitor immunosuppressant", "Trough levels; nephrotoxicity, tremor, hyperglycemia, hyperkalemia; avoid grapefruit; infection risk."],
+  "tadalafil": ["sildenafil", "repro", "PDE5 inhibitor (ED, BPH, pulmonary hypertension)", "Never with nitrates; lasts up to 36 hours; hypotension with alpha blockers."],
+  "tamoxifen": ["", "onc", "Selective estrogen receptor modulator", "Hot flashes; clot risk (report leg swelling or chest pain); endometrial cancer risk — report abnormal bleeding."],
+  "tapentadol": ["morphine", "pain", "Opioid agonist + norepinephrine reuptake inhibitor", "Respiratory depression; serotonin syndrome with serotonergic drugs; seizures."],
+  "temazepam": ["lorazepam", "psych", "Benzodiazepine hypnotic", "Next-day sedation and falls in older adults; dependence; respiratory depression with opioids."],
+  "tenecteplase": ["", "blood", "Thrombolytic (single IV bolus)", "Bleeding risk; strict time window and contraindication screening; neuro and bleeding checks."],
+  "terazosin": ["tamsulosin", "uri", "Nonselective alpha-1 blocker", "First-dose hypotension — bedtime dosing; rise slowly."],
+  "terbinafine": ["itraconazole", "integ", "Allylamine antifungal (oral, topical)", "Oral for nail fungus over months — liver monitoring; taste disturbance."],
+  "terbutaline": ["albuterol", "mat", "Beta-2 agonist (SubQ)", "Tachycardia, tremor, hyperglycemia, hypokalemia; boxed warning against prolonged use for preterm labor (maternal heart problems)."],
+  "teriparatide": ["alendronate", "msk", "PTH analog (anabolic, SubQ)", "Daily injection; orthostatic hypotension with first doses; hypercalcemia; leg cramps."],
+  "testosterone": ["", "repro", "Androgen (gel, injection)", "Gel transfers to others — cover the site, wash hands, keep children and women from contact; polycythemia, BP rise; controlled substance."],
+  "thioridazine": ["haloperidol", "psych", "First-generation antipsychotic (rarely used)", "Dose-related QT prolongation; pigmentary retinopathy; anticholinergic effects."],
+  "ticagrelor": ["aspirin", "blood", "P2Y12 antiplatelet", "Shortness of breath common; bleeding; aspirin kept at ≤100 mg/day with it; twice daily."],
+  "tizanidine": ["baclofen", "msk", "Alpha-2 agonist muscle relaxant", "Hypotension, sedation, dry mouth; liver monitoring; contraindicated with ciprofloxacin or fluvoxamine; taper."],
+  "tolvaptan": ["", "endo", "Vasopressin antagonist (hyponatremia, ADPKD)", "Started in hospital — sodium corrected slowly (too fast → osmotic demyelination); liver injury; thirst, polyuria."],
+  "topiramate": ["valproate", "neuro", "Anticonvulsant (also migraine prevention)", "Cognitive slowing and word-finding trouble; kidney stones (fluids); decreased sweating — heat illness; weight loss; reduces contraceptive effect at higher doses."],
+  "tramadol": ["morphine", "pain", "Opioid agonist with SNRI activity", "Seizure risk; serotonin syndrome with SSRIs/MAOIs; respiratory depression; controlled substance."],
+  "trastuzumab": ["", "onc", "HER2 monoclonal antibody", "Cardiotoxicity — baseline and periodic ejection fraction; infusion reactions; report dyspnea or edema."],
+  "trihexyphenidyl": ["benztropine", "neuro", "Anticholinergic antiparkinson agent", "Dry mouth, constipation, retention, confusion (avoid in older adults); treats EPS."],
+  "trimethoprim": ["~smxtmp", "infect", "Component of TMP-SMX; also used alone for UTI", "Hyperkalemia; folate antagonist."],
+  "valacyclovir": ["acyclovir", "infect", "Antiviral (acyclovir prodrug)", "Start early in an outbreak; fluids; kidney dosing; suppressive therapy for recurrent herpes."],
+  "valproate": ["=valproate", "neuro", "Anticonvulsant / mood stabilizer", "Dedicated card."],
+  "valsartan": ["losartan", "cardio", "ARB (also in sacubitril/valsartan)", "Hyperkalemia, hypotension; contraindicated in pregnancy."],
+  "vasopressin": ["", "cardio", "Antidiuretic hormone / vasopressor (IV)", "Water intoxication and hyponatremia; vasoconstriction — chest pain/ischemia; used in septic shock and variceal bleeding."],
+  "vecuronium": ["", "msk", "Non-depolarizing neuromuscular blocker", "Paralysis without sedation — sedation and ventilation required; reversed by sugammadex or neostigmine."],
+  "verapamil": ["diltiazem", "cardio", "Non-dihydropyridine calcium channel blocker", "Constipation common; bradycardia, heart block, hypotension; avoid grapefruit; raises digoxin levels."],
+  "vibegron": ["oxybutynin", "uri", "Beta-3 agonist (overactive bladder)", "Urinary retention possible; fewer anticholinergic effects."],
+  "vinblastine": ["vincristine", "onc", "Vinca alkaloid", "Fatal if given intrathecally — IV only; vesicant; more bone marrow suppression than vincristine; neuropathy."],
+  "vitamin d": ["", "msk", "Cholecalciferol/ergocalciferol", "Bone health with calcium; fat-soluble — excess causes hypercalcemia (nausea, constipation, confusion)."],
+  "zafirlukast": ["montelukast", "resp", "Leukotriene receptor antagonist", "Take 1 hour before or 2 hours after meals; liver injury (report RUQ pain, jaundice); raises warfarin effect."],
+  "zaleplon": ["zolpidem", "psych", "Non-benzodiazepine hypnotic (very short-acting)", "Take right before bed, or after waking only if ≥4 hours remain; complex sleep behaviors."],
+  "zidovudine": ["", "infect", "NRTI antiretroviral (HIV; perinatal prevention)", "Anemia and neutropenia — CBC monitoring; given to newborns of mothers with HIV."],
+  "ziprasidone": ["risperidone", "psych", "Second-generation antipsychotic", "QT prolongation — avoid with other QT drugs; take with food."],
+  "doxycycline": ["tetracycline", "infect", "Tetracycline-class antibiotic (PO/IV)", "Unlike tetracycline it may be taken with food to ease nausea (still separate from antacids, iron and calcium); take upright with a full glass of water — esophageal ulcers; photosensitivity; avoid in pregnancy."],
+  "methylprednisolone": ["prednisone", "endo", "Corticosteroid (IV or PO)", "IV doses are used for acute flares (e.g., lupus exacerbation, angioedema); same risks as prednisone — high glucose, infection, mood change; taper after prolonged use."],
+  "naproxen": ["ibuprofen", "pain", "NSAID (longer-acting, twice daily)", "Same GI-bleed, kidney and heart cautions as ibuprofen; take with food; avoid after 20 weeks of pregnancy; listed among drugs that can suppress bone marrow."],
+  "penicillin": ["amoxicillin", "infect", "Natural penicillin (penicillin G IM/IV, penicillin V PO)", "Always ask about penicillin allergy — anaphylaxis risk; observe after IM doses; benzathine penicillin G is IM only, never IV."],
+  "tranylcypromine": ["phenelzine", "psych", "MAOI", "Same tyramine-diet rules and hypertensive-crisis risk as phenelzine; allow 14 days between an MAOI and an SSRI, SNRI or tramadol."],
+  "ethinyl estradiol": ["~coc", "repro", "Estrogen component of combined hormonal contraceptives (pill, patch, ring)", "Clot risk rises with smoking, especially at 35 and older; report ACHES signs — abdominal pain, chest pain, headache, eye changes, severe leg pain."],
+  "zoledronic acid": ["alendronate", "msk", "IV bisphosphonate (yearly for osteoporosis; cancer bone disease)", "Hydrate before infusion; flu-like reaction after the first dose; kidney function check; jaw osteonecrosis."]
+};
+/* compact-entry status and link resolution */
+function compactInfo(term) {
+  const e = COMPACT[term]; if (!e) return null;
+  const [c, sys, cls, note, over] = e, mode = c[0] === "=" ? "same" : c[0] === "~" ? "alias" : c ? "class" : "none", id = c.replace(/^[=~]/, "");
+  const d = id && typeof DRUGS !== "undefined" ? DRUGS.find(x => x.id === id) : null;
+  const st = over || (mode === "same" ? (d && d.v === "P" ? "partial" : "complete") : mode === "alias" ? "duplicate/alias" : mode === "class" ? "class-only" : "partial");
+  return { term, id: d ? id : "", sys, cls, note, st, mode };
+}
+
+/* ---- search + "also covered here" helpers ---- */
+function compactList() {
+  const out = Object.keys(COMPACT).map(compactInfo).filter(c => c.mode !== "same");
+  if (typeof COVER_ALIAS !== "undefined") Object.entries(COVER_ALIAS).forEach(([t, [id, st, note]]) => { const d = DRUGS.find(x => x.id === id); if (d && d.g.toLowerCase() !== t && !COMPACT[t]) out.push({ term: t, id, sys: d.sys[0], cls: d.cls, note, st, mode: "alias" }); });
+  return out;
+}
+function compactFind(t, n) { t = String(t || "").toLowerCase().trim(); if (t.length < 3) return []; const L = compactList(); const sc = c => c.term.startsWith(t) ? 0 : c.term.includes(t) ? 1 : 2; return L.filter(c => (c.term + " " + c.cls).toLowerCase().includes(t)).sort((a, b) => sc(a) - sc(b)).slice(0, n || 4); }
+const compactHref = c => c.id ? `#library/${c.id}` : `#coverage/q=${encodeURIComponent(c.term)}`;
+function relatedHTML(d) {
+  const L = compactList().filter(c => c.id === d.id); if (!L.length) return "";
+  return `<details class="card related"><summary><b>Also covered on this card</b> <span class="small muted">(${L.length} related drug${L.length > 1 ? "s" : ""})</span></summary><ul class="small stack" style="margin-top:8px">${L.map(c => `<li><b>${esc(c.term)}</b> — ${esc(c.cls)}. ${esc(c.note)}</li>`).join("")}</ul><p class="xs muted">Short class entries from the source-coverage review — standard reference points, not full cards. Verify with your drug guide.</p></details>`;
+}
+
+/* ================= 2.3 — screening CSV (PHARM_2026_Source_Coverage.csv, 428 terms), imported 2026-11-22 =================
+   row: [term, CSV said existing match (1/0), review-deck pages, ATI flag, prior priority A/B/n, [[file index, mention count], …],
+        deck check (v = term found in that page's text · i = image-heavy page, not text-checkable · '' = no pages listed),
+        per-file check string aligned with the file list (v = found in the project copy · n = not found in the project copy · u = no text copy available this session)]
+   Mention counts = number of text-block indices the CSV lists for that file (not page numbers). */
+const CSV_FILES = ["Blood_and_Lymph_Complete_Linear_Source_Packet.pdf", "Cardiovascular_System_Part_2_COMPLETE_Linear.pdf", "Integumentary_Complete_Linear_Combined.pdf", "Maternal_Health_Linear_Chapter_Sources_Updated(1) (1).pdf", "Musculoskeletal_Complete_Project_No_Transcript.pdf", "Musculoskeletal_Disorders_Combined (1).pdf", "PEDS_Complete_Linear_Updated_Cognitive_Disorders(1).pdf", "Pain_Management_and_Urinary_System_Combined.pdf", "Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf", "Neuro_Complete_Original_Sources_Word_for_Word.docx", "RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf", "Reproductive_Health_Combined_Chapters.pdf", "Fundamentals HESI review (3).pdf", "PHARM HESI REVIEW (slides PDF)", "Nursing_Combined_Chapters_8_9_14_15_17_Combined.pdf"];
+const CSV_LOCAL = ["", "same file", "", "project copy is the non-duplicate version", "project copy: Musculoskeletal_Complete_Project_Combined (2)", "", "project copy: PEDS_Complete_Linear_Word_Sources_2026 (CSV cites a different version)", "", "same file", "same file", "same file", "", "", "text layer of the slides PDF (image-heavy pages can't be text-checked)", "same file"];
+const CSV_TERMS = [["acetaminophen",1,"",0,"A",[[0,2],[1,2],[2,2],[3,3],[4,16],[5,5],[6,11],[7,8],[8,2],[9,2]],"","uvuvvuvuvv"],["acetazolamide",0,"",0,"B",[[1,2],[10,1],[9,1]],"","vvv"],["acetylcysteine",1,"",0,"B",[[4,1],[7,1]],"","vu"],["acyclovir",1,"",0,"A",[[2,4],[3,1],[4,1],[5,1],[6,1],[11,1]],"","uvvuvu"],["adalimumab",0,"",0,"B",[[4,2],[5,2],[6,1]],"","vuv"],["adenosine",0,"",0,"A",[[1,12],[8,2],[9,1]],"","vvv"],["albuterol",1,"19",0,"A",[[1,1],[12,1],[6,1],[13,1],[8,1]],"v","vuvvv"],["alendronate",1,"11",0,"A",[[4,2],[5,2]],"i","vu"],["alfuzosin",0,"",0,"B",[[8,1],[11,5]],"","vu"],["allopurinol",1,"47",0,"A",[[1,3],[4,7],[5,6],[10,1]],"i","vvuv"],["alprazolam",0,"",0,"A",[[8,7],[11,1]],"","vu"],["alteplase",0,"",0,"A",[[1,8],[9,1]],"","vv"],["amikacin",0,"13–14",0,"B",[[1,2],[4,1],[5,1]],"i","vvu"],["amiloride",0,"29",0,"n",[[1,14],[10,1]],"i","vv"],["aminophylline",0,"",0,"B",[[1,2],[8,1]],"","vv"],["amiodarone",0,"",0,"A",[[1,30],[9,1]],"","vv"],["amitriptyline",1,"74–75",0,"A",[[0,1],[1,1],[4,2],[5,1],[13,1],[7,1],[8,7]],"v","uvvuvuv"],["amlodipine",1,"",0,"A",[[1,10]],"","v"],["amoxicillin",1,"",0,"A",[[4,1],[5,1],[6,1]],"","vuv"],["amphetamine",0,"",0,"B",[[8,2]],"","v"],["amphotericin b",0,"15",0,"B",[[1,1],[4,1],[5,1],[6,1]],"i","vvuv"],["ampicillin",0,"",0,"A",[[3,2],[4,1],[5,1],[11,1]],"","vvuu"],["anastrozole",0,"",0,"B",[[11,1]],"","u"],["apixaban",1,"16",0,"A",[[1,6],[13,1]],"v","vv"],["argatroban",0,"",0,"B",[[1,9]],"","v"],["aripiprazole",0,"",0,"B",[[8,5]],"","v"],["aspirin",1,"62",0,"A",[[0,6],[1,41],[2,4],[3,5],[4,19],[5,8],[6,2],[13,1],[7,12],[8,2],[11,1],[9,2]],"v","uvuvvuvvuvuv"],["atenolol",0,"",0,"A",[[1,13],[8,5],[11,1]],"","vvu"],["atorvastatin",0,"73",0,"A",[[1,5],[4,1],[5,1]],"i","vvu"],["atropine",0,"",0,"A",[[1,7],[4,2],[5,2],[8,3]],"","vvuv"],["azithromycin",0,"",0,"A",[[6,1]],"","v"],["bacitracin",0,"",0,"B",[[2,1]],"","u"],["baclofen",1,"",0,"A",[[4,5],[5,4],[6,1],[7,1],[9,2]],"","vuvuv"],["benazepril",0,"3",0,"B",[[1,3]],"i","v"],["benzonatate",0,"",0,"B",[[1,1]],"","v"],["benztropine",1,"68",0,"B",[[8,5],[9,2]],"i","vv"],["beta blockers",0,"",1,"n",[[1,35],[8,4]],"","vv"],["betamethasone",0,"",0,"A",[[2,2],[3,3],[6,1]],"","uvv"],["bethanechol",1,"",0,"B",[[7,2],[8,1],[10,2],[9,2]],"","uvvv"],["bisacodyl",0,"17",0,"B",[[8,2],[9,1]],"i","vv"],["bisoprolol",0,"",0,"B",[[1,2],[8,2]],"","vv"],["bleomycin",0,"",0,"B",[[0,2]],"","u"],["budesonide",0,"",0,"A",[[6,1]],"","v"],["bumetanide",0,"29",0,"B",[[1,10],[4,1],[5,1],[10,1]],"i","vvuv"],["buprenorphine",0,"",0,"A",[[4,5],[7,5]],"","vu"],["bupropion",1,"",0,"A",[[6,1],[8,12]],"","nv"],["buspirone",1,"",0,"A",[[8,8]],"","v"],["butorphanol",0,"",0,"B",[[3,1],[4,4],[7,4]],"","vvu"],["calcitonin",0,"",0,"B",[[6,1]],"","v"],["calcitriol",0,"",0,"n",[[10,1]],"","v"],["calcium acetate",0,"",0,"n",[[10,1]],"","v"],["calcium carbonate",0,"70",0,"B",[[3,1]],"i","v"],["calcium gluconate",1,"",0,"A",[[1,1],[3,4]],"","vv"],["candesartan",0,"",0,"B",[[1,5]],"","v"],["captopril",0,"3–9",0,"A",[[0,1],[1,15],[13,1]],"v","uvv"],["carbamazepine",1,"20, 80",0,"A",[[1,4],[4,4],[5,1],[6,1],[13,1],[7,3],[8,11],[11,1],[9,39]],"v","vvuvvuvuv"],["carbamide peroxide",0,"21",0,"n",[[13,1]],"v","v"],["carbidopa",1,"",0,"A",[[9,2]],"","v"],["carbidopa-levodopa",1,"",1,"n",[[9,11]],"","v"],["carboprost",0,"",0,"A",[[3,1]],"","v"],["carvedilol",0,"",0,"A",[[1,18],[8,2]],"","vv"],["ceftriaxone",0,"",0,"A",[[7,1]],"","u"],["celecoxib",0,"",0,"B",[[4,4],[5,1],[7,2]],"","vuu"],["cephalexin",1,"",0,"B",[[2,2],[4,1],[5,1],[7,1]],"","uvuu"],["chlordiazepoxide",0,"",0,"B",[[1,1],[8,10],[11,1]],"","vvu"],["chlorpheniramine",0,"23",0,"n",[[1,1],[3,1]],"i","vv"],["chlorpromazine",0,"",0,"B",[[1,2],[8,5],[9,1]],"","vvv"],["chlorthalidone",0,"29",0,"B",[[1,3],[4,1],[5,1],[10,1]],"i","vvuv"],["cimetidine",0,"",0,"B",[[0,2],[1,10],[2,1],[3,1],[6,1],[8,8],[11,4],[9,3]],"","uvuvvvuv"],["cinacalcet",0,"",0,"n",[[10,1]],"","v"],["ciprofloxacin",1,"32",0,"A",[[1,7],[2,1],[13,1],[7,1],[8,1],[10,1],[11,1]],"v","vuvuvvu"],["cisplatin",0,"",0,"A",[[1,1],[2,1]],"","vu"],["citalopram",0,"",0,"B",[[1,1],[8,5],[9,1]],"","vvv"],["clarithromycin",0,"",0,"B",[[1,5],[3,1],[4,2],[5,1],[6,1],[7,2],[8,3],[9,1]],"","vvvuvuvv"],["clindamycin",0,"",0,"B",[[2,1],[3,1],[4,1],[5,1],[6,1]],"","uvvuv"],["clomipramine",0,"",0,"B",[[8,4]],"","v"],["clonazepam",0,"",0,"B",[[4,1],[5,1],[8,3],[9,6]],"","vuvv"],["clonidine",0,"",0,"A",[[1,7],[4,2],[7,2],[8,6],[11,1],[9,1]],"","vvuvuv"],["clopidogrel",0,"",0,"A",[[1,14],[9,2]],"","vv"],["clotrimazole",0,"",0,"B",[[2,1],[3,1],[6,1],[11,3]],"","uvvu"],["clozapine",1,"",0,"A",[[0,1],[8,9]],"","uv"],["coal tar",0,"54",0,"n",[[2,3],[13,1]],"v","uv"],["codeine",0,"23–25",0,"B",[[1,1],[2,4],[3,2],[4,3],[13,3],[7,3]],"v","vuvvvu"],["colchicine",1,"47",0,"A",[[1,1],[4,9],[5,7]],"i","vvu"],["combined oral contraceptive",1,"65",0,"n",[],"i",""],["conjugated estrogens",0,"66",0,"n",[],"v",""],["cromolyn",0,"",0,"B",[[6,1]],"","v"],["cyanocobalamin",0,"",0,"A",[[0,2]],"","u"],["cyclobenzaprine",0,"",0,"A",[[4,3],[5,3],[8,2]],"","vuv"],["cyclophosphamide",0,"",0,"A",[[0,3],[4,2],[5,2],[11,1],[9,1]],"","uvuuv"],["cytarabine",0,"",0,"B",[[6,1]],"","v"],["dabigatran",1,"",0,"B",[[1,12]],"","v"],["dalteparin",0,"",0,"B",[[1,7]],"","v"],["dantrolene",1,"",0,"A",[[4,3],[5,3],[8,1],[9,1]],"","vuvv"],["dapagliflozin",0,"",0,"n",[[1,1],[10,1]],"","vv"],["darbepoetin",0,"",0,"n",[[10,1]],"","v"],["daunorubicin",0,"",0,"B",[[6,1]],"","v"],["desmopressin",0,"",0,"B",[[0,3],[6,1],[10,2]],"","uvv"],["desvenlafaxine",0,"",0,"B",[[8,1]],"","v"],["dexamethasone",0,"",0,"A",[[0,1],[1,2],[3,1],[6,1],[9,3]],"","uvvvv"],["dextromethorphan",0,"23–25",0,"B",[[13,2],[8,4]],"v","vv"],["dextrose",0,"",0,"B",[[1,3],[3,2],[4,1],[5,1],[6,2],[10,2]],"","vvvuvv"],["diazepam",0,"84",0,"A",[[1,2],[2,1],[3,1],[4,1],[5,1],[6,1],[8,10],[11,1],[9,12]],"v","vuvvuvvuv"],["diclofenac",0,"",0,"B",[[4,2],[7,2]],"","vu"],["dicyclomine",0,"",0,"B",[[8,2]],"","v"],["digoxin",1,"26",0,"A",[[1,51],[4,1],[5,1],[7,1],[8,2],[10,2],[11,1]],"i","vvuuvvu"],["diltiazem",1,"",0,"A",[[1,28],[4,2],[5,1],[7,1],[8,1],[11,2],[9,1]],"","vvuuvuv"],["dinoprostone",1,"",0,"A",[[3,2]],"","v"],["diphenhydramine",0,"18",0,"A",[[2,4],[4,1],[6,3],[13,1],[7,1],[8,7],[9,1]],"v","uvvvuvv"],["diphenoxylate",0,"",0,"B",[[6,1]],"","v"],["disulfiram",0,"",0,"B",[[1,1],[8,3],[9,1]],"","vvv"],["divalproex",0,"",0,"B",[[8,2]],"","v"],["dobutamine",0,"",0,"A",[[1,9],[8,1]],"","vv"],["docusate",0,"",0,"A",[[1,2],[8,3],[9,1]],"","vvv"],["donepezil",1,"10",0,"A",[[1,2],[13,1],[9,13]],"v","vvv"],["dopamine",0,"",0,"A",[[1,7],[8,20],[9,33]],"","vvv"],["doxazosin",0,"",0,"B",[[1,3],[8,1],[11,5]],"","vvu"],["doxorubicin",0,"",0,"A",[[0,2],[1,1],[6,1]],"","uvv"],["doxycycline",0,"",0,"A",[[6,1],[11,1],[9,2]],"","vuv"],["duloxetine",0,"",0,"A",[[4,1],[5,1],[8,6]],"","vuv"],["dutasteride",0,"",0,"B",[[10,2],[11,4]],"","vu"],["edoxaban",0,"",0,"B",[[1,4]],"","v"],["edrophonium",0,"",0,"B",[[9,2]],"","v"],["empagliflozin",1,"",0,"n",[[10,1]],"","v"],["enalapril",0,"3–9",1,"A",[[1,12],[4,1],[5,1],[13,1]],"v","vvuv"],["enoxaparin",1,"",0,"A",[[1,8],[4,1],[5,1],[9,1]],"","vvuv"],["entacapone",0,"",0,"B",[[1,1],[9,2]],"","vv"],["epinephrine",1,"",0,"A",[[1,12],[12,1],[2,4],[3,1],[6,3],[13,2],[8,6]],"","vuuvvvv"],["eplerenone",0,"29",0,"B",[[1,16],[7,1],[10,1]],"i","vuv"],["epoetin alfa",1,"22",0,"A",[[0,1],[10,1],[11,1]],"i","uvu"],["erythromycin",0,"",0,"A",[[1,5],[2,5],[3,5],[4,1],[6,7],[7,2],[8,5],[11,1],[9,1]],"","vuvvvuvuv"],["escitalopram",0,"",0,"A",[[8,2]],"","v"],["esmolol",0,"",0,"B",[[1,5],[8,2]],"","vv"],["esomeprazole",0,"38",0,"n",[[13,1]],"v","v"],["estradiol",1,"",0,"B",[[11,3]],"","u"],["eszopiclone",0,"",0,"B",[[8,6]],"","v"],["etanercept",0,"",0,"B",[[4,2],[5,2],[6,1]],"","vuv"],["ethambutol",1,"76",0,"n",[],"i",""],["ethinyl estradiol",1,"",0,"B",[[11,7]],"","u"],["ethosuximide",0,"",0,"A",[[6,1],[9,6]],"","vv"],["etonogestrel",0,"",0,"A",[[11,3]],"","u"],["etoposide",0,"",0,"B",[[0,1]],"","u"],["ezetimibe",0,"",0,"B",[[1,4]],"","v"],["factor ix",0,"",0,"B",[[0,2],[1,1],[3,1]],"","uvv"],["factor viii",0,"",0,"B",[[0,6],[1,2],[6,1]],"","uvv"],["famotidine",1,"",0,"A",[[1,1],[2,1],[6,1],[8,2]],"","vuvv"],["febuxostat",0,"47",0,"B",[[4,4],[5,4]],"i","vu"],["fenofibrate",0,"",0,"B",[[1,2],[4,1],[5,1]],"","vvu"],["fentanyl",0,"40–41",0,"A",[[1,1],[3,1],[4,4],[13,1],[7,4],[8,2]],"v","vvvvuv"],["ferric citrate",0,"",0,"n",[[10,1]],"","v"],["ferrous sulfate",1,"",0,"A",[[0,3],[6,1]],"","uv"],["filgrastim",1,"63",0,"A",[[0,3],[13,1],[11,1]],"v","uvu"],["finasteride",1,"",0,"A",[[10,2],[11,5]],"","vu"],["finerenone",0,"",0,"n",[[10,1]],"","v"],["flavoxate",0,"82",0,"n",[[13,1]],"v","v"],["flecainide",0,"",0,"B",[[1,9],[7,1]],"","vu"],["fluconazole",0,"",0,"A",[[1,4],[2,3],[6,1],[11,1],[9,1]],"","vuvuv"],["fluorouracil",0,"",0,"B",[[1,1]],"","v"],["fluoxetine",1,"",1,"A",[[1,3],[6,1],[7,1],[8,17],[9,3]],"","vnuvv"],["fluphenazine",0,"",0,"B",[[8,4],[11,1]],"","vu"],["fluticasone",1,"42–43",0,"A",[[6,1]],"i","v"],["fluticasone/salmeterol",0,"43",0,"n",[],"i",""],["fluvastatin",0,"73",0,"n",[[1,2],[4,1],[5,1],[8,1]],"i","vvuv"],["fluvoxamine",0,"",0,"B",[[1,2],[8,10],[9,2]],"","vvv"],["folic acid",0,"",0,"A",[[0,11],[2,1],[3,2],[4,2],[5,2],[6,3],[8,1],[9,1]],"","uuvvuvvv"],["fondaparinux",0,"",0,"B",[[1,12]],"","v"],["fosfomycin",0,"",0,"n",[[7,2],[10,3]],"","uv"],["fosphenytoin",0,"",0,"A",[[6,1],[9,7]],"","vv"],["furosemide",1,"29–31, 35–36",1,"A",[[0,1],[1,19],[4,3],[5,2],[13,1],[7,1],[10,1]],"v","uvvuvuv"],["gabapentin",0,"",0,"A",[[4,2],[6,1],[7,2],[10,1],[9,23]],"","vvuvv"],["galantamine",0,"",0,"B",[[9,10]],"","v"],["gemfibrozil",0,"",0,"B",[[1,2],[4,1],[5,1]],"","vvu"],["gentamicin",1,"13–14, 51",1,"A",[[1,3],[2,1],[4,2],[5,2],[13,1],[7,1],[10,1]],"v","vuvuvuv"],["glatiramer",0,"",0,"B",[[9,1]],"","v"],["glipizide",1,"44",0,"n",[],"i",""],["glucocorticoids",0,"",0,"B",[[1,1],[3,1]],"","vv"],["griseofulvin",0,"",0,"B",[[1,1],[2,4],[11,1]],"","vuu"],["growth hormone",0,"",0,"B",[[4,1],[5,1]],"","vu"],["guanfacine",0,"",0,"B",[[1,1]],"","v"],["haloperidol",1,"",0,"A",[[1,2],[8,10],[11,1],[9,3]],"","vvuv"],["heparin",1,"",0,"A",[[0,2],[1,30],[3,2],[4,2],[5,2],[9,1]],"","uvvvuv"],["hepatitis b vaccine",0,"",0,"B",[[3,3],[6,1]],"","vv"],["herbal supplements",0,"",1,"n",[[1,2]],"","v"],["hydralazine",0,"",0,"A",[[1,8],[3,2],[8,1]],"","vvv"],["hydrochlorothiazide",1,"29, 35–36",0,"A",[[1,8],[13,1],[10,1]],"v","vvv"],["hydrocortisone",0,"",0,"A",[[2,3],[3,1],[4,1],[5,1],[6,1]],"","uvvuv"],["hydrogen peroxide",0,"21",0,"n",[[1,1],[4,1],[5,1],[6,1],[13,1]],"v","vvuvv"],["hydromorphone",0,"27–28",0,"A",[[4,2],[7,2]],"i","vu"],["hydroxychloroquine",0,"",0,"A",[[1,1],[2,1],[4,2],[5,1],[6,1]],"","vuvuv"],["hydroxyurea",0,"",0,"A",[[0,2],[8,1]],"","uv"],["hydroxyzine",0,"",0,"B",[[2,2],[3,1],[6,2],[8,5]],"","uvvv"],["ibandronate",0,"",0,"B",[[4,2],[5,2],[11,1]],"","vuu"],["ibuprofen",1,"62",0,"A",[[0,1],[1,6],[2,2],[3,1],[4,8],[5,3],[6,2],[13,1],[7,4],[8,1],[11,1]],"v","uvuvvuvvuvu"],["ibutilide",0,"",0,"B",[[1,3]],"","v"],["imipramine",0,"75",0,"B",[[1,2],[13,1],[8,7]],"v","vvv"],["indapamide",0,"29",0,"n",[[1,2]],"i","v"],["indomethacin",0,"62",0,"B",[[0,1],[1,8],[3,4],[4,6],[5,5],[6,1],[13,1],[7,1],[8,1]],"v","uvvvuvvuv"],["infliximab",0,"",0,"B",[[2,1],[4,2],[5,2]],"","uvu"],["insulin",1,"",0,"A",[[1,12],[3,8],[14,6],[6,7],[13,1],[8,7],[10,3],[9,1]],"","vvvvvvvv"],["insulin aspart",0,"48–49",0,"n",[],"i",""],["insulin detemir",0,"48–49",0,"n",[],"i",""],["insulin glargine",1,"48–49",0,"n",[],"i",""],["insulin glulisine",0,"49",0,"n",[],"i",""],["insulin lispro",1,"48–49",0,"n",[],"i",""],["insulin nph",1,"48–49",0,"n",[],"i",""],["insulin regular",1,"48–49",0,"n",[],"i",""],["ipratropium",1,"19",0,"n",[[13,1]],"v","v"],["irbesartan",0,"",0,"B",[[1,1]],"","v"],["iron",0,"",0,"B",[[0,14],[2,3],[3,4],[4,1],[5,1],[6,13],[13,1],[10,4],[11,1]],"","uuvvuvvvu"],["iron dextran",0,"",0,"B",[[0,2]],"","u"],["iron sucrose",0,"",0,"B",[[0,1]],"","u"],["isoniazid",1,"76",0,"B",[[1,1],[4,1],[7,1],[8,3],[11,1],[9,2]],"i","vvuvuv"],["isosorbide",0,"",0,"B",[[1,9],[11,1]],"","vu"],["itraconazole",0,"50",0,"n",[[1,6],[2,2],[3,1],[4,2],[5,1],[13,1],[7,2],[8,1],[11,4],[9,1]],"v","vuvvuvuvuv"],["ketoconazole",0,"",0,"B",[[1,10],[2,1],[8,3],[11,4],[9,2]],"","vuvuv"],["ketorolac",0,"53",0,"A",[[4,1],[13,1],[7,1]],"v","vvu"],["labetalol",0,"",0,"A",[[8,2],[9,1]],"","vv"],["lactulose",1,"57",0,"n",[[13,1]],"v","v"],["lamivudine",0,"",0,"B",[[6,1],[9,1]],"","vv"],["lamotrigine",0,"",0,"A",[[6,1],[8,1],[11,1],[9,26]],"","vvuv"],["leflunomide",0,"",0,"B",[[4,2],[5,1]],"","vu"],["letrozole",0,"",0,"B",[[11,2]],"","u"],["levalbuterol",0,"",0,"B",[[6,1]],"","v"],["levetiracetam",1,"",0,"A",[[9,24]],"","v"],["levodopa",1,"",0,"A",[[8,6],[9,9]],"","vv"],["levofloxacin",0,"32",0,"B",[[1,1],[13,1],[7,1],[10,1]],"v","vvuv"],["levonorgestrel",0,"",0,"A",[[11,3]],"","u"],["levothyroxine",1,"58",1,"A",[[1,1],[13,1]],"v","vv"],["lidocaine",0,"",0,"B",[[1,8],[2,1],[4,2],[5,2],[6,1],[8,1]],"","vuvuvv"],["lisinopril",1,"5–9",0,"A",[[1,10],[4,1],[5,1],[13,1],[10,1]],"v","vvuvv"],["lithium",1,"55–56",0,"A",[[1,6],[4,3],[5,2],[6,1],[13,1],[7,1],[8,19],[10,1],[11,1],[9,2]],"v","vvuvvuvvuv"],["loperamide",0,"",0,"A",[[8,2],[9,1]],"","vv"],["loratadine",0,"",0,"B",[[1,1]],"","v"],["lorazepam",1,"",0,"A",[[2,1],[6,1],[8,13],[11,1],[9,10]],"","uvvuv"],["losartan",1,"7",0,"A",[[1,7],[13,1],[10,1]],"v","vvv"],["lovastatin",0,"73",0,"n",[[1,6],[4,1],[5,1]],"i","vvu"],["lurasidone",0,"",0,"B",[[8,5]],"","v"],["magnesium sulfate",1,"",0,"A",[[3,14],[8,2]],"","vv"],["mannitol",0,"37",0,"B",[[1,1],[10,1]],"i","vv"],["medroxyprogesterone",0,"",0,"A",[[1,1],[3,1],[11,2]],"","vvu"],["meloxicam",0,"62",0,"B",[[4,3],[5,1],[13,1],[7,2]],"v","vuvu"],["memantine",1,"",0,"A",[[9,17]],"","v"],["meperidine",0,"",0,"B",[[3,2],[4,3],[7,3],[8,3]],"","vvuv"],["mercaptopurine",1,"",0,"B",[[1,1],[4,1],[5,1]],"","vvu"],["metformin",1,"",0,"A",[[1,2]],"","v"],["methadone",0,"",0,"A",[[3,1],[4,3],[6,1],[7,3],[8,3],[9,1]],"","vvvuvv"],["methenamine",0,"",0,"n",[[10,1]],"","v"],["methimazole",1,"",0,"A",[[6,1]],"","v"],["methocarbamol",0,"",0,"B",[[4,2],[5,2]],"","vu"],["methotrexate",1,"",0,"A",[[0,1],[1,1],[2,2],[3,2],[4,4],[5,2],[6,3],[7,1],[11,1]],"","uvuvvuvuu"],["methyldopa",0,"",0,"B",[[1,5],[8,4],[11,1]],"","vvu"],["methylergonovine",1,"",0,"A",[[3,5]],"","v"],["methylphenidate",1,"",0,"B",[[8,4]],"","v"],["methylprednisolone",1,"",0,"B",[[2,2],[4,1],[5,1]],"","uvu"],["metoclopramide",1,"",0,"A",[[1,1],[3,1],[4,1],[5,1],[6,1],[7,1],[9,2]],"","vvvuvuv"],["metolazone",0,"",0,"B",[[1,3],[4,1],[5,1],[10,1]],"","vvuv"],["metoprolol",1,"",0,"A",[[1,31],[7,1],[8,6]],"","vuv"],["metronidazole",0,"",0,"A",[[1,1],[3,1],[6,1],[11,1],[9,2]],"","vvvuv"],["midazolam",0,"",0,"B",[[8,2],[9,1]],"","vv"],["mifepristone",0,"",0,"B",[[3,2]],"","v"],["milrinone",0,"",0,"B",[[1,6]],"","v"],["mineral oil",0,"21",0,"n",[[3,1],[6,3],[13,1]],"v","vvv"],["minocycline",0,"",0,"B",[[6,1],[11,1]],"","vu"],["minoxidil",0,"",0,"B",[[1,1]],"","v"],["mirabegron",0,"",0,"B",[[7,4],[8,1],[10,1]],"","uvv"],["mirtazapine",0,"",0,"B",[[1,1],[8,5]],"","vv"],["misoprostol",1,"",0,"A",[[3,4]],"","v"],["montelukast",1,"59",0,"A",[[6,1],[13,1]],"v","vv"],["morphine",1,"60",0,"A",[[1,14],[2,4],[3,1],[4,13],[5,1],[7,12],[8,4],[11,1]],"i","vuvvuuvu"],["moxifloxacin",0,"",0,"B",[[1,1],[8,1]],"","vv"],["mupirocin",0,"",0,"B",[[2,1],[6,1]],"","uv"],["mycophenolate",0,"",0,"n",[[10,1]],"","v"],["nadolol",0,"",0,"B",[[1,5],[4,1],[5,1],[8,4]],"","vvuv"],["nafcillin",0,"",0,"B",[[1,1],[4,1],[5,1]],"","vvu"],["nalbuphine",0,"",0,"B",[[3,1],[4,3],[7,3]],"","vvu"],["naloxone",1,"64",0,"A",[[3,2],[4,6],[13,1],[7,6],[8,1]],"v","vvvuv"],["naltrexone",0,"",0,"A",[[4,3],[7,3],[8,2]],"","vuv"],["naproxen",1,"62",0,"B",[[0,1],[1,6],[4,5],[5,2],[6,1],[13,1],[7,3],[8,1]],"v","uvvuvvuv"],["neomycin",0,"13–14",0,"n",[[1,2],[2,2],[4,2],[5,2]],"i","vuvu"],["neostigmine",0,"",0,"B",[[4,3],[5,3],[8,2],[9,1]],"","vuvv"],["niacin",0,"",0,"B",[[1,2]],"","v"],["nicardipine",0,"",0,"B",[[1,5]],"","v"],["nifedipine",0,"",0,"A",[[1,13],[3,4],[8,1]],"","vvv"],["nitrofurantoin",1,"",0,"A",[[7,5],[10,3],[9,2]],"","uvv"],["nitroglycerin",1,"61",1,"A",[[1,53],[13,1],[11,1]],"i","vvu"],["nitroprusside",0,"",0,"B",[[1,6]],"","v"],["norepinephrine",0,"",0,"A",[[1,8],[4,3],[5,1],[6,1],[7,2],[8,19],[9,3]],"","vvuvuvv"],["nortriptyline",0,"75",0,"B",[[13,1],[8,3]],"v","vv"],["nystatin",0,"",0,"B",[[2,1],[3,2],[6,1],[11,2]],"","uvvu"],["olanzapine",1,"",0,"A",[[8,8],[9,1]],"","vv"],["olmesartan",0,"",0,"B",[[1,1]],"","v"],["omalizumab",0,"",0,"B",[[6,1]],"","v"],["omeprazole",1,"",0,"A",[[1,2],[2,1],[6,1],[9,1]],"","vuvv"],["ondansetron",1,"",0,"A",[[11,1]],"","u"],["oxybutynin",1,"82",0,"B",[[13,1],[7,2],[10,1]],"v","vuv"],["oxycodone",0,"",0,"A",[[2,1],[4,4],[7,4],[9,1]],"","uvuv"],["oxytocin",1,"",0,"A",[[3,21],[11,1]],"","vu"],["paclitaxel",0,"",0,"A",[[1,1],[8,1]],"","vv"],["paliperidone",0,"",0,"B",[[8,2]],"","v"],["pancuronium",0,"",0,"B",[[4,1],[5,1]],"","vu"],["pantoprazole",1,"39",0,"n",[[13,1]],"v","v"],["paroxetine",0,"",0,"B",[[1,1],[6,1],[8,12],[11,1]],"","vnvu"],["patiromer",0,"",0,"n",[[10,1]],"","v"],["pegfilgrastim",0,"",0,"B",[[0,2]],"","u"],["penicillin",1,"",0,"A",[[0,2],[1,3],[2,5],[3,3],[4,1],[5,1],[6,6]],"","uvuvvuv"],["penicillin g",0,"",0,"B",[[1,1],[3,1],[4,1],[5,1]],"","vvvu"],["pentazocine",0,"",0,"B",[[4,5],[7,5]],"","vu"],["permethrin",0,"",0,"B",[[2,1]],"","u"],["phenazopyridine",1,"",0,"A",[[7,4],[10,2]],"","uv"],["phenelzine",1,"",0,"A",[[8,7]],"","v"],["phenobarbital",0,"",0,"A",[[1,7],[3,1],[4,1],[6,1],[7,1],[8,6],[11,1],[9,30]],"","vvvvuvuv"],["phenylephrine",0,"",0,"B",[[9,1]],"","v"],["phenytoin",1,"",0,"A",[[0,1],[1,7],[3,1],[4,3],[6,4],[7,3],[8,8],[11,3],[9,41]],"","uvvvvuvuv"],["phytonadione",1,"",0,"B",[[3,2]],"","v"],["pitavastatin",0,"73",0,"n",[[1,1]],"i","v"],["polyethylene glycol 3350 with electrolytes",0,"45",0,"n",[],"v",""],["potassium chloride",1,"",0,"A",[[1,1],[3,2]],"","vv"],["potassium citrate",0,"",0,"n",[[10,1]],"","v"],["pramipexole",0,"",0,"B",[[8,1],[9,1]],"","vv"],["prasugrel",0,"",0,"B",[[1,4]],"","v"],["pravastatin",0,"73",0,"B",[[1,5],[4,1],[5,1]],"i","vvu"],["prazosin",0,"",0,"B",[[1,4],[8,1],[11,2]],"","vvu"],["prednisolone",0,"",0,"B",[[9,1]],"","v"],["prednisone",1,"",0,"A",[[0,3],[1,3],[2,2],[4,2],[5,2],[6,4],[9,1]],"","uvuvuvv"],["pregabalin",0,"67, 69",0,"B",[[4,3],[5,1],[13,2],[7,2],[9,22]],"v","vuvuv"],["probenecid",0,"",0,"B",[[4,7],[5,5],[7,3],[8,1]],"","vuuv"],["procainamide",0,"",0,"B",[[0,1],[1,13],[4,1],[5,1]],"","uvvu"],["prochlorperazine",0,"",0,"B",[[1,2],[11,1]],"","vu"],["progesterone",0,"",0,"B",[[3,14],[11,7]],"","vu"],["promethazine",0,"",0,"B",[[3,1]],"","v"],["propranolol",0,"",0,"A",[[1,19],[4,1],[5,1],[8,12],[11,2]],"","vvuvu"],["propylthiouracil",1,"",0,"A",[[0,1],[6,1]],"","uv"],["protamine",1,"",0,"B",[[1,1]],"","v"],["psyllium",0,"",0,"B",[[1,1]],"","v"],["pyrazinamide",1,"76",0,"n",[],"i",""],["pyridostigmine",1,"",0,"A",[[4,3],[5,3],[8,1],[9,2]],"","vuvv"],["quetiapine",0,"",0,"A",[[8,6]],"","v"],["quinidine",0,"",0,"B",[[0,1],[1,7],[8,1],[9,2]],"","uvvv"],["radioactive iodine",0,"",0,"B",[[6,1]],"","v"],["ramelteon",0,"",0,"B",[[8,3]],"","v"],["ramipril",0,"5–9",0,"B",[[1,7],[13,1]],"v","vv"],["ranolazine",0,"",0,"B",[[1,4],[4,1],[5,1]],"","vvu"],["rasagiline",0,"",0,"B",[[9,3]],"","v"],["regular insulin",1,"",0,"B",[[6,1],[13,1]],"","vv"],["rho(d) immune globulin",1,"",0,"A",[[3,6]],"","v"],["rifampin",1,"76",0,"B",[[1,12],[4,3],[5,2],[6,1],[13,1],[7,2],[8,6],[11,2],[9,3]],"v","vvuvvuvuv"],["risedronate",0,"",0,"B",[[4,1],[5,1],[11,1]],"","vuu"],["risperidone",1,"",0,"A",[[8,8]],"","v"],["rituximab",0,"",0,"B",[[0,2],[4,1],[5,1],[6,1]],"","uvuv"],["rivaroxaban",0,"",0,"A",[[1,5]],"","v"],["rivastigmine",0,"",0,"B",[[9,9]],"","v"],["rocuronium",0,"",0,"B",[[4,2],[5,2]],"","vu"],["ropinirole",0,"",0,"B",[[1,1],[8,1],[9,1]],"","vvv"],["rosuvastatin",0,"73",0,"B",[[1,4]],"i","v"],["sacubitril",0,"",0,"B",[[1,7]],"","v"],["salicylic acid",0,"54",0,"n",[[2,8],[13,1]],"v","uv"],["salmeterol",1,"19, 43",0,"B",[[13,1],[8,1]],"v","vv"],["selegiline",0,"",0,"B",[[8,3],[9,4]],"","vv"],["senna",0,"",0,"A",[[4,1],[5,1]],"","vu"],["sertraline",1,"",0,"A",[[1,1],[6,1],[8,10],[11,1],[9,2]],"","vnvuv"],["sevelamer",0,"",0,"n",[[10,1]],"","v"],["sildenafil",1,"71",0,"A",[[1,3],[13,1],[11,4]],"v","vvu"],["silodosin",0,"",0,"B",[[8,1],[11,4]],"","vu"],["silver sulfadiazine",1,"",0,"B",[[2,3]],"","u"],["simvastatin",0,"73",0,"A",[[1,7],[4,1],[5,1]],"i","vvu"],["sodium bicarbonate",0,"70",0,"n",[[1,3],[3,1],[4,1],[7,1],[10,1],[9,1]],"i","vvvuvv"],["sodium polystyrene sulfonate",0,"52",0,"n",[],"i",""],["sodium zirconium cyclosilicate",0,"",0,"n",[[10,1]],"","v"],["solifenacin",0,"",0,"B",[[7,3]],"","u"],["sotalol",0,"",0,"B",[[1,9],[8,3]],"","vv"],["spironolactone",1,"29, 35–36",0,"A",[[1,24],[13,2],[7,1],[10,1],[11,1]],"v","vvuvu"],["streptomycin",0,"13–14",0,"n",[[4,1],[5,1]],"i","vu"],["succinylcholine",0,"",0,"B",[[1,3],[4,2],[5,2],[9,1]],"","vvuv"],["sucralfate",1,"",0,"A",[[1,1],[9,1]],"","vv"],["sulfamethoxazole",1,"",0,"A",[[6,1]],"","v"],["sulfasalazine",0,"",0,"B",[[4,2],[5,1],[6,1]],"","vuv"],["tacrolimus",0,"",0,"n",[[6,1],[10,1]],"","vv"],["tadalafil",0,"",0,"A",[[1,1],[11,5]],"","vu"],["tamoxifen",0,"",0,"B",[[1,1],[11,2]],"","vu"],["tamsulosin",1,"77",0,"A",[[13,1],[8,1],[10,1],[11,3]],"v","vvvu"],["tapentadol",0,"",0,"B",[[4,2],[7,2]],"","vu"],["temazepam",0,"",0,"B",[[1,2],[8,2],[11,1]],"","vvu"],["tenecteplase",0,"",0,"B",[[1,4]],"","v"],["terazosin",0,"",0,"B",[[1,3],[8,1],[10,1],[11,6]],"","vvvu"],["terbinafine",0,"",0,"B",[[1,1],[2,2]],"","vu"],["terbutaline",0,"",0,"A",[[1,1],[3,3],[8,2]],"","vvv"],["teriparatide",0,"",0,"B",[[4,2],[5,2]],"","vu"],["testosterone",0,"",0,"B",[[4,1],[8,1],[11,9]],"","vvu"],["tetracycline",0,"",1,"B",[[0,1],[2,3],[3,1],[4,2],[5,2],[6,1]],"","uuvvuv"],["theophylline",1,"81",0,"A",[[1,3],[4,2],[5,2],[13,1],[8,2],[9,3]],"v","vvuvvv"],["thioridazine",0,"",0,"B",[[8,5],[11,1]],"","vu"],["ticagrelor",0,"",0,"B",[[1,4]],"","v"],["tiotropium",0,"19, 43",0,"n",[[13,1]],"v","v"],["tizanidine",0,"",0,"B",[[4,3],[5,3]],"","vu"],["tobramycin",0,"13–14",0,"B",[[1,3],[4,1],[5,1]],"i","vvu"],["tolterodine",0,"82",0,"B",[[1,1],[13,1],[7,3],[10,1]],"v","vvuv"],["tolvaptan",0,"",0,"n",[[10,2]],"","v"],["topiramate",0,"",0,"B",[[1,1],[11,1],[9,34]],"","vuv"],["torsemide",0,"29",0,"B",[[1,5],[4,1],[5,1],[10,1],[9,1]],"i","vvuvv"],["tramadol",0,"",0,"A",[[1,2],[4,5],[5,2],[7,3],[8,4]],"","vvuuv"],["tranylcypromine",1,"",0,"B",[[8,7]],"","v"],["trastuzumab",0,"",0,"B",[[11,1]],"","u"],["trazodone",1,"",0,"B",[[1,3],[6,1],[8,11],[9,1]],"","vnvv"],["triamterene",0,"29",0,"B",[[1,12]],"i","v"],["trihexyphenidyl",0,"",0,"B",[[8,3],[9,2]],"","vv"],["trimethoprim",1,"",0,"A",[[1,7],[10,1]],"","vv"],["valacyclovir",0,"",0,"B",[[2,2],[3,1],[4,1],[5,1]],"","uvvu"],["valproate",1,"",0,"B",[[1,1],[8,3],[9,3]],"","vvv"],["valproic acid",1,"",0,"A",[[4,2],[6,1],[7,2],[8,3],[9,30]],"","vvuvv"],["valsartan",0,"",0,"A",[[1,10]],"","v"],["vancomycin",1,"85",0,"A",[[4,2],[5,2],[13,1]],"i","vuv"],["varicella vaccine",0,"",1,"n",[[2,1]],"","u"],["vasopressin",0,"",0,"B",[[0,1],[1,2]],"","uv"],["vecuronium",0,"",0,"B",[[4,2],[5,2]],"","vu"],["venlafaxine",1,"",0,"A",[[6,1],[8,10]],"","nv"],["verapamil",0,"",0,"A",[[1,28],[4,2],[5,1],[7,1],[8,1],[11,1],[9,2]],"","vvuuvuv"],["vibegron",0,"",0,"n",[[10,1]],"","v"],["vinblastine",0,"",0,"B",[[0,1],[1,1]],"","uv"],["vincristine",1,"",0,"A",[[0,2],[6,2]],"","uv"],["vitamin d",0,"",0,"B",[[2,4],[3,1],[4,11],[5,8],[6,1],[10,4]],"","uvvuvv"],["vitamin k",1,"",0,"B",[[1,12],[3,3],[6,1],[8,1]],"","vvvv"],["warfarin",1,"",0,"A",[[1,33],[3,2],[4,5],[5,2],[13,1],[7,3],[8,3],[10,1],[11,2],[9,5]],"","vvvuvuvvuv"],["zafirlukast",0,"",0,"B",[[1,1],[6,1]],"","vv"],["zaleplon",0,"",0,"B",[[8,6]],"","v"],["zidovudine",0,"",0,"B",[[0,1],[6,1]],"","uv"],["ziprasidone",0,"",0,"B",[[1,3],[8,5]],"","vv"],["zoledronic acid",0,"",0,"B",[[4,2],[5,1],[7,1]],"","vuu"],["zolpidem",0,"87",0,"A",[[13,1],[8,6]],"v","vv"]];
+
+/* ================= ATI FOCUSED REVIEW — data =================
+   Baseline figures come from the user's ATI Pharmacology report (Nov 22, 2026, pp. 1–6) as summarized in the 2.3 prompt.
+   No personal identifiers are stored. ATI percentages are NOT converted into HESI scores or pass predictions. */
+const ATI_BASE = {
+  date: "Nov 22, 2026", overall: [58.3, 42, 72], target: 80,
+  areas: [["Health promotion & maintenance", 66.7, 3], ["Psychosocial integrity", 100, 1], ["Pharmacological therapies", 65.9, 44], ["Clinical judgment", 41.7, 24]],
+  thinking: [["Foundational thinking", 83.3], ["Clinical application", 64.3], ["Clinical judgment", 41.7], ["Bloom: remember", 50], ["Bloom: understand", 85.7], ["Bloom: apply", 47.8], ["Bloom: analyze", 38.9], ["Bloom: evaluate", 73.3]],
+  acute: [["Acute conditions", 44.8, 29], ["Chronic conditions", 61.5, 13]],
+  cj: [["recognize", "Recognize cues", 20, 5], ["analyze", "Analyze cues", null, null], ["prioritize", "Prioritize hypotheses", 75, 4], ["generate", "Generate solutions", 28.6, 7], ["act", "Take actions", 66.7, 6], ["evaluate", "Evaluate outcomes", 0, 2]],
+  pn: [["PN implementation", 44.4, 18], ["Priority setting", 50, 8], ["Data collection", 59.1, 22], ["Planning", 58.3, 12], ["Evaluation", 71.4, 14]],
+  body: [["Cardiovascular", 44.4, 18], ["Endocrine", 58.8, 17], ["Cognition/sensation", 20, 5], ["Immunity", 50, 4], ["Excretion", 0, 1], ["Gastrointestinal", 80, 5], ["Oxygenation", 83.3, 6], ["Mobility", 100, 2]],
+  time: "34 min practice · 27 min focused review"
+};
+const CJ_SKILLS = [["recognize", "Recognize cues"], ["analyze", "Analyze cues"], ["prioritize", "Prioritize hypotheses"], ["generate", "Generate solutions"], ["act", "Take actions"], ["evaluate", "Evaluate outcomes"]];
+const ATI_GROUPS = [["cardio", "Cardiovascular"], ["endo", "Endocrine"], ["neuro", "Neuro · psych · sensation"], ["safety", "Medication safety"], ["renal", "Renal · electrolytes"], ["infect", "Antibiotics · immunity"], ["resp", "Respiratory"], ["calc", "Calculations"]];
+/* missed ATI points per body function (points × (1 − %)) drive the weighting, together with harm potential */
+const ATI_AREA_MISS = { Cardiovascular: 10, Endocrine: 7, "Cognition/sensation": 4, Immunity: 2, Excretion: 1, Gastrointestinal: 1, Oxygenation: 1, Mobility: 0 };
+
+/* k, title, group, ATI body function, harm(1-3), linked cards, lesson */
+const ATI_TOPICS = [
+ { k: "nitro", n: "Nitroglycerin — rescue vs prevention", g: "cardio", area: "Cardiovascular", harm: 3, cards: ["nitroglycerin", "sildenafil"], src: "PDF p. 61 · ATI p. 2",
+   mech: "Nitrates relax venous (and arterial) smooth muscle → less blood returning to the heart (preload) → the heart needs less oxygen → angina eases. That same vasodilation causes headache and hypotension.",
+   cues: ["Chest pain at rest or with exertion", "Headache after a dose = expected", "Dizziness, SBP falling = dangerous", "PDE5 inhibitor (sildenafil, tadalafil) taken recently"],
+   pre: ["BP and HR (hold/clarify per order if hypotensive)", "Ask about PDE5 inhibitors (sildenafil 24 h, tadalafil 48 h is the usual teaching window)", "Pain rating and character"],
+   act: "Sublingual for an attack: sit the patient down, give 1 tablet/spray, check BP; outpatient teaching — call 911 if pain is not better or worse 5 minutes after the FIRST dose. Patch/ointment = prevention, not rescue.",
+   follow: ["Pain relief and BP after each dose", "Remove patch for the ordered nitrate-free interval (often 10–12 h) to prevent tolerance", "Rotate sites; wear gloves; remove old patch/ointment before applying new"],
+   teach: ["Keep SL tablets in the original dark glass bottle", "Expect headache; rise slowly", "Never combine with ED drugs", "Don't use the patch to treat an acute attack"],
+   why: "NITRO 'Nixes preload'. Patch prevents, tablet rescues." },
+ { k: "enalapril", n: "Enalapril — cough vs angioedema", g: "cardio", area: "Cardiovascular", harm: 3, cards: ["enalapril", "lisinopril"], src: "PDF pp. 2–9 · ATI p. 2",
+   mech: "ACE inhibitors stop angiotensin II formation (BP falls, aldosterone falls → K⁺ rises) and stop bradykinin breakdown (bradykinin builds up → dry cough, angioedema).",
+   cues: ["Dry, nonproductive cough = annoying, report", "Swelling of lips/tongue/face, hoarseness, stridor = emergency", "K⁺ creeping above range", "Creatinine rising with less urine"],
+   pre: ["BP vs the ordered parameter", "K⁺, creatinine/BUN", "Ask about pregnancy and potassium salt substitutes"],
+   act: "Angioedema: stop the drug, call for emergency help, stay with the client, protect the airway. Cough: report; the provider may switch to an ARB.",
+   follow: ["BP after first dose (fall risk)", "K⁺ and creatinine trend", "Airway — angioedema can happen after years"],
+   teach: ["Rise slowly", "No salt substitutes (KCl) unless prescribed", "Report swelling or breathing trouble immediately", "Report pregnancy — stop the drug"],
+   why: "-PRIL: Pee less K⁺ (K⁺ up), Really Irritating Little cough." },
+ { k: "furosemide", n: "Furosemide — recommending high-potassium foods", g: "cardio", area: "Cardiovascular", harm: 3, cards: ["furosemide", "kcl", "digoxin"], src: "PDF pp. 29–31 · ATI p. 2",
+   mech: "Loop diuretics block sodium-potassium-chloride reabsorption in the loop of Henle → large water loss, and K⁺, Mg²⁺, Na⁺, Ca²⁺ are lost too.",
+   cues: ["Muscle weakness, cramps, leg weakness, flat T waves/U waves = low K⁺", "Dizziness, orthostasis, thirst = volume depletion", "Weight loss, less edema, clearer lungs = working", "Tinnitus with rapid IV/high dose"],
+   pre: ["K⁺ (and Mg²⁺) before giving", "BP/orthostatics, weight, I&O", "Digoxin on board? Low K⁺ raises digoxin toxicity risk"],
+   act: "Low K⁺ before a dose: hold and report per order/protocol; replacement must be ordered. Potassium-rich foods only if kidney function and the ordered diet allow.",
+   follow: ["Daily weight same time/scale", "Urine output", "Repeat K⁺ after replacement", "Lung sounds and edema"],
+   teach: ["Take in the morning", "Potassium foods (bananas, oranges, potatoes, spinach) when allowed by your diet order", "Rise slowly", "Weigh daily; report gain of about 2–3 lb/day or 5 lb/week (common teaching)"],
+   why: "Loop = Lose K⁺. Spironolactone = Spares K⁺." },
+ { k: "f_e", n: "Fluid & electrolyte imbalance — assisting with care", g: "renal", area: "Excretion", harm: 3, cards: ["kcl", "magsulfate", "sps", "furosemide", "spironolactone"], src: "PDF pp. 29, 52 · ATI p. 2",
+   mech: "Potassium and magnesium control muscle and heart cell excitability. Too low → weakness and arrhythmias; too high → weakness, peaked T waves, dangerous rhythms.",
+   cues: ["Low K⁺: weakness, cramps, flat T/U waves, constipation", "High K⁺: muscle weakness, peaked T waves, bradycardia", "Low Mg²⁺: tremor, hyperreflexia, torsades risk", "High Mg²⁺: loss of reflexes, low RR, hypotension"],
+   pre: ["Know the cause (diuretic, ACE inhibitor, kidney injury, vomiting)", "ECG/telemetry when ordered", "Urine output before potassium replacement"],
+   act: "Never give IV potassium by push; give replacement only as ordered, diluted, by pump per policy. Report critical values immediately.",
+   follow: ["Repeat level after replacement", "ECG changes resolve", "Reflexes/RR with magnesium"],
+   teach: ["Take oral KCl with food and a full glass of water", "Report palpitations, weakness"],
+   why: "K⁺ HIGH = 'peaked' T. K⁺ LOW = 'low and slow' muscles." },
+ { k: "levothyroxine", n: "Levothyroxine — monitoring for toxicity", g: "endo", area: "Endocrine", harm: 2, cards: ["levothyroxine"], src: "PDF p. 58 · ATI p. 2",
+   mech: "Synthetic T4 replaces missing thyroid hormone; TSH falls back toward normal as replacement becomes adequate (primary hypothyroidism).",
+   cues: ["Too much: tachycardia, palpitations, heat intolerance, insomnia, weight loss, chest pain", "Too little: fatigue, weight gain, cold intolerance, constipation, bradycardia", "TSH high = under-replaced; TSH low = over-replaced (primary)"],
+   pre: ["Apical pulse/BP — older adults and heart disease start low", "TSH trend", "Timing relative to calcium/iron/antacids"],
+   act: "Chest pain, new tachycardia or dysrhythmia → hold and report. Give every morning on an empty stomach, 30–60 min before breakfast.",
+   follow: ["TSH about 6–8 weeks after a dose change (per prescriber)", "Symptoms over weeks, not days"],
+   teach: ["Take same time daily with water, empty stomach", "Separate calcium, iron, antacids by about 4 hours", "Lifelong therapy; don't switch brands without telling the provider", "Report palpitations or chest pain"],
+   why: "Levo = 'Lift' metabolism: too much looks hyper, too little looks hypo." },
+ { k: "dm_bb", n: "Diabetes + beta blockers — prioritizing care", g: "endo", area: "Endocrine", harm: 3, cards: ["metoprolol", "glipizide", "lispro"], src: "ATI p. 2",
+   mech: "Beta blockers blunt the adrenaline warning signs of hypoglycemia (tremor, palpitations, tachycardia). Sweating is cholinergic and usually persists; neuroglycopenic signs (confusion, irritability) still appear.",
+   cues: ["Sweating, confusion, irritability, slurred speech in a patient on insulin/sulfonylurea + metoprolol", "No tachycardia does NOT rule out hypoglycemia"],
+   pre: ["Check glucose when symptoms are vague", "Know who is on insulin or a sulfonylurea"],
+   act: "Check the glucose now; treat hypoglycemia per protocol (15 g fast carbohydrate if alert and able to swallow; otherwise ordered IV dextrose/glucagon).",
+   follow: ["Recheck glucose in 15 minutes", "Look for the cause (missed meal, dose timing)"],
+   teach: ["Check glucose more often; don't rely on a racing heart as a warning", "Carry fast carbohydrate"],
+   why: "Beta blocker hides the 'beat' — but not the sweat or the confusion." },
+ { k: "a1c", n: "A1c — glucose control over time", g: "endo", area: "Endocrine", harm: 1, cards: ["metformin"], src: "ATI p. 2",
+   mech: "A1c reflects average glucose over about 2–3 months (red-cell lifespan). A point-of-care glucose is right now.",
+   cues: ["Rising A1c = long-term control worsening", "Low bedside glucose = act now regardless of A1c"],
+   pre: ["Know which number the question asks about"],
+   act: "Bedside glucose drives immediate actions (insulin coverage, hypoglycemia treatment); A1c guides long-term plan changes by the provider.",
+   follow: ["A1c usually rechecked about every 3 months when changing therapy"],
+   teach: ["A1c goal is individualized (often <7% for many adults per provider)", "Daily checks still needed"],
+   why: "A1c = 'Average over 3 months'." },
+ { k: "herbal_dm", n: "Diabetes and herbal supplements", g: "endo", area: "Endocrine", harm: 2, cards: ["metformin", "glipizide"], src: "Review: Herbals · ATI p. 2",
+   mech: "Some supplements can lower glucose or interact with drugs; products vary in content and purity.",
+   cues: ["New shakiness/sweating after starting a supplement", "Patient says 'it's natural so it's safe'"],
+   pre: ["Full medication reconciliation including herbs, vitamins, OTCs"],
+   act: "Don't approve or add supplements yourself; record them and report to the provider/pharmacist; monitor glucose.",
+   follow: ["Glucose pattern after starting/stopping a product"],
+   teach: ["Tell every provider and pharmacist about supplements", "Check with the pharmacist before adding one"],
+   why: "Natural ≠ neutral." },
+ { k: "fluoxetine", n: "Fluoxetine — expected vs serotonin syndrome", g: "neuro", area: "Cognition/sensation", harm: 3, cards: ["fluoxetine", "sertraline", "phenelzine"], src: "ATI p. 2 · Review: Herbals",
+   mech: "SSRIs block serotonin reuptake. Mood benefit takes weeks; early side effects (nausea, insomnia, sexual dysfunction) come first.",
+   cues: ["Agitation, confusion, fever, sweating, tremor, hyperreflexia/clonus, diarrhea = serotonin syndrome", "New or worse suicidal thoughts, especially young adults/early therapy", "Nausea, headache in week 1 = expected"],
+   pre: ["Other serotonergic drugs (MAOIs, tramadol, triptans, linezolid, St. John's wort)", "Suicide risk screening"],
+   act: "Suspected serotonin syndrome → hold serotonergic drugs and notify immediately. Never start within the MAOI washout (fluoxetine needs about 5 weeks before an MAOI because of its long half-life).",
+   follow: ["Mood and safety every visit", "Expect benefit at about 2–6 weeks"],
+   teach: ["Don't stop abruptly", "Avoid St. John's wort", "Report agitation, fever, muscle twitching"],
+   why: "Serotonin syndrome: 'HARM' — Hyperthermia, Autonomic instability, Rigidity/clonus, Mental status change." },
+ { k: "carbidopa", n: "Carbidopa/levodopa — evaluating teaching", g: "neuro", area: "Cognition/sensation", harm: 2, cards: ["carbidopa", "benztropine"], src: "ATI p. 2",
+   mech: "Levodopa becomes dopamine in the brain; carbidopa stops it being converted in the body first, so more reaches the brain and less nausea occurs.",
+   cues: ["Better gait, less rigidity/tremor = working", "Orthostatic dizziness = common", "Involuntary writhing movements (dyskinesias) = too much effect", "'Wearing off' before the next dose"],
+   pre: ["Orthostatic BP", "Mobility/fall risk", "Timing of doses and meals"],
+   act: "Give on schedule (timing matters); report dyskinesias, hallucinations, or wearing off. Never stop abruptly (risk of a severe reaction resembling neuroleptic malignant syndrome).",
+   follow: ["Function: walking, ADLs", "Orthostasis"],
+   teach: ["High-protein meals and iron can reduce absorption — keep protein consistent/spaced as advised", "Urine/sweat may darken", "Rise slowly"],
+   why: "Carbi DOPA = DOPAmine delivered." },
+ { k: "eardrops", n: "Ear drops technique", g: "neuro", area: "Cognition/sensation", harm: 1, cards: ["carbamide"], src: "PDF p. 21 · ATI p. 2",
+   mech: "Straightening the ear canal lets drops reach the canal; warm drops prevent dizziness from cold fluid stimulating the inner ear.",
+   cues: ["Child under 3: pull pinna DOWN and BACK", "Age 3 and older/adults: UP and BACK", "Ear drainage or known perforation = clarify before ceruminolytics"],
+   pre: ["Right ear/drug/patient", "Ask about tubes or perforated eardrum", "Warm bottle in hands"],
+   act: "Position affected ear up, straighten canal by age, instill without touching the dropper, keep head tilted about 5 minutes (or per label).",
+   follow: ["Comfort, drainage, hearing"],
+   teach: ["Don't use cotton swabs deep in the canal", "Report pain or dizziness"],
+   why: "Little kids, little pull — DOWN. Grown-ups look UP." },
+ { k: "unfamiliar", n: "Preparing to give an unfamiliar medication", g: "safety", area: "Cardiovascular", harm: 3, cards: [], src: "ATI p. 2",
+   mech: "Safety principle: never give a medication you can't explain — indication, usual dose, route, adverse effects, what to monitor.",
+   cues: ["Order for a drug you don't recognize", "Dose seems unusual for the route"],
+   pre: ["Look it up in a current drug reference (facility-approved)", "Check allergies, contraindications, labs"],
+   act: "Verify before giving; consult the pharmacist or RN when unsure. Don't give first and look up later.",
+   follow: ["Document; monitor for the expected effect"],
+   teach: ["Explain purpose to the client before giving"],
+   why: "If you can't explain it, don't give it." },
+ { k: "check_nurse", n: "Evaluating a newly licensed nurse's med pass", g: "safety", area: "Cardiovascular", harm: 3, cards: [], src: "ATI p. 2",
+   mech: "Safe administration = rights + two identifiers + allergy check + label/order match + documentation AFTER giving.",
+   cues: ["Uses room number as an identifier", "Documents before giving", "Leaves pills at the bedside", "Skips allergy check"],
+   pre: ["Know your facility policy"],
+   act: "Intervene before the error reaches the client; report through the chain of command/incident process as required.",
+   follow: ["Reassess the client if a dose was given in error; notify"],
+   teach: [],
+   why: "Two IDs, check allergies, chart after." },
+ { k: "allergy", n: "Identifying an allergic reaction", g: "safety", area: "Immunity", harm: 3, cards: ["epinephrine", "diphenhydramine"], src: "PDF p. 18 · ATI p. 2",
+   mech: "Mild allergy = local histamine effects (itching, hives). Anaphylaxis = systemic: airway swelling, bronchospasm, hypotension.",
+   cues: ["Hives only, stable vitals = mild", "Stridor, wheeze, throat tightness, hypotension, GI cramps = anaphylaxis"],
+   pre: ["Allergy history before every new drug"],
+   act: "Stop the suspected drug/infusion; call for help; airway; IM epinephrine per protocol is first-line for anaphylaxis (antihistamines/steroids are adjuncts).",
+   follow: ["VS frequently; biphasic reaction possible", "Document and update the allergy record"],
+   teach: ["Wear allergy ID; carry auto-injector if prescribed"],
+   why: "Airway + hypotension = Epinephrine Early." },
+ { k: "contra", n: "Identifying a contraindication to administration", g: "safety", area: "Cardiovascular", harm: 3, cards: [], src: "PDF p. 8 · ATI p. 2",
+   mech: "A dose may be unsafe because of an allergy, a vital sign, a lab value, or the client's condition — compared with the ORDER's parameters and protocol, not a memorized universal number.",
+   cues: ["Apical pulse below the ordered parameter before digoxin/metoprolol", "K⁺ low before furosemide/digoxin", "New swallowing problem with oral meds"],
+   pre: ["Read the order's hold parameters", "Latest labs and vitals"],
+   act: "Hold within role per order/protocol, report, document. Clarify unclear orders before giving.",
+   follow: ["Reassess and follow the prescriber's response"],
+   teach: [],
+   why: "Parameters come from the order, not from memory." },
+ { k: "gentamicin", n: "Gentamicin — notifying the provider of adverse effects", g: "infect", area: "Excretion", harm: 3, cards: ["gentamicin", "vancomycin"], src: "PDF pp. 12–14, 51 · ATI p. 2",
+   mech: "Aminoglycosides bind the bacterial ribosome; they accumulate in the inner ear and kidney tubules.",
+   cues: ["Tinnitus, vertigo, hearing loss", "Rising creatinine, falling urine output", "Peak/trough out of ordered range"],
+   pre: ["Creatinine/BUN, urine output", "Hearing/balance complaints", "Level timing per the ordered regimen"],
+   act: "New tinnitus or rising creatinine before a dose → hold and report promptly (don't wait for tomorrow's labs).",
+   follow: ["Levels as ordered", "Urine output, creatinine trend", "Hearing"],
+   teach: ["Report ringing, dizziness, less urine"],
+   why: "Gentamicin 'Gets ears and kidneys'." },
+ { k: "tetracycline", n: "Tetracycline", g: "infect", area: "Immunity", harm: 2, cards: ["tetracycline"], src: "ATI p. 2",
+   mech: "Binds bacterial ribosome (30S). Binds calcium/iron/magnesium/aluminum — which also blocks its absorption — and deposits in developing teeth.",
+   cues: ["Taking with milk/antacids/iron", "Sunburn on therapy", "Pregnant or a young child"],
+   pre: ["Pregnancy, age", "Other meds with cations"],
+   act: "Separate from cation products per label; tetracycline itself on an empty stomach with water (doxycycline may be taken with food).",
+   follow: ["Infection response; diarrhea"],
+   teach: ["Sunscreen", "Full glass of water, stay upright 30 min", "Finish course"],
+   why: "TETRA: Teeth, Esophagus, Tan, Remove dairy." },
+ { k: "varicella", n: "Varicella vaccine contraindications", g: "infect", area: "Immunity", harm: 2, cards: ["varicella"], src: "ATI p. 2 · CDC Pink Book",
+   mech: "Live attenuated vaccine — safe in immunocompetent people, dangerous in pregnancy and significant immunosuppression.",
+   cues: ["Pregnancy or trying to conceive", "Chemotherapy, leukemia/lymphoma, immunosuppressive therapy", "Anaphylaxis to a prior dose/component"],
+   pre: ["Screen every time: pregnancy, immune status, allergies, recent blood products, antivirals, acute illness"],
+   act: "Contraindication → don't give; report. Precaution (moderate/severe illness, recent blood products) → delay per provider.",
+   follow: ["Observe after administration"],
+   teach: ["Avoid pregnancy 1 month", "Avoid aspirin 6 weeks"],
+   why: "LIVE: not for the pregnant or the immune-weak." },
+ { k: "copd", n: "COPD medications — side effects and interactions", g: "resp", area: "Oxygenation", harm: 2, cards: ["albuterol", "ipratropium", "tiotropium", "fluticasone", "advair", "theophylline"], src: "PDF pp. 19, 42–43, 81 · ATI p. 2",
+   mech: "Bronchodilators (beta-2 agonists relax smooth muscle; antimuscarinics block bronchoconstricting acetylcholine) open airways; inhaled steroids reduce inflammation.",
+   cues: ["Albuterol: tremor, tachycardia = expected", "Worse wheeze right after a dose = paradoxical bronchospasm", "Antimuscarinic: dry mouth; urinary retention; eye pain if sprayed in eye (glaucoma)", "Steroid: thrush, hoarseness"],
+   pre: ["Breath sounds, SpO₂, RR, HR", "BPH/narrow-angle glaucoma before antimuscarinics"],
+   act: "Rescue = short-acting bronchodilator. Maintenance = LAMA/LABA/ICS scheduled. Bronchodilator before steroid when both due. Rinse and spit after ICS.",
+   follow: ["Breath sounds, SpO₂, less dyspnea after dose", "Rescue use frequency"],
+   teach: ["Correct device technique", "Don't use maintenance inhalers for an attack", "Swallowing a Spiriva capsule doesn't work"],
+   why: "Open the door (bronchodilator) before you clean the room (steroid)." },
+ { k: "oral_calc", n: "Oral dosage calculation", g: "calc", area: "Cardiovascular", harm: 2, cards: [], src: "MED Math · ATI p. 2",
+   mech: "Desired ÷ Have × Quantity. Convert units first so desired and have match.",
+   cues: ["Units differ (mg vs mcg, g vs mg)", "Answer more than 2–3 tablets = recheck"],
+   pre: ["Convert first", "Check label strength"],
+   act: "Calculate, then sanity-check against the label and the usual dose; clarify an unusual result before giving.",
+   follow: [], teach: [],
+   why: "D over H times Q — and Convert before you Calculate." },
+ { k: "iv_rate", n: "IV flow rates (mL/h vs gtt/min)", g: "calc", area: "Cardiovascular", harm: 2, cards: [], src: "MED Math · ATI p. 2",
+   mech: "Pump = mL/h (volume ÷ hours). Gravity = gtt/min = (volume × drop factor) ÷ minutes.",
+   cues: ["Pump vs gravity tubing", "Drop factor on the tubing package (10, 15, 20 macro; 60 micro)"],
+   pre: ["Convert hours to minutes for gtt/min"],
+   act: "Round gtt/min to a whole drop; mL/h per pump rounding policy.",
+   follow: ["Check infusion progress against the expected volume"], teach: [],
+   why: "Micro-drip (60 gtt/mL): gtt/min = mL/h." }
+];
+
+/* ---- ATI application items (original). helper: topic, n, skill, drug, stem, opts, key, rat, why{wrongIdx:text}, close(idx) ---- */
+const ATQ = (t, n, skill, drug, sys, stem, opts, key, rat, why, close) => {
+  const q = { id: `at-${t}-${n}`, ati: t, cj: skill, close, tags: ["ati", skill], sys: [({ renal: "uri", safety: (drug && (DRUGS.find(d => d.id === drug) || {}).sys || [])[0] || "cardio" })[sys] || sys], fmt: Array.isArray(key) ? "sata" : "mc", d: 2, concept: `ati-${t}-${n}`, stem, opts, key, rat, why, src: ["ATI", "focus topic · original item"], obj: "ATI focused review", short: rat.split(". ")[0] + "." };
+  if (drug) q.drug = drug; return q;
+};
+const ATI_Q = [
+ ATQ("nitro", 1, "act", "nitroglycerin", "cardio", "A client with stable angina takes 1 sublingual nitroglycerin tablet at home for chest pain. Which instruction is most important to reinforce?", ["Take a second tablet if the pain is unchanged after 5 minutes, then call 911", "Call 911 if the pain is not better or is worse 5 minutes after the first tablet", "Apply a nitroglycerin patch if the tablet does not work", "Lie flat and wait 15 minutes before taking another tablet"], 1, "Current guidance: call emergency services if chest pain is not improved or worse 5 minutes after the first dose, so a heart attack isn't delayed.", { 0: "Older teaching waited until after more doses — it delays care.", 2: "Patches prevent angina; they don't treat an attack.", 3: "Waiting 15 minutes lying flat delays evaluation." }, 0),
+ ATQ("nitro", 2, "recognize", "nitroglycerin", "cardio", "A client asks for sublingual nitroglycerin for chest pain. Which finding requires the nurse to withhold the dose and contact the provider?", ["Headache rated 4/10 after yesterday's dose", "Tadalafil taken this morning", "Heart rate 92/min", "Pain rated 6/10, pressure-like"], 1, "PDE5 inhibitors with nitrates can cause severe hypotension; tadalafil's effect lasts about 48 hours.", { 0: "Headache is an expected nitrate effect.", 2: "Mild tachycardia doesn't contraindicate nitroglycerin.", 3: "Pain is the indication." }, 0),
+ ATQ("nitro", 3, "evaluate", "nitroglycerin", "cardio", "A client uses a transdermal nitroglycerin patch. Which statement shows correct understanding?", ["\"I'll keep the patch on 24 hours a day so it never wears off.\"", "\"I'll put a new patch on the same spot to keep it even.\"", "\"I'll take it off for the hours my provider told me, and use my tablets for an attack.\"", "\"If I get chest pain, I'll put on a second patch.\""], 2, "A nitrate-free interval prevents tolerance; patches prevent angina, tablets treat it.", { 0: "Continuous wear leads to tolerance.", 1: "Rotate sites.", 3: "A second patch won't act quickly and can cause hypotension." }, 0),
+ ATQ("enalapril", 1, "prioritize", "enalapril", "cardio", "A client taking enalapril for 3 years reports a 'thick tongue' and hoarse voice. BP 128/76. What is the nurse's priority action?", ["Document the finding and give the next dose as scheduled", "Hold the medication, call for emergency help, and stay with the client", "Give oral diphenhydramine and recheck in 30 minutes", "Report a possible ACE-inhibitor cough at the next provider visit"], 1, "Angioedema can occur after years of therapy and threatens the airway. Stop the drug, get help, stay with the client.", { 0: "Continuing exposes the client to airway obstruction.", 2: "ACE-inhibitor angioedema is bradykinin-mediated; antihistamines are often ineffective and this delays help.", 3: "This is not a cough problem; it's an airway emergency." }, 2),
+ ATQ("enalapril", 2, "analyze", "enalapril", "cardio", "A client on enalapril has K⁺ 5.6 mEq/L (was 4.6 last week). Which home item is most likely contributing?", ["Calcium carbonate antacid", "A salt substitute used on all meals", "Daily multivitamin", "Acetaminophen for headaches"], 1, "Most salt substitutes are potassium chloride; with an ACE inhibitor (less aldosterone) K⁺ rises.", { 0: "Calcium carbonate does not raise K⁺.", 2: "A standard multivitamin is unlikely to raise K⁺ this much.", 3: "Acetaminophen doesn't affect K⁺." }, 0),
+ ATQ("enalapril", 3, "act", "enalapril", "cardio", "A client starting enalapril also takes furosemide. Which action best reduces the most likely first-dose problem?", ["Give the first dose at bedtime and teach to rise slowly", "Encourage potassium-rich foods with the first dose", "Give the dose with grapefruit juice", "Check a hearing screen before the first dose"], 0, "First-dose hypotension is most likely with diuretics or volume depletion; bedtime dosing and fall precautions reduce harm.", { 1: "Hyperkalemia is a risk; extra K⁺ isn't the answer.", 2: "No grapefruit link to enalapril.", 3: "Ototoxicity isn't an ACE-inhibitor issue." }, 1),
+ ATQ("furosemide", 1, "act", "furosemide", "cardio", "Before giving furosemide 40 mg PO, the nurse notes K⁺ 3.1 mEq/L, BP 118/70 and 2+ ankle edema. What should the nurse do?", ["Give the dose and encourage a banana", "Hold the dose and report the potassium to the provider", "Give half the dose", "Give the dose and recheck K⁺ tomorrow"], 1, "K⁺ 3.1 is low; a loop diuretic will lower it further (arrhythmia risk). Hold and report per order/protocol.", { 0: "Food won't correct K⁺ 3.1 fast enough and the dose worsens it.", 2: "Nurses don't change doses.", 3: "Delays a correctable risk." }, 0),
+ ATQ("furosemide", 2, "evaluate", "furosemide", "cardio", "Which finding best shows furosemide is effective for heart-failure fluid overload?", ["Urine output 30 mL/h", "Weight down 1.5 kg since yesterday, fewer crackles", "K⁺ 3.6 mEq/L", "BP 102/60"], 1, "Weight loss with improved lung sounds reflects fluid removal.", { 0: "30 mL/h is minimal.", 2: "K⁺ is a safety check, not effectiveness.", 3: "Lower BP may be an adverse effect." }, 2),
+ ATQ("furosemide", 3, "generate", "furosemide", "renal", "A client with stage 4 chronic kidney disease takes furosemide. Which dietary teaching is appropriate?", ["Eat two bananas daily to replace potassium", "Use a salt substitute instead of salt", "Follow the renal diet ordered; don't add potassium foods unless the provider says to", "Drink at least 3 L of water daily"], 2, "In CKD, potassium excretion is impaired; potassium choices depend on labs and the ordered diet.", { 0: "Could cause hyperkalemia in CKD.", 1: "Salt substitutes are KCl.", 3: "Fluids are often restricted." }, 0),
+ ATQ("f_e", 1, "recognize", "kcl", "renal", "Which ECG finding is most consistent with hyperkalemia?", ["Prominent U waves", "Tall, peaked T waves", "Prolonged QT with torsades", "ST depression only"], 1, "Peaked T waves are the classic early ECG sign of high potassium.", { 0: "U waves suggest hypokalemia.", 2: "More typical of hypomagnesemia/hypokalemia.", 3: "Nonspecific." }, 0),
+ ATQ("f_e", 2, "generate", "kcl", "renal", "An order reads: potassium chloride 10 mEq IV. Which action is safest?", ["Give by IV push over 1 minute", "Infuse diluted, by pump, at the ordered rate per policy", "Add it to the IV bag already running and squeeze to mix", "Give IM if no IV access"], 1, "IV potassium is never pushed; it's given diluted on a pump per policy.", { 0: "IV push potassium can cause fatal arrhythmia.", 2: "Adding to a hanging bag risks layering of concentrated KCl.", 3: "Not given IM." }, 2),
+ ATQ("f_e", 3, "recognize", "magsulfate", "renal", "A client receiving IV magnesium sulfate has absent patellar reflexes and RR 10. Which is the priority?", ["Increase the infusion to reach a therapeutic level", "Stop the infusion and notify the provider; prepare calcium gluconate per order", "Document the reflexes and recheck in 1 hour", "Give oxygen and continue"], 1, "Loss of reflexes and low RR signal magnesium toxicity; stop the infusion, report, antidote per order.", { 0: "Worsens toxicity.", 2: "Delays action.", 3: "Continuing the cause is unsafe." }, 3),
+ ATQ("levothyroxine", 1, "recognize", "levothyroxine", "endo", "An older adult started levothyroxine 2 weeks ago. Which finding should the nurse report immediately?", ["Still feels tired", "Chest pain and HR 118", "TSH still above normal", "Mild hair thinning"], 1, "Chest pain/tachycardia suggest excess effect or cardiac strain — dangerous in older adults.", { 0: "Fatigue improves over weeks.", 2: "TSH takes 6–8 weeks to settle.", 3: "Transient hair loss is a minor effect." }, 2),
+ ATQ("levothyroxine", 2, "act", "levothyroxine", "endo", "A client takes levothyroxine and calcium carbonate. Which schedule is best?", ["Both with breakfast", "Levothyroxine on waking with water, calcium about 4 hours later", "Calcium at bedtime with the levothyroxine", "Levothyroxine with milk to prevent nausea"], 1, "Calcium (and iron, antacids) bind levothyroxine; separate by about 4 hours and take levothyroxine on an empty stomach.", { 0: "Food and calcium reduce absorption.", 2: "Same-time dosing blocks absorption.", 3: "Milk contains calcium." }, 3),
+ ATQ("levothyroxine", 3, "evaluate", "levothyroxine", "endo", "Which result best indicates adequate replacement in primary hypothyroidism?", ["TSH within the reference range", "TSH elevated, free T4 low", "TSH suppressed, free T4 high", "Weight loss of 4 kg in 2 weeks"], 0, "In primary hypothyroidism, normalized TSH indicates adequate replacement.", { 1: "Still under-replaced.", 2: "Over-replaced.", 3: "Rapid weight loss suggests excess." }, 2),
+ ATQ("dm_bb", 1, "recognize", "metoprolol", "endo", "A client with type 1 diabetes takes metoprolol. Which finding most strongly suggests hypoglycemia?", ["Heart rate 112", "Sweating and new confusion", "Tremor of both hands", "Palpitations"], 1, "Beta blockers mask adrenergic signs (tachycardia, tremor, palpitations); sweating and neuroglycopenic signs remain.", { 0: "Tachycardia is blunted by metoprolol.", 2: "Tremor is often masked.", 3: "Palpitations are often masked." }, 2),
+ ATQ("dm_bb", 2, "act", "metoprolol", "endo", "The client above is alert and able to swallow; glucose is 58 mg/dL. Which action comes first?", ["Give 15 g of fast-acting carbohydrate per protocol", "Hold the next metoprolol dose", "Give the scheduled rapid-acting insulin with the meal", "Call the provider before treating"], 0, "Treat the hypoglycemia now per protocol; then recheck in 15 minutes and report.", { 1: "Not the immediate problem.", 2: "Insulin would worsen hypoglycemia; clarify before giving.", 3: "Protocols allow immediate treatment; notify after." }, 3),
+ ATQ("dm_bb", 3, "generate", "metoprolol", "endo", "Which teaching is most important for a client on insulin who is starting a beta blocker?", ["Your heart racing will warn you when your sugar is low", "Check your glucose when you feel sweaty, confused or 'off' — don't wait for a fast heartbeat", "Stop the beta blocker if your sugar is low", "Skip meals to lose weight while on the new drug"], 1, "Adrenergic warnings may be masked; rely on glucose checks.", { 0: "This is exactly what's blunted.", 2: "Don't stop abruptly (rebound).", 3: "Skipping meals causes hypoglycemia." }, 0),
+ ATQ("a1c", 1, "analyze", "metformin", "endo", "A client's A1c is 6.8%. Bedside glucose now is 52 mg/dL with shakiness. What does the nurse conclude?", ["A1c is normal so the glucose is likely an error; don't treat", "Treat the current hypoglycemia now; A1c reflects the past 2–3 months", "A1c of 6.8% means insulin should be doubled", "Repeat the A1c"], 1, "The bedside value drives immediate care; A1c is a long-term average.", { 0: "Delays treatment.", 2: "Nurses don't change doses; and this A1c doesn't mean that.", 3: "A1c can't guide an acute low." }, 0),
+ ATQ("a1c", 2, "evaluate", "metformin", "endo", "Which finding best evaluates long-term glycemic control after 3 months of a new plan?", ["Fasting glucose today", "A1c trend from 9.1% to 7.4%", "No hypoglycemia this week", "Weight stable"], 1, "A falling A1c shows improved average control.", { 0: "A single value.", 2: "Safety, not control.", 3: "Not a glycemic measure." }, 0),
+ ATQ("a1c", 3, "recognize", "metformin", "endo", "Which statement shows the client understands A1c?", ["\"It shows my sugar from this morning.\"", "\"It shows my average sugar over about three months.\"", "\"It replaces checking my finger sticks.\"", "\"It only matters for type 1 diabetes.\""], 1, "A1c reflects about 2–3 months.", { 0: "That's a point-of-care glucose.", 2: "Daily checks are still needed.", 3: "Used for both types." }, 2),
+ ATQ("herbal_dm", 1, "act", "metformin", "endo", "A client with type 2 diabetes asks whether to start an herbal supplement 'for sugar'. Best response?", ["\"Herbs are natural, so it's safe with your medications.\"", "\"Let's check with your provider and pharmacist first and add it to your medication list.\"", "\"Stop your metformin while you try the supplement.\"", "\"Take it only on days your sugar is high.\""], 1, "Supplements can interact or cause hypoglycemia; involve provider/pharmacist and reconcile.", { 0: "Natural doesn't mean safe.", 2: "Never stop prescribed therapy unilaterally.", 3: "Unsafe, unguided use." }, 0),
+ ATQ("herbal_dm", 2, "recognize", "glipizide", "endo", "A client on glipizide reports frequent shaky, sweaty episodes since starting a supplement. What should the nurse do first?", ["Check the glucose and ask the name and dose of the supplement", "Tell the client to double the glipizide", "Ignore — supplements are food", "Tell the client to stop all medicines"], 0, "Assess glucose (possible hypoglycemia) and gather the supplement details to report.", { 1: "Increases hypoglycemia risk.", 2: "Supplements can interact.", 3: "Unsafe." }, 3),
+ ATQ("herbal_dm", 3, "generate", null, "endo", "During medication reconciliation, which question is most likely to uncover a hidden interaction?", ["\"Do you take any medicines?\"", "\"Do you take any vitamins, herbs, teas, or over-the-counter products?\"", "\"Are you allergic to anything?\"", "\"Who is your pharmacy?\""], 1, "Clients often don't consider supplements 'medicines' unless asked directly.", { 0: "Often misses supplements.", 2: "Important but different purpose.", 3: "Doesn't identify products." }, 0),
+ ATQ("fluoxetine", 1, "recognize", "fluoxetine", "psych", "A client started on fluoxetine 3 weeks ago and recently began tramadol. Which findings suggest serotonin syndrome? (Select all that apply.)", ["Agitation and confusion", "Temperature 39.1 °C", "Muscle twitching and hyperreflexia", "Mild nausea for the first week only", "Diaphoresis"], [0, 1, 2, 4], "Serotonin syndrome = mental status change, autonomic instability (fever, sweating), neuromuscular excitability.", { 3: "Early transient nausea is an expected SSRI effect." }, 3),
+ ATQ("fluoxetine", 2, "act", "fluoxetine", "psych", "A 19-year-old started fluoxetine 10 days ago and says, \"I keep thinking everyone would be better off without me.\" Priority?", ["Reassure that the drug takes 4 weeks to work", "Assess for a suicide plan and stay with the client; notify", "Document and recheck tomorrow", "Hold fluoxetine and give it again next week"], 1, "Antidepressants carry a boxed warning for suicidality in young adults; assess risk and keep safe now.", { 0: "Dismisses a safety cue.", 2: "Delays safety action.", 3: "Doesn't address immediate risk." }, 0),
+ ATQ("fluoxetine", 3, "evaluate", "fluoxetine", "psych", "After 1 week of fluoxetine, the client says, \"Nothing's changed — I'm stopping it.\" Best response?", ["\"That's fine; it's not working.\"", "\"It often takes several weeks to feel better; please don't stop without talking to your provider.\"", "\"Double the dose to make it work faster.\"", "\"Switch to St. John's wort instead.\""], 1, "Benefit takes weeks; abrupt stopping and SJW combinations are unsafe.", { 0: "Too early to judge.", 2: "Unsafe.", 3: "SJW + SSRI → serotonin syndrome risk." }, 0),
+ ATQ("carbidopa", 1, "recognize", "carbidopa", "neuro", "Which finding in a client on carbidopa/levodopa needs to be reported because it suggests too much drug effect?", ["Dark brown urine", "Involuntary writhing movements of the face and arms", "Improved walking", "Less tremor"], 1, "Dyskinesias indicate excess dopaminergic effect.", { 0: "Harmless discoloration.", 2: "Therapeutic.", 3: "Therapeutic." }, 0),
+ ATQ("carbidopa", 2, "act", "carbidopa", "neuro", "A client on carbidopa/levodopa becomes dizzy when standing. Best initial action?", ["Hold all doses", "Assist to sit, check orthostatic BP, and use fall precautions", "Give the next dose early", "Encourage a high-protein snack"], 1, "Orthostatic hypotension is common; assess and prevent falls.", { 0: "Abrupt stopping is dangerous.", 2: "Not indicated.", 3: "Protein can reduce absorption and doesn't fix orthostasis." }, 0),
+ ATQ("carbidopa", 3, "evaluate", "carbidopa", "neuro", "Which statement by a client taking carbidopa/levodopa indicates the teaching was effective?", ["\"I'll stop it on days I feel better.\"", "\"I'll keep the protein in my meals about the same each day and take my iron at a different time.\"", "\"I'll take it with my iron pill so I don't forget.\"", "\"Seeing things that aren't there means it's working.\""], 1, "Dietary protein and iron can reduce absorption; doses shouldn't be stopped abruptly; hallucinations must be reported.", { 0: "Abrupt stopping can cause a severe reaction.", 2: "Iron reduces absorption.", 3: "Hallucinations should be reported." }, 2),
+ ATQ("eardrops", 1, "act", "carbamide", "neuro", "The nurse is giving ear drops to a 2-year-old. Which technique is correct?", ["Pull the pinna up and back", "Pull the pinna down and back", "Pull the earlobe forward", "Insert the dropper tip into the canal"], 1, "Under age 3, the canal is straightened by pulling down and back.", { 0: "For age 3 and older/adults.", 2: "Not a standard technique.", 3: "Contaminates the dropper and risks injury." }, 0),
+ ATQ("eardrops", 2, "prioritize", "carbamide", "neuro", "Before giving carbamide peroxide ear drops, which finding requires clarification?", ["Client reports muffled hearing", "Recent ear drainage and known perforated eardrum", "Cerumen visible in the canal", "Client is 70 years old"], 1, "Ceruminolytics are not used with perforation or ear infection.", { 0: "Expected with impaction.", 2: "This is the indication.", 3: "Age isn't a contraindication." }, 0),
+ ATQ("eardrops", 3, "act", null, "neuro", "Why should ear drops be warmed to body temperature?", ["To make them absorb faster into the blood", "To prevent dizziness and nausea from cold fluid", "To kill bacteria in the bottle", "To thin the earwax only"], 1, "Cold drops can stimulate the inner ear causing vertigo.", { 0: "Not the purpose.", 2: "Warming doesn't sterilize.", 3: "Secondary at best." }, 3),
+ ATQ("unfamiliar", 1, "act", null, "safety", "The nurse receives an order for a medication they don't recognize. Which action comes first?", ["Give it and look it up afterward", "Look it up in a current, facility-approved drug reference and verify the order", "Ask the client what it's for and give it", "Refuse to give it"], 1, "Know purpose, dose, route, adverse effects and contraindications before administering; consult pharmacist if still unsure.", { 0: "Unsafe.", 2: "Clients may not know; not a verification.", 3: "Verify rather than refuse." }, 2),
+ ATQ("unfamiliar", 2, "generate", null, "safety", "The reference shows the ordered dose is four times the usual adult dose. Best action?", ["Give it — the provider must know", "Give the usual dose instead", "Hold and clarify the order with the prescriber/pharmacist", "Give half and observe"], 2, "Unclear or unusual orders are clarified before administration.", { 0: "Unsafe.", 1: "Nurses can't change doses.", 3: "Changing the dose is outside scope." }, 1),
+ ATQ("unfamiliar", 3, "recognize", null, "safety", "Which source is most appropriate for checking an unfamiliar drug at the bedside?", ["A general search-engine result", "The facility's current drug reference or pharmacist", "Another client's medication sheet", "Memory from school"], 1, "Use current, authoritative references.", { 0: "Unreliable.", 2: "Irrelevant and a privacy breach.", 3: "May be outdated." }, 0),
+ ATQ("check_nurse", 1, "recognize", null, "safety", "The nurse observes a coworker administering medications. Which action requires intervention?", ["Checks the client's name and date of birth", "Documents the medications as given before entering the room", "Checks the allergy band", "Stays until pills are swallowed"], 1, "Documentation is done after administration.", { 0: "Correct.", 2: "Correct.", 3: "Correct." }, 0),
+ ATQ("check_nurse", 2, "recognize", null, "safety", "Which identifier pair is acceptable?", ["Room number and name", "Name and date of birth", "Bed number and diagnosis", "Name only if the client is alert"], 1, "Two client-specific identifiers per policy (e.g., name + DOB).", { 0: "Room numbers aren't identifiers.", 2: "Not identifiers.", 3: "Two are required." }, 0),
+ ATQ("check_nurse", 3, "act", null, "safety", "A coworker is about to give a medication to the wrong client. What should the nurse do first?", ["Report it after the shift", "Stop the administration immediately", "Tell the charge nurse later", "Document an incident report only"], 1, "Prevent harm first; then report per policy.", { 0: "Too late.", 2: "Delays prevention.", 3: "Doesn't prevent the error." }, 2),
+ ATQ("allergy", 1, "prioritize", "epinephrine", "safety", "Ten minutes after IV cefazolin starts, a client has hives, throat tightness and BP 82/50. What is this?", ["Expected side effect", "Mild allergic reaction", "Anaphylaxis", "Red man syndrome"], 2, "Airway symptoms plus hypotension = anaphylaxis.", { 0: "Not expected.", 1: "Hypotension and throat tightness make it systemic.", 3: "Associated with vancomycin infusion rate." }, 1),
+ ATQ("allergy", 2, "act", "epinephrine", "safety", "For the client above, after stopping the infusion and calling for help, which medication is first-line per protocol?", ["Oral diphenhydramine", "IM epinephrine", "IV methylprednisolone", "Acetaminophen"], 1, "IM epinephrine is first-line for anaphylaxis; others are adjuncts.", { 0: "Adjunct; too slow.", 2: "Adjunct; delayed onset.", 3: "No role." }, 0),
+ ATQ("allergy", 3, "evaluate", "diphenhydramine", "safety", "A client with only localized itching and hives after a new drug receives the ordered antihistamine. Which finding shows improvement?", ["Hives fading, no new symptoms, stable vital signs", "New wheezing", "Drowsiness", "BP 88/50"], 0, "Resolution of hives with stable vitals shows response.", { 1: "Worsening — escalate.", 2: "Side effect, not response.", 3: "Hypotension = escalate." }, 2),
+ ATQ("contra", 1, "act", "digoxin", "cardio", "Digoxin order: hold for apical pulse below 60. Apical pulse is 56. What does the nurse do?", ["Give it", "Hold, document and report per the order", "Recheck radial pulse and give if 60", "Give half"], 1, "Follow the ordered parameter; hold, document, report.", { 0: "Below parameter.", 2: "Apical is the required measure.", 3: "Outside scope." }, 2),
+ ATQ("contra", 2, "recognize", null, "safety", "Which finding is a contraindication to giving an oral medication right now?", ["Client is NPO for a procedure with no order allowing meds with sips", "Client prefers juice", "Client is drowsy but swallows safely", "Client is 80 years old"], 0, "NPO status requires clarification about which meds may be given.", { 1: "Preference, not a contraindication.", 2: "If swallowing safely, may be OK.", 3: "Age alone isn't a contraindication." }, 2),
+ ATQ("contra", 3, "analyze", null, "safety", "Which finding is a reason to hold and clarify before giving a newly ordered penicillin?", ["Documented anaphylaxis to penicillin", "Mild nausea", "Previous yeast infection after antibiotics", "Afebrile"], 0, "A history of anaphylaxis to the drug is an absolute reason to hold and clarify.", { 1: "Not a contraindication.", 2: "Not a contraindication.", 3: "Doesn't prevent treatment." }, 2),
+ ATQ("gentamicin", 1, "act", "gentamicin", "infect", "A client receiving IV gentamicin reports new ringing in both ears; creatinine rose from 0.9 to 1.6 mg/dL. Vitals stable. Next action?", ["Give the dose and arrange a hearing test", "Hold the scheduled dose and promptly report both findings", "Obtain a repeat creatinine tomorrow", "Increase oral fluids and reassess tomorrow"], 1, "Ototoxicity and nephrotoxicity signs before exposure → hold and report now.", { 0: "Continues harm.", 2: "Reasonable later, but delays escalation before exposure.", 3: "Doesn't manage toxicity; fluids may be inappropriate." }, 2),
+ ATQ("gentamicin", 2, "recognize", "gentamicin", "infect", "Which result most suggests gentamicin is accumulating?", ["Trough above the ordered target", "Peak within target", "WBC falling toward normal", "Temperature normal"], 0, "A high trough means the drug isn't clearing — toxicity risk.", { 1: "Desired.", 2: "Therapeutic response.", 3: "Response." }, 1),
+ ATQ("gentamicin", 3, "generate", "gentamicin", "infect", "A client on gentamicin also needs a newly ordered IV vancomycin. Which plan is appropriate?", ["Refuse to give both", "Give both as ordered with close kidney monitoring (creatinine, urine output, levels)", "Give them in the same IV line simultaneously", "Stop gentamicin"], 1, "Combined nephrotoxins increase risk; give as ordered with monitoring — it is not an automatic prohibition.", { 0: "Not an absolute ban.", 2: "Compatibility must be checked.", 3: "Outside scope." }, 0),
+ ATQ("tetracycline", 1, "generate", "tetracycline", "infect", "Which instruction about tetracycline is correct?", ["Take with milk to prevent stomach upset", "Take with a full glass of water on an empty stomach; separate from antacids and iron", "Take with your iron pill so you remember", "Lie down after taking it"], 1, "Cations bind tetracycline; water and upright position prevent esophageal injury.", { 0: "Calcium reduces absorption.", 2: "Iron reduces absorption.", 3: "Esophageal irritation risk." }, 0),
+ ATQ("tetracycline", 2, "recognize", "tetracycline", "infect", "Which client should not receive tetracycline for acne?", ["A 16-year-old", "A client who is 10 weeks pregnant", "A client who uses sunscreen", "A client who takes acetaminophen"], 1, "Tetracyclines affect fetal teeth/bone; avoided in pregnancy.", { 0: "Acceptable age.", 2: "Good practice.", 3: "No interaction." }, 0),
+ ATQ("tetracycline", 3, "evaluate", "tetracycline", "infect", "Which statement shows the client understands doxycycline teaching?", ["\"I'll use sunscreen and long sleeves outside.\"", "\"Tanning beds are fine.\"", "\"I'll take it right before bed lying down.\"", "\"I can stop once my skin looks better.\""], 0, "Photosensitivity requires sun protection.", { 1: "Photosensitivity.", 2: "Esophageal injury.", 3: "Finish as prescribed." }, 3),
+ ATQ("varicella", 1, "recognize", "varicella", "infect", "Which client should NOT receive the varicella vaccine today?", ["A healthy 13-month-old", "A 28-year-old who is 12 weeks pregnant", "A nurse with no evidence of immunity", "A 5-year-old with a mild cold"], 1, "Live vaccines are contraindicated in pregnancy.", { 0: "Routine timing.", 2: "Recommended.", 3: "Minor illness isn't a contraindication." }, 3),
+ ATQ("varicella", 2, "analyze", "varicella", "infect", "A child receiving chemotherapy for leukemia is due for vaccines. The nurse recognizes that varicella vaccine is:", ["Contraindicated because it's a live vaccine and the child is significantly immunosuppressed", "Safe if given with acetaminophen", "Required before the next chemo cycle", "Safe because it's inactivated"], 0, "Significant immunosuppression contraindicates live vaccines (specialist exceptions exist).", { 1: "Irrelevant.", 2: "Not required — unsafe.", 3: "It's live." }, 3),
+ ATQ("varicella", 3, "generate", "varicella", "infect", "Which teaching is correct after a woman receives varicella vaccine?", ["Avoid pregnancy for 1 month", "Take aspirin for fever", "Avoid all contact with family for 6 weeks", "Repeat the vaccine in 1 week"], 0, "Avoid pregnancy 1 month; avoid salicylates for 6 weeks.", { 1: "Avoid salicylates (Reye syndrome concern).", 2: "Only avoid immunocompromised contacts if a rash develops.", 3: "Second dose interval is longer." }, 1),
+ ATQ("copd", 1, "recognize", "albuterol", "resp", "Immediately after an albuterol MDI dose, a client's wheezing worsens and SpO₂ drops. What should the nurse suspect?", ["Expected tremor", "Paradoxical bronchospasm — stop the drug and get help", "Inhaler is empty — give another puff", "Anxiety"], 1, "Paradoxical bronchospasm is a dangerous reaction; stop and escalate.", { 0: "Tremor is expected but this is worsening airway.", 2: "Repeating the trigger is unsafe.", 3: "Don't attribute objective worsening to anxiety." }, 2),
+ ATQ("copd", 2, "act", "tiotropium", "resp", "A client is due for tiotropium and fluticasone and is mildly short of breath. Which order of administration is best?", ["Steroid first, then bronchodilator", "Bronchodilator (tiotropium) first, then the inhaled steroid; rinse mouth after", "Swallow the tiotropium capsule", "Give both at the same time"], 1, "Bronchodilator opens airways so the steroid reaches further; rinse to prevent thrush.", { 0: "Less effective.", 2: "Capsule is for the inhaler device.", 3: "Separate per technique." }, 0),
+ ATQ("copd", 3, "recognize", "ipratropium", "resp", "Before starting ipratropium, which history should the nurse report?", ["Benign prostatic hyperplasia with urinary retention", "Seasonal allergies", "Hypertension", "Osteoarthritis"], 0, "Antimuscarinics can worsen urinary retention (and narrow-angle glaucoma).", { 1: "Not relevant.", 2: "Not a key precaution.", 3: "Not relevant." }, 2),
+ ATQ("oral_calc", 1, "act", null, "calc", "Order: levothyroxine 0.1 mg PO daily. Available: 50 mcg tablets. How many tablets?", ["0.5 tablet", "1 tablet", "2 tablets", "20 tablets"], 2, "0.1 mg = 100 mcg; 100 ÷ 50 = 2 tablets.", { 0: "Unit not converted.", 1: "Unit not converted.", 3: "Decimal error." }, 1),
+ ATQ("oral_calc", 2, "act", null, "calc", "Order: amoxicillin 400 mg PO. Available: 250 mg/5 mL. How many mL?", ["6 mL", "8 mL", "10 mL", "1.6 mL"], 1, "400 ÷ 250 × 5 = 8 mL.", { 0: "Arithmetic error.", 2: "Arithmetic error.", 3: "Forgot to multiply by 5 mL." }, 3),
+ ATQ("oral_calc", 3, "evaluate", null, "calc", "A calculation gives 7 tablets for one oral dose. What should the nurse do?", ["Give 7 tablets", "Recheck the math and units and clarify with the pharmacist/prescriber if confirmed", "Give 3 tablets", "Crush them all"], 1, "An unusual number of tablets signals a possible error — verify.", { 0: "Unsafe without verification.", 2: "Changing the dose.", 3: "Doesn't address the error." }, 0),
+ ATQ("iv_rate", 1, "act", null, "calc", "Infuse 1,000 mL over 8 hours by pump. Rate?", ["100 mL/h", "125 mL/h", "150 mL/h", "8 mL/h"], 1, "1000 ÷ 8 = 125 mL/h.", { 0: "Wrong division.", 2: "Wrong division.", 3: "Unit confusion." }, 0),
+ ATQ("iv_rate", 2, "act", null, "calc", "Infuse 1,000 mL over 8 hours by gravity; drop factor 15 gtt/mL. How many gtt/min?", ["21 gtt/min", "31 gtt/min", "125 gtt/min", "42 gtt/min"], 1, "125 mL/h × 15 ÷ 60 = 31.25 → 31 gtt/min.", { 0: "Used wrong drop factor.", 2: "That's mL/h.", 3: "Used 20 gtt/mL." }, 2),
+ ATQ("iv_rate", 3, "analyze", null, "calc", "With microdrip tubing (60 gtt/mL), the ordered rate is 40 mL/h. What is the drip rate?", ["10 gtt/min", "40 gtt/min", "60 gtt/min", "240 gtt/min"], 1, "With 60 gtt/mL, gtt/min equals mL/h.", { 0: "Used 15 gtt/mL.", 2: "Confused drop factor with rate.", 3: "Multiplied without dividing by 60." }, 3)
+];
+QUESTIONS.push(...ATI_Q);
 
 /* ================= MED MATH engine — pure functions, no DOM =================
    Every problem's answer is computed from its own inputs by the calc functions below,
@@ -4448,6 +5153,2385 @@ function rvAcc(z) {
    ${LQ_DISC.map(d => `<div class="updbox"><div class="label">${esc(d.t)}</div><div class="upd-grid"><div><b>Original statement</b><p class="small">${esc(d.o)}</p><p class="xs muted">${esc(d.s)}</p></div><div><b>Verified interpretation</b><p class="small">${esc(d.v)}</p><p class="xs">${(d.r || []).map(refA).filter(Boolean).join(" · ") || "Verified against the review slide and standard references."}</p></div><div><b>Why it needed review · what changed in the app</b><p class="small">${esc(d.w)}</p><p class="xs">${esc(d.c)}</p></div></div></div>`).join("")}</div>`;
 }
 
+/* ================= ATI FOCUSED REVIEW (Exams → ATI Focused Review) ================= */
+const ATV = { topic: null };
+const dayKey = t => new Date(t).toISOString().slice(0, 10);
+function atiPool(t) {
+  const T = ATI_TOPICS.find(x => x.k === t); if (!T) return [];
+  const own = ATI_Q.filter(q => q.ati === t);
+  const linked = T.cards.length ? [...LQ_Q, ...QUESTIONS.filter(q => !q.ati && !q.lq)].filter(q => q.drug && T.cards.includes(q.drug) && (q.fmt === "mc" || q.fmt === "sata")) : [];
+  return [...own, ...linked.filter(q => !own.includes(q))];
+}
+function atiStatus(t) {
+  const pool = atiPool(t), firsts = pool.map(q => S.qs[q.id]).filter(r => r && r.first != null);
+  const wins = firsts.filter(r => r.first === true && r.ft), days = new Set(wins.map(r => dayKey(r.ft)));
+  const unseen = pool.filter(q => !S.qs[q.id]).length;
+  const mastered = wins.length >= 3 && days.size >= 2;
+  const mis = pool.filter(q => { const r = S.qs[q.id]; return r && ((r.fc === "sure" && r.first === false) || (r.fc === "guess" && r.first === true)); });
+  const st = mastered ? "Mastered" : !firsts.length ? "Not started" : wins.length >= 3 ? "Retest on another day" : "Learning";
+  return { pool: pool.length, tried: firsts.length, wins: wins.length, days: days.size, unseen, mastered, st, mis };
+}
+function atiWeight(T) { return ((ATI_AREA_MISS[T.area] || 0) + 1) * T.harm; }
+function atiOrdered() { const gi = Object.fromEntries(ATI_GROUPS.map((g, i) => [g[0], i])); return [...ATI_TOPICS].sort((a, b) => gi[a.g] - gi[b.g] || atiWeight(b) - atiWeight(a)); }
+function cjStats() {
+  const out = {}; CJ_SKILLS.forEach(([k]) => out[k] = { n: 0, c: 0 });
+  ATI_Q.forEach(q => { const r = S.qs[q.id]; if (r && r.first != null) { out[q.cj].n++; if (r.first) out[q.cj].c++; } });
+  const ch = (S.chal && S.chal.attempts) || [];
+  ch.forEach(a => (a.items || []).forEach(it => { if (it.first && out[it.cj]) { out[it.cj].n++; out[it.cj].c += it.norm; } }));
+  return out;
+}
+const stChip = st => `<span class="chip ${st === "Mastered" ? "badge-S" : st === "Not started" ? "" : "badge-R"}">${esc(st)}</span>`;
+function vAti(el, arg) {
+  if (arg !== undefined) ATV.topic = arg || null;
+  if (ATV.topic && ATI_TOPICS.some(t => t.k === ATV.topic)) return atiTopic(el, ATI_TOPICS.find(t => t.k === ATV.topic));
+  const B = ATI_BASE, cj = cjStats(), ord = atiOrdered(), stats = Object.fromEntries(ATI_TOPICS.map(t => [t.k, atiStatus(t.k)]));
+  const nM = ATI_TOPICS.filter(t => stats[t.k].mastered).length;
+  el.innerHTML = `<div class="head"><span class="label">Exams · ATI focused review</span><h1>ATI Focused Review</h1><p>The ${ATI_TOPICS.length} topics from your ATI Pharmacology report, each with a micro-lesson and original application items. Recognize the cue → explain the mechanism → choose the best action → reassess the outcome.</p></div>
+   <div class="card stack"><div class="row between"><div class="label">Quick session</div><span class="xs muted">Starts with cardiovascular, endocrine and neuro, then safety, renal/electrolytes, antibiotics and calculations</span></div>
+    <div class="row"><button class="btn primary" data-as="10">10 minutes</button><button class="btn" data-as="20">20 minutes</button><button class="btn" data-as="30">30 minutes</button></div><div id="asz"></div></div>
+   <div class="grid g2"><div class="card stack"><div class="label">Mastery</div><div class="big"><b>${nM}</b> <span class="small muted">of ${ATI_TOPICS.length} topics mastered</span></div><p class="xs muted">Mastery = 3 correct first attempts on different (unseen) items, spread over at least 2 days. Repeated questions and assisted answers don't count. Mastery is separate from readiness.</p></div>
+    <div class="card stack"><div class="label">Clinical judgment (NCSBN skills)</div>${CJ_SKILLS.map(([k, n]) => { const s = cj[k], base = B.cj.find(x => x[0] === k); return `<div class="row between small"><span>${n}</span><span class="mono">${s.n >= 5 ? Math.round(100 * s.c / s.n) + "%" : "—"} <span class="muted">n=${Math.round(s.n)}</span>${base && base[2] != null ? ` · ATI ${base[2]}% (${base[3]} pts)` : base ? " · ATI not scored" : ""}</span></div>`; }).join("")}<p class="xs muted">Percent shows once a skill has 5+ first attempts. Analyze cues wasn't scored separately on the ATI report, so it's measured here instead of assumed.</p></div></div>
+   <div class="stack">${ATI_GROUPS.map(([g, gn]) => { const ts = ord.filter(t => t.g === g); return ts.length ? `<div class="stack"><div class="label">${esc(gn)}</div><div class="grid g2">${ts.map(t => { const s = stats[t.k]; return `<a class="ins-card" href="#ati/${t.k}"><div class="row between"><b>${esc(t.n)}</b>${stChip(s.st)}</div><span class="xs muted">${s.wins}/3 first-try wins · ${s.days} day${s.days === 1 ? "" : "s"} · ${s.unseen} unseen items${s.mis.length ? ` · ${s.mis.length} confidence mismatch` : ""}</span><div class="bar ${s.mastered ? "ok" : ""}"><i style="width:${Math.min(100, s.wins / 3 * 100)}%"></i></div></a>`; }).join("")}</div></div>` : ""; }).join("")}</div>
+   <details class="card"><summary><b>My ATI baseline</b> <span class="small muted">(${esc(B.date)} report, pp. 1–6)</span></summary><div class="stack" style="margin-top:10px">
+    <div class="small">Overall <b>${B.overall[0]}%</b> (${B.overall[1]}/${B.overall[2]} points) · target ${B.target}%+ · ${esc(B.time)}</div>
+    <div class="tbl" tabindex="0" role="region" aria-label="ATI body function results"><table><thead><tr><th scope="col">Body function</th><th scope="col">Score</th><th scope="col">Points</th><th scope="col">Missed (approx.)</th></tr></thead><tbody>${B.body.map(r => `<tr><th scope="row">${esc(r[0])}</th><td>${r[1]}%</td><td>${r[2]}</td><td>${Math.round(r[2] * (1 - r[1] / 100))}</td></tr>`).join("")}</tbody></table></div>
+    <div class="small">${B.areas.map(a => `${esc(a[0])} ${a[1]}% (${a[2]} pts)`).join(" · ")}</div><div class="small">${B.pn.map(a => `${esc(a[0])} ${a[1]}% (${a[2]} pts)`).join(" · ")}</div><div class="small">${B.acute.map(a => `${esc(a[0])} ${a[1]}% (${a[2]} pts)`).join(" · ")}</div><div class="small">${B.thinking.map(a => `${esc(a[0])} ${a[1]}%`).join(" · ")}</div>
+    <p class="xs muted">Small categories (1–5 points) swing widely; remediation is weighted by missed points and harm potential, not percentages alone. These are ATI practice results — they are not converted to a HESI score or pass prediction.</p></div></details>${foot()}`;
+  el.onclick = e => { const b = e.target.closest("[data-as]"); if (!b) return; const n = { 10: 6, 20: 12, 30: 18 }[b.dataset.as]; atiSession($("#asz", el), n, `${b.dataset.as}-minute ATI session`); };
+}
+function atiSession(box, n, title) {
+  const ord = atiOrdered().filter(t => !atiStatus(t.k).mastered), out = [];
+  const pools = ord.map(t => shuffle(atiPool(t.k).filter(q => !S.qs[q.id])));
+  for (let round = 0; out.length < n && round < 6; round++) for (const p of pools) { if (out.length >= n) break; const q = p[round]; if (q && !out.includes(q)) out.push(q); }
+  if (!out.length) { box.innerHTML = `<div class="empty">No unseen ATI items left. Review the micro-lessons — repeated questions don't count toward mastery.</div>`; return; }
+  Quiz(box, { items: out, mode: "tutor", conf: true, title, again: () => route() }); box.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function atiTopic(el, T) {
+  const s = atiStatus(T.k), lnk = T.cards.filter(id => DRUG[id]);
+  const list = (h, a) => a && a.length ? `<div class="stack"><b class="small">${h}</b><ul class="small">${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
+  el.innerHTML = `<div class="head"><span class="label"><a href="#ati">ATI Focused Review</a> · ${esc((ATI_GROUPS.find(g => g[0] === T.g) || [, ""])[1])}</span><h1>${esc(T.n)}</h1><p class="small">${stChip(s.st)} ${s.wins}/3 first-try wins over ${s.days} day${s.days === 1 ? "" : "s"} · ${s.unseen} unseen items · source ${esc(T.src)}</p></div>
+   <div class="phase" role="group" aria-label="Clinical judgment steps"><span class="on">1 Recognize the cue</span><span>2 Explain the mechanism</span><span>3 Best action</span><span>4 Reassess</span></div>
+   <div class="grid g2"><div class="card stack"><div class="label">1 · Cues to recognize</div><ul class="small">${T.cues.map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>
+    <div class="card stack"><div class="label">2 · Mechanism (why)</div><p class="small">${esc(T.mech)}</p><div class="lq-callout small"><b>Memory cue:</b> ${esc(T.why)}</div></div>
+    <div class="card stack"><div class="label">3 · Before the dose → best action</div>${list("Assess first", T.pre)}<p class="small"><b>Best action:</b> ${esc(T.act)}</p></div>
+    <div class="card stack"><div class="label">4 · Reassess and teach</div>${list("Follow-up", T.follow)}${list("Teaching", T.teach)}</div></div>
+   ${lnk.length ? `<div class="pills">${lnk.map(id => `<a class="pill" href="#library/${id}">${esc(DRUG[id].g)}</a>`).join("")}</div>` : ""}
+   ${s.mis.length ? `<div class="flagbox small"><b>Confidence mismatch:</b> ${s.mis.length} item${s.mis.length > 1 ? "s" : ""} where you were sure but wrong, or guessed right. Re-read the cues above before retesting.</div>` : ""}
+   <div class="card stack"><div class="row between"><div class="label">Application drill — 3 unseen items</div><span class="xs muted">Each item explains why the closest distractor loses</span></div><button class="btn primary" id="atGo" ${s.unseen ? "" : "disabled"}>${s.unseen ? "Start drill" : "No unseen items left"}</button><div id="atz"></div></div>
+   <button class="btn ghost sm" onclick="location.hash='ati'">${ico("back", 16)} All ATI topics</button>${foot()}`;
+  const go = $("#atGo", el); if (go) go.onclick = () => { const items = shuffle(atiPool(T.k).filter(q => !S.qs[q.id])).slice(0, 3); Quiz($("#atz", el), { items, mode: "tutor", conf: true, title: T.n, again: () => route() }); $("#atz", el).scrollIntoView({ behavior: "smooth", block: "start" }); };
+}
+
+/* ================= HESI PHARM — CHALLENGE MODE · FORM A (original, unofficial HESI-style) =================
+   60 items: 42 scored traditional · 2 hidden unscored pilot · 12 unfolding case items (2 cases × 6 steps) · 4 standalone NGN.
+   Fields: id, sec t|p|c|n, cs case id, st step, ty mc|sata|matrix|cloze|bowtie|num, sys blueprint key, sk NCSBN skill,
+   ati topic, df 1-3, bl Bloom level, obj, stem, ex exhibit, o options, k key, w rationale per option/row/blank, cl closest distractor,
+   src source, rk high-risk, rem remediation concept tags (ATI topic keys or drug ids). */
+const CH_SYS = { cardio: "Cardiovascular · blood", endo: "Endocrine", neuro: "Neuro · psych", infect: "Antimicrobials · immunity", renal: "Renal · electrolytes", resp: "Respiratory", gi: "Gastrointestinal", pain: "Pain · musculoskeletal", mps: "Maternal · pediatric · reproductive · skin" };
+const CH_BLUEPRINT = { cardio: 14, endo: 12, neuro: 8, infect: 7, renal: 6, resp: 4, gi: 3, pain: 3, mps: 3 };
+const CH_CASES = {
+  A1: { title: "Heart failure with polypharmacy", intro: "Mr. R., 74, heart failure (EF 30%) and atrial fibrillation, admitted for worsening shortness of breath. Home meds: furosemide 40 mg PO daily, enalapril 10 mg PO BID, digoxin 0.125 mg PO daily, potassium chloride 20 mEq PO daily (held for 3 days at home because of nausea).",
+    stages: [
+      { t: "Admission (0700)", ex: { h: ["Finding", "Value"], r: [["BP", "104/62"], ["Apical pulse", "54, irregular"], ["RR / SpO₂", "24 / 91% RA"], ["Lungs", "Crackles bilateral bases"], ["Weight", "+2.4 kg since last week"], ["Reports", "Nausea, 'everything looks yellowish'"], ["K⁺", "3.1 mEq/L"], ["Creatinine", "1.5 mg/dL (baseline 1.1)"], ["Digoxin level", "Pending"]] } },
+      { t: "0745", ex: { h: ["Result", "Value"], r: [["Digoxin level", "2.6 ng/mL"], ["Mg²⁺", "1.5 mg/dL"]] } },
+      { t: "0800 — medications due", ex: { h: ["MAR 0800", ""], r: [["Digoxin 0.125 mg PO", "Hold if apical pulse < 60"], ["Furosemide 40 mg IV push", "Ordered today"], ["Enalapril 10 mg PO", "Hold if SBP < 100"], ["KCl 20 mEq PO", "—"]] } },
+      { t: "0815", ex: "The provider is notified and orders: hold digoxin; potassium chloride 10 mEq IV × 4 doses via pump; recheck K⁺ and Mg²⁺ at 1400; continuous telemetry." },
+      { t: "0830", ex: "The LVN is preparing the first IV potassium chloride dose. The client's IV is a 22-gauge in the right hand, patent." },
+      { t: "Next day 0700", ex: { h: ["Finding", "Day 1", "Day 2"], r: [["Weight", "+2.4 kg", "−1.6 kg from admission"], ["Apical pulse", "54 irregular", "72 irregular"], ["K⁺", "3.1", "4.0"], ["Digoxin level", "2.6", "1.4"], ["Lungs", "Crackles bases", "Fine crackles right base only"], ["Nausea / vision", "Yes / yellow tint", "Resolved / normal"], ["BP", "104/62", "112/68"]] } }
+    ] },
+  A2: { title: "Diabetes with basal-bolus insulin and a beta blocker", intro: "Ms. T., 58, type 2 diabetes on basal-bolus insulin, hypertension and stable angina. Orders: insulin glargine 22 units SC at 2100; insulin lispro 6 units SC with meals plus correction scale per protocol; metoprolol tartrate 50 mg PO BID. Hypoglycemia protocol on file.",
+    stages: [
+      { t: "1130", ex: { h: ["Finding", "Value"], r: [["Bedside glucose", "164 mg/dL (1130)"], ["Lunch tray", "Delayed — patient in imaging, back about 1300"], ["Lispro 6 units", "Due with lunch"], ["Last metoprolol", "0900"]] } },
+      { t: "1315", ex: { h: ["Finding", "Value"], r: [["Status", "Returned from imaging; tray arrives"], ["Reports", "Feels 'off', sweaty, can't find her words"], ["HR / BP", "68 / 132/80"], ["Bedside glucose", "61 mg/dL"], ["Note", "Lispro was given at 1135 by the previous nurse"]] } },
+      { t: "1320", ex: "The client is alert, follows commands and can swallow safely." },
+      { t: "1335", ex: { h: ["Recheck", "Value"], r: [["Glucose 15 min after treatment", "88 mg/dL"], ["Symptoms", "Improving, speech clear"]] } },
+      { t: "1340", ex: "The lunch tray is at the bedside. The next scheduled doses are lispro with dinner (1730) and glargine at 2100." },
+      { t: "Next morning", ex: { h: ["Time", "Glucose", "Note"], r: [["1715 (pre-dinner)", "142", "Lispro given 1735 with dinner"], ["2100", "176", "Glargine given"], ["0300", "118", "Asleep, easily woken"], ["0700 (fasting)", "104", "No symptoms overnight"]] } }
+    ] }
+};
+const CH_A = [
+ /* ---------- CASE A1 — heart failure (cardio ×6) ---------- */
+ { id: "A-C1-1", sec: "c", cs: "A1", st: 1, ty: "matrix", sys: "cardio", sk: "recognize", ati: "furosemide", df: 2, bl: "analyze", obj: "Recognize cues of digoxin toxicity and hypokalemia", rk: true, rem: ["digoxin", "furosemide", "f_e"],
+   stem: "For each finding, indicate whether it requires immediate follow-up.", rows: ["Apical pulse 54, irregular", "Yellow-tinted vision", "Crackles at bases", "K⁺ 3.1 mEq/L", "Atrial fibrillation history"], cols: ["Requires immediate follow-up", "Does not"], k: [0, 0, 0, 0, 1],
+   w: ["Bradycardia below 60 on digoxin is a toxicity cue.", "Visual changes (yellow/green halos) are classic digoxin toxicity.", "Crackles + weight gain = fluid overload needing treatment.", "Low K⁺ increases digoxin toxicity risk and arrhythmias.", "A known chronic diagnosis — context, not a new cue."], src: "PDF pp. 26–27, 33–34 (digoxin/hypokalemia)" },
+ { id: "A-C1-2", sec: "c", cs: "A1", st: 2, ty: "cloze", sys: "cardio", sk: "analyze", ati: "f_e", df: 3, bl: "analyze", obj: "Link electrolytes and kidney function to digoxin toxicity", rk: true, rem: ["digoxin", "f_e"],
+   stem: "Complete the sentence.", text: "The client's digoxin toxicity is most likely worsened by {0} and by {1}, which reduces digoxin elimination.", bl2: [{ o: ["low potassium", "high sodium", "low calcium"], k: 0 }, { o: ["the rising creatinine", "the crackles", "the atrial fibrillation"], k: 0 }],
+   w: ["Hypokalemia (and low Mg²⁺) increases digoxin binding and toxicity.", "Digoxin is cleared by the kidneys — a rising creatinine means accumulation."], src: "PDF pp. 33–34; drug labeling" },
+ { id: "A-C1-3", sec: "c", cs: "A1", st: 3, ty: "mc", sys: "cardio", sk: "prioritize", ati: "contra", df: 2, bl: "analyze", obj: "Prioritize the most urgent problem among 0800 medications", rk: true, rem: ["digoxin", "contra"],
+   stem: "Which 0800 medication action is the priority?", o: ["Give enalapril because SBP is above 100", "Hold digoxin and report the level, pulse and symptoms to the provider", "Give oral KCl first, then digoxin 1 hour later", "Give furosemide IV push to treat the crackles"], k: 1, cl: 3,
+   w: ["SBP 104 is close to the parameter and may be held per order, but it isn't the most dangerous issue.", "Correct — digoxin 2.6 ng/mL with bradycardia and visual changes is toxicity; hold and report now.", "Giving any digoxin is unsafe here.", "Fluid overload matters, but furosemide will drop K⁺ further and worsen digoxin toxicity — clarify first."], src: "PDF pp. 26–27" },
+ { id: "A-C1-4", sec: "c", cs: "A1", st: 4, ty: "sata", sys: "cardio", sk: "generate", ati: "f_e", df: 2, bl: "apply", obj: "Generate safe solutions for hypokalemia and digoxin toxicity", rk: true, rem: ["kcl", "digoxin"],
+   stem: "Which actions are appropriate for this client now? (Select all that apply.)", o: ["Place the client on continuous cardiac monitoring", "Confirm urine output before potassium replacement", "Encourage the client to resume the home KCl tablets on top of IV KCl", "Report the Mg²⁺ of 1.5 mg/dL", "Give the 0800 digoxin with food to reduce nausea", "Implement fall precautions"], k: [0, 1, 3, 5],
+   w: ["Correct — toxicity and hypokalemia raise arrhythmia risk.", "Correct — kidney function must allow potassium excretion.", "Duplicate replacement without an order risks hyperkalemia.", "Correct — low magnesium worsens hypokalemia and digoxin toxicity.", "Digoxin is on hold.", "Correct — bradycardia, hypotension and diuresis raise fall risk."], src: "PDF pp. 33–34, 52" },
+ { id: "A-C1-5", sec: "c", cs: "A1", st: 5, ty: "mc", sys: "cardio", sk: "act", ati: "f_e", df: 2, bl: "apply", obj: "Administer IV potassium safely within role", rk: true, rem: ["kcl", "f_e"],
+   stem: "Which action is safest when giving the ordered IV potassium chloride?", o: ["Give it slowly by IV push over 5 minutes", "Infuse the premixed bag by pump at the ordered rate and monitor the site for burning", "Add it to the running maintenance bag and invert once", "Infuse by gravity so the rate can be adjusted easily"], k: 1, cl: 2,
+   w: ["Never IV push potassium — risk of fatal arrhythmia.", "Correct — premixed, pump-controlled, site monitoring (KCl irritates veins); follow facility IV scope rules for LVNs.", "Adding to a hanging bag risks concentrated pooling; use premixed per policy.", "Gravity can't guarantee a safe rate."], src: "PDF p. 52; ISMP high-alert medications" },
+ { id: "A-C1-6", sec: "c", cs: "A1", st: 6, ty: "matrix", sys: "cardio", sk: "evaluate", ati: "furosemide", df: 2, bl: "evaluate", obj: "Evaluate outcomes after treatment", rk: false, rem: ["furosemide", "digoxin"],
+   stem: "For each Day 2 finding, indicate whether it shows improvement.", rows: ["Weight −1.6 kg from admission", "K⁺ 4.0 mEq/L", "Digoxin 1.4 ng/mL with normal vision", "Fine crackles right base only", "Apical pulse 72 irregular"], cols: ["Improved", "Not improved / worse"], k: [0, 0, 0, 0, 0],
+   w: ["Fluid removal.", "Back in range.", "Toxicity resolving.", "Lung congestion improving.", "No longer bradycardic; AF rhythm is chronic."], src: "Case data" },
+ /* ---------- CASE A2 — diabetes (endo ×6) ---------- */
+ { id: "A-C2-1", sec: "c", cs: "A2", st: 1, ty: "sata", sys: "endo", sk: "recognize", ati: "dm_bb", df: 2, bl: "analyze", obj: "Recognize hypoglycemia cues with a beta blocker", rk: true, rem: ["dm_bb", "lispro"],
+   stem: "At 1315, which findings are consistent with hypoglycemia? (Select all that apply.)", o: ["Diaphoresis", "Word-finding difficulty", "Heart rate 68", "Glucose 61 mg/dL", "Feeling 'off'"], k: [0, 1, 3, 4],
+   w: ["Sweating persists even with beta blockade.", "Neuroglycopenic sign.", "A normal HR does NOT rule hypoglycemia out — metoprolol blunts tachycardia, so it isn't a cue for it.", "Below 70 mg/dL.", "Vague neuroglycopenic symptom."], src: "ATI topic 9; ADA hypoglycemia" },
+ { id: "A-C2-2", sec: "c", cs: "A2", st: 2, ty: "cloze", sys: "endo", sk: "analyze", ati: "dm_bb", df: 3, bl: "analyze", obj: "Analyze the cause of the hypoglycemia", rk: true, rem: ["lispro", "dm_bb"],
+   stem: "Complete the sentence.", text: "The low glucose is most likely caused by {0} given at 1135 peaking while {1}.", bl2: [{ o: ["rapid-acting lispro", "basal glargine", "metoprolol"], k: 0 }, { o: ["the meal was delayed", "the client slept", "the BP was normal"], k: 0 }],
+   w: ["Rapid-acting insulin peaks about 1 hour after injection.", "Meal-time insulin without the meal → hypoglycemia; metoprolol masked the warning signs."], src: "PDF pp. 48–49; CDC insulin table" },
+ { id: "A-C2-3", sec: "c", cs: "A2", st: 3, ty: "mc", sys: "endo", sk: "prioritize", ati: "dm_bb", df: 2, bl: "apply", obj: "Prioritize hypoglycemia treatment", rk: true, rem: ["dm_bb", "glucagon"],
+   stem: "The client is alert and can swallow. What is the nurse's priority?", o: ["Notify the provider that lispro was given early", "Give 15 g of fast-acting carbohydrate per protocol and recheck in 15 minutes", "Hold the 1700 metoprolol dose", "Give glucagon IM"], k: 1, cl: 0,
+   w: ["Important to report, but treating the low comes first.", "Correct — alert and able to swallow → oral fast carbohydrate, recheck in 15 minutes.", "Not the immediate problem.", "Glucagon is for a client who can't safely swallow."], src: "Hypoglycemia protocol; ATI topic 9" },
+ { id: "A-C2-4", sec: "c", cs: "A2", st: 4, ty: "matrix", sys: "endo", sk: "generate", ati: "dm_bb", df: 2, bl: "apply", obj: "Generate follow-up solutions", rk: false, rem: ["lispro", "glargine"],
+   stem: "For each potential action after the glucose recovers to 88 mg/dL, indicate whether it is indicated.", rows: ["Offer the meal tray now (complex carbohydrate/protein)", "Give the lispro meal dose again with this lunch", "Report the event and early lispro timing to the RN/provider", "Plan to coordinate future lispro doses with actual meal arrival", "Omit tonight's glargine automatically"], cols: ["Indicated", "Not indicated"], k: [0, 1, 0, 0, 1],
+   w: ["Prevents recurrence.", "Lispro was already given for this meal — a second dose = stacking.", "Required communication.", "Prevents recurrence.", "Basal changes need the prescriber's decision; don't omit automatically."], src: "Insulin Lab cases (c), (g)" },
+ { id: "A-C2-5", sec: "c", cs: "A2", st: 5, ty: "mc", sys: "endo", sk: "act", ati: "dm_bb", df: 3, bl: "apply", obj: "Take action on handoff and documentation", rk: false, rem: ["lispro"],
+   stem: "At change of shift, which report best supports safety?", o: ["\"Blood sugar was low earlier but she's fine now.\"", "\"Lispro 6 units at 1135 without a meal; glucose 61 at 1315, treated with 15 g carbohydrate, 88 at 1335, eating lunch; metoprolol may mask symptoms — glargine due 2100.\"", "\"Watch her sugar.\"", "\"She needs her glargine held tonight.\""], k: 1, cl: 0,
+   w: ["Lacks times, doses and plan.", "Correct — insulin, time, event, treatment, response, masking risk and next dose.", "Not actionable.", "Not the nurse's decision."], src: "Handoff (SBAR) principles" },
+ { id: "A-C2-6", sec: "c", cs: "A2", st: 6, ty: "mc", sys: "endo", sk: "evaluate", ati: "a1c", df: 2, bl: "evaluate", obj: "Evaluate the overnight trend", rk: false, rem: ["glargine", "a1c"],
+   stem: "Based on the overnight trend, how should the nurse evaluate the plan?", o: ["Effective — glucose stayed in a safe range without hypoglycemia", "Ineffective — the 2100 value of 176 means glargine failed", "Ineffective — the 0300 value shows hypoglycemia", "Unable to evaluate without an A1c"], k: 0, cl: 1,
+   w: ["Correct — values stayed 104–176 with no symptoms.", "A single post-dinner value before basal action builds isn't failure.", "118 is not hypoglycemia.", "A1c reflects months, not overnight response."], src: "Case data" },
+ /* ---------- Standalone NGN ×4 ---------- */
+ { id: "A-N1", sec: "n", ty: "bowtie", sys: "renal", sk: "generate", ati: "f_e", df: 3, bl: "analyze", obj: "Bow-tie: hyperkalemia from an ACE inhibitor + K-sparing diuretic", rk: true, rem: ["enalapril", "spironolactone", "sps"],
+   stem: "A client with CKD stage 3 takes lisinopril and spironolactone and has been using a salt substitute. K⁺ 6.4 mEq/L; ECG shows peaked T waves; reports muscle weakness. Complete the bow-tie: the condition most likely, two actions to take, two parameters to monitor.",
+   cond: { o: ["Hyperkalemia", "Hypokalemia", "Digoxin toxicity", "Hypermagnesemia"], k: 0 }, act: { o: ["Hold lisinopril and spironolactone and notify the provider", "Place on cardiac monitoring", "Encourage orange juice", "Give the salt substitute with meals", "Give furosemide IV push without an order"], k: [0, 1] }, mon: { o: ["ECG rhythm", "Serum K⁺", "Hemoglobin A1c", "Hearing", "Weekly weight only"], k: [0, 1] },
+   w: { cond: "ACE inhibitor + K-sparing diuretic + KCl salt substitute + CKD → high K⁺ with peaked T waves.", act: "Stop the sources (per order) and monitor the heart; potassium foods and salt substitutes add K⁺; medications need an order.", mon: "Watch rhythm and repeat K⁺ after treatment." }, src: "PDF pp. 6, 29, 52" },
+ { id: "A-N2", sec: "n", ty: "matrix", sys: "neuro", sk: "recognize", ati: null, df: 3, bl: "analyze", obj: "Lithium: expected vs toxic", rk: true, rem: ["lithium"],
+   stem: "A client takes lithium; level today is 1.9 mEq/L after a week of vomiting. For each finding, indicate expected/minor or toxicity requiring immediate follow-up.", rows: ["Fine hand tremor present since starting therapy", "Coarse tremor and unsteady gait", "Persistent vomiting and diarrhea", "New confusion and slurred speech", "Mild thirst"], cols: ["Expected/minor", "Toxicity — follow up now"], k: [0, 1, 1, 1, 0],
+   w: ["Fine tremor is a common side effect.", "Coarse tremor/ataxia = toxicity.", "GI losses both cause and signal toxicity.", "CNS changes = moderate-severe toxicity.", "Polydipsia/polyuria are common."], src: "PDF pp. 55–56 (0.6–1.2 range)" },
+ { id: "A-N3", sec: "n", ty: "cloze", sys: "resp", sk: "act", ati: "copd", df: 2, bl: "apply", obj: "Sequence COPD inhalers", rk: false, rem: ["tiotropium", "fluticasone", "albuterol"],
+   stem: "Complete the teaching.", text: "When both are due, use the {0} before the {1}, and {2} after the steroid inhaler.", bl2: [{ o: ["bronchodilator", "steroid", "antibiotic"], k: 0 }, { o: ["inhaled steroid", "rescue inhaler", "nebulized saline"], k: 0 }, { o: ["rinse and spit", "drink milk", "hold your breath for 1 minute"], k: 0 }],
+   w: ["Opens the airways first.", "So the steroid reaches deeper airways.", "Prevents oral thrush and hoarseness."], src: "PDF pp. 19, 42" },
+ { id: "A-N4", sec: "n", ty: "mc", trend: true, sys: "infect", sk: "evaluate", ati: "gentamicin", df: 3, bl: "evaluate", obj: "Trend: vancomycin and kidney function", rk: true, rem: ["vancomycin", "gentamicin"],
+   stem: "A client on IV vancomycin has this trend. What is the best interpretation?", ex: { h: ["Day", "Creatinine (mg/dL)", "Urine output (mL/24 h)", "Temp (°C)", "WBC (×10³/µL)"], r: [["1", "0.9", "1,800", "38.9", "17.2"], ["3", "1.2", "1,350", "38.0", "13.1"], ["5", "1.8", "800", "37.2", "9.4"]] },
+   o: ["Infection improving and kidneys stable — continue as is", "Infection improving but kidney function worsening — report the creatinine and output trend before the next dose", "Infection worsening — request a stronger antibiotic", "Kidney changes are expected and need no report"], k: 1, cl: 0,
+   w: ["Kidney trend is not stable: creatinine doubled and output fell.", "Correct — fever/WBC improving; creatinine rising with oliguria suggests nephrotoxicity → report before next dose (AUC/level-guided dosing may need adjustment).", "Fever and WBC are improving.", "Rising creatinine always needs reporting."], src: "PDF p. 85; ASHP/IDSA 2020 vancomycin guideline" },
+ /* ---------- Traditional (42 scored + 2 pilot) ---------- */
+ // cardio ×8 (1 pilot)
+ { id: "A-T01", sec: "t", ty: "mc", sys: "cardio", sk: "prioritize", ati: "nitro", df: 3, bl: "apply", obj: "Nitroglycerin and PDE5 inhibitor", rk: true, rem: ["nitroglycerin", "sildenafil"],
+   stem: "A client with chest pain 7/10 asks for the PRN sublingual nitroglycerin. BP 138/84. The client mentions taking sildenafil 'last night'. What is the best action?", o: ["Give the nitroglycerin and recheck BP in 5 minutes", "Withhold nitroglycerin, report the chest pain and sildenafil use to the provider immediately", "Give half the dose", "Have the client chew aspirin and wait 30 minutes before reassessing"], k: 1, cl: 0,
+   w: ["Nitrates within 24 h of sildenafil can cause profound hypotension.", "Correct — chest pain still needs urgent treatment; the provider must choose a safe alternative.", "Dose changes are outside scope and still risky.", "Aspirin may be ordered, but waiting 30 minutes delays care for chest pain."], src: "PDF p. 61, p. 71" },
+ { id: "A-T02", sec: "t", ty: "mc", sys: "cardio", sk: "analyze", ati: null, df: 2, bl: "analyze", obj: "Warfarin vs heparin labs", rk: true, rem: ["warfarin", "heparin"],
+   stem: "A client is being bridged from heparin infusion to warfarin. Which lab result guides the warfarin dose?", o: ["aPTT", "INR", "Platelet count", "Hemoglobin"], k: 1, cl: 0,
+   w: ["aPTT/anti-Xa monitors unfractionated heparin.", "Correct — INR monitors warfarin.", "Monitored for HIT with heparin, not warfarin dosing.", "Bleeding sign, not a dosing guide."], src: "Cardiovascular Part 2 (anticoagulants)" },
+ { id: "A-T03", sec: "t", ty: "mc", sys: "cardio", sk: "act", ati: null, df: 3, bl: "apply", obj: "Anticoagulant reversal", rk: true, rem: ["warfarin", "vitk"],
+   stem: "A client on warfarin has INR 7.8 and new melena. Which order should the nurse anticipate?", o: ["Protamine sulfate", "Vitamin K (phytonadione) with a prothrombin complex concentrate", "Increase the warfarin dose", "Naloxone"], k: 1, cl: 0,
+   w: ["Protamine reverses heparin.", "Correct — active bleeding with a high INR: vitamin K plus rapid factor replacement per provider.", "Worsens bleeding.", "Opioid antagonist."], src: "Cardiovascular Part 2; drug labeling" },
+ { id: "A-T04", sec: "t", ty: "num", sys: "cardio", sk: "act", ati: "iv_rate", df: 2, bl: "apply", obj: "Heparin infusion rate (mL/h)", rk: true, rem: ["heparin", "iv_rate"],
+   stem: "Heparin 25,000 units in 500 mL D5W. Ordered: 1,200 units/hour. At what rate (mL/h) should the pump be set? Enter the number only.", ans: 24, tol: 0, unit: "mL/h",
+   w: ["Concentration = 25,000 ÷ 500 = 50 units/mL. 1,200 ÷ 50 = 24 mL/h. (Heparin is high-alert: independent double-check per policy.)"], src: "MED Math — IV units/h" },
+ { id: "A-T05", sec: "t", ty: "mc", sys: "cardio", sk: "recognize", ati: null, df: 2, bl: "apply", obj: "Statin muscle toxicity", rk: true, rem: ["atorvastatin"],
+   stem: "Which client report requires follow-up for a client taking atorvastatin?", o: ["Mild gas after starting", "Unexplained muscle pain and dark-colored urine", "Taking the dose in the evening", "Eating oatmeal daily"], k: 1, cl: 0,
+   w: ["Mild GI upset is minor.", "Correct — possible rhabdomyolysis.", "Acceptable timing.", "Diet support."], src: "PDF pp. 72–73" },
+ { id: "A-T06", sec: "t", ty: "mc", sys: "cardio", sk: "act", ati: "contra", df: 2, bl: "apply", obj: "Beta-blocker hold parameters", rk: true, rem: ["metoprolol", "contra"],
+   stem: "Metoprolol tartrate 25 mg PO is due with an order to hold for HR < 55 or SBP < 95. Apical HR 52, BP 108/70, client asymptomatic. Action?", o: ["Give the dose since the client has no symptoms", "Hold the dose, document, and notify per the order", "Give the dose and recheck HR in 1 hour", "Hold and give double tomorrow"], k: 1, cl: 0,
+   w: ["The parameter applies regardless of symptoms.", "Correct — follow the ordered parameter.", "Gives a dose the order says to hold.", "Doubling is never the nurse's decision."], src: "PDF p. 8 (hold parameters are order-specific)" },
+ { id: "A-T07", sec: "t", ty: "sata", sys: "cardio", sk: "generate", ati: "enalapril", df: 2, bl: "apply", obj: "ACE inhibitor teaching", rk: false, rem: ["enalapril", "lisinopril"],
+   stem: "Which instructions should the nurse reinforce for a client starting lisinopril? (Select all that apply.)", o: ["Rise slowly from sitting or lying", "Use a salt substitute instead of table salt", "Report swelling of the lips or tongue immediately", "Report a persistent dry cough", "Take an extra dose if BP is high"], k: [0, 2, 3],
+   w: ["First-dose/orthostatic hypotension.", "Salt substitutes contain potassium.", "Angioedema is an emergency.", "Bradykinin cough — report.", "Never self-adjust."], src: "PDF pp. 2–9" },
+ { id: "A-P01", sec: "p", ty: "mc", sys: "cardio", sk: "recognize", ati: null, df: 2, bl: "apply", obj: "PILOT — clopidogrel teaching", rk: false, rem: ["aspirin"],
+   stem: "Which statement by a client taking clopidogrel after a stent shows a need for more teaching?", o: ["\"I'll tell my dentist I take it.\"", "\"I'll stop it a week before my colonoscopy on my own.\"", "\"I'll report black stools.\"", "\"I'll use a soft toothbrush.\""], k: 1, cl: 0,
+   w: ["Correct behavior.", "Correct — stopping antiplatelet therapy after a stent without the cardiologist risks stent thrombosis.", "Correct behavior.", "Correct behavior."], src: "Pilot item (unscored)" },
+ // endo ×6
+ { id: "A-T08", sec: "t", ty: "mc", sys: "endo", sk: "act", ati: null, df: 3, bl: "apply", obj: "Type 1 diabetes NPO and basal insulin", rk: true, rem: ["glargine"],
+   stem: "A client with type 1 diabetes is NPO for surgery tomorrow. Glargine 18 units is scheduled at 2100; glucose 150 mg/dL. What is the best action?", o: ["Hold the glargine because the client is NPO", "Clarify the basal insulin plan with the prescriber before 2100; don't simply omit it", "Give double glargine to cover the NPO period", "Give lispro instead of glargine"], k: 1, cl: 0,
+   w: ["Type 1 clients need basal insulin to prevent DKA, even when NPO.", "Correct — basal is often continued (sometimes adjusted) per order; clarify rather than omit.", "Unsafe.", "Not interchangeable."], src: "Insulin Lab case (b); ADA hospital standards" },
+ { id: "A-T09", sec: "t", ty: "mc", sys: "endo", sk: "analyze", ati: "levothyroxine", df: 2, bl: "analyze", obj: "TSH interpretation on levothyroxine", rk: false, rem: ["levothyroxine"],
+   stem: "A client on levothyroxine for primary hypothyroidism has TSH 0.05 mIU/L (low) and reports palpitations and insomnia. What does this suggest?", o: ["Under-replacement", "Over-replacement", "Expected therapeutic effect", "Central hypothyroidism"], k: 1, cl: 3,
+   w: ["Under-replacement gives a HIGH TSH.", "Correct — suppressed TSH with hyperthyroid symptoms.", "Symptoms are adverse.", "Central disease is a different diagnosis; this client is treated for primary disease."], src: "PDF p. 58; ATA" },
+ { id: "A-T10", sec: "t", ty: "mc", sys: "endo", sk: "prioritize", ati: null, df: 3, bl: "analyze", obj: "Metformin and contrast", rk: true, rem: ["metformin"],
+   stem: "A client on metformin is scheduled for a CT with IV iodinated contrast. eGFR 38 mL/min/1.73 m². What should the nurse do?", o: ["Nothing — metformin is never affected by contrast", "Verify the facility protocol and clarify with the provider whether to hold metformin around the procedure", "Stop metformin permanently", "Give metformin with extra water before the scan"], k: 1, cl: 0,
+   w: ["With reduced kidney function, contrast protocols commonly hold metformin.", "Correct — decisions depend on eGFR/AKI risk and protocol (eGFR 30–60 commonly held).", "Too broad.", "Not a substitute for the protocol."], src: "2.1 update (metformin/contrast)" },
+ { id: "A-T11", sec: "t", ty: "num", sys: "endo", sk: "act", ati: null, df: 2, bl: "apply", obj: "Mixed insulin syringe total", rk: true, rem: ["regular", "nph"],
+   stem: "Order: regular insulin 8 units + NPH insulin 18 units SC (both U-100, mixing permitted). What unit mark should the syringe read after drawing both? Enter the number only.", ans: 26, tol: 0, unit: "units",
+   w: ["8 + 18 = 26 units on a U-100 insulin syringe (air into cloudy, air into clear, draw clear, draw cloudy)."], src: "Insulin Lab mixing simulator" },
+ { id: "A-T12", sec: "t", ty: "mc", sys: "endo", sk: "evaluate", ati: "herbal_dm", df: 2, bl: "evaluate", obj: "Supplement interaction", rk: false, rem: ["herbal_dm"],
+   stem: "A client with diabetes on glipizide says she started a cinnamon supplement and now has frequent shaky spells. Best response?", o: ["\"Cinnamon is a food, so it can't be the cause.\"", "\"Let's check your glucose and tell your provider and pharmacist about the supplement.\"", "\"Take your glipizide at night instead.\"", "\"Double your snacks and keep taking both.\""], k: 1, cl: 3,
+   w: ["Supplements can lower glucose or interact.", "Correct — assess, report, reconcile.", "Changing timing isn't the nurse's call.", "Masks the problem without evaluation."], src: "ATI topic 5" },
+  // neuro/psych ×7 (1 pilot)
+ { id: "A-T14", sec: "t", ty: "mc", sys: "neuro", sk: "act", ati: "fluoxetine", df: 3, bl: "apply", obj: "Serotonin syndrome action", rk: true, rem: ["fluoxetine"],
+   stem: "A client on sertraline was started on tramadol yesterday. Now: agitated, temp 39.2 °C, diaphoretic, clonus in both ankles. What should the nurse do first?", o: ["Give acetaminophen and recheck temperature in 1 hour", "Hold the next sertraline and tramadol doses and notify the provider immediately", "Encourage fluids and rest", "Give the PRN lorazepam and continue both drugs"], k: 1, cl: 0,
+   w: ["Treats one symptom; misses a drug emergency.", "Correct — stop serotonergic drugs and escalate.", "Inadequate.", "Benzodiazepines may be ordered, but continuing the cause is unsafe."], src: "ATI topic 4" },
+ { id: "A-T15", sec: "t", ty: "mc", sys: "neuro", sk: "recognize", ati: null, df: 2, bl: "apply", obj: "Clozapine ANC", rk: true, rem: ["clozapine"],
+   stem: "Which finding in a client on clozapine needs immediate follow-up?", o: ["Weight gain of 1 kg", "Sore throat and fever with a falling ANC", "Increased salivation at night", "Mild sedation"], k: 1, cl: 2,
+   w: ["Monitor, but not urgent.", "Correct — possible severe neutropenia/agranulocytosis (ANC monitoring continues even after the REMS ended in 2025).", "Common side effect.", "Common."], src: "2.1 update (clozapine)" },
+ { id: "A-T16", sec: "t", ty: "mc", sys: "neuro", sk: "generate", ati: "carbidopa", df: 2, bl: "apply", obj: "Carbidopa/levodopa teaching", rk: false, rem: ["carbidopa"],
+   stem: "Which instruction about carbidopa/levodopa is most important?", o: ["Take it with your iron supplement", "Don't stop it suddenly; report involuntary movements", "Take double if you miss a dose", "Expect dark urine to mean kidney damage"], k: 1, cl: 3,
+   w: ["Iron reduces absorption.", "Correct.", "Unsafe.", "Dark urine/sweat is harmless."], src: "ATI topic 17" },
+ { id: "A-T17", sec: "t", ty: "mc", sys: "neuro", sk: "act", ati: null, df: 3, bl: "apply", obj: "Phenytoin IV", rk: true, rem: ["phenytoin"],
+   stem: "The nurse is preparing to give phenytoin IV. Which action is correct?", o: ["Mix with D5W to prevent precipitation", "Flush with normal saline before and after and give slowly per order", "Give IM if IV access is difficult", "Push rapidly to stop seizures faster"], k: 1, cl: 0,
+   w: ["Phenytoin precipitates in dextrose.", "Correct — saline only; slow rate (hypotension/arrhythmia).", "IM is erratic and irritating.", "Rapid push causes arrhythmias."], src: "Neuro sources (antiepileptics)" },
+ { id: "A-T18", sec: "t", ty: "mc", sys: "neuro", sk: "analyze", ati: null, df: 2, bl: "analyze", obj: "Haloperidol adverse effects", rk: true, rem: ["haloperidol", "benztropine"],
+   stem: "A client on haloperidol has fever 40 °C, lead-pipe rigidity and confusion. Which condition is most likely?", o: ["Acute dystonia", "Neuroleptic malignant syndrome", "Tardive dyskinesia", "Akathisia"], k: 1, cl: 0,
+   w: ["Muscle spasm, without fever and autonomic instability.", "Correct — emergency: stop the antipsychotic and notify.", "Late involuntary movements.", "Restlessness."], src: "Psychiatric packet" },
+  { id: "A-P02", sec: "p", ty: "mc", sys: "neuro", sk: "recognize", ati: null, df: 2, bl: "apply", obj: "PILOT — donepezil", rk: false, rem: ["donepezil"],
+   stem: "Which statement about donepezil is accurate?", o: ["It cures Alzheimer disease", "It may improve symptoms but doesn't stop the disease process", "It's taken only as needed", "It causes tachycardia as an expected effect"], k: 1, cl: 0,
+   w: ["Not curative.", "Correct.", "Daily.", "Bradycardia is the cholinergic concern."], src: "Pilot item (unscored)" },
+ // infect ×6
+ { id: "A-T20", sec: "t", ty: "mc", sys: "infect", sk: "recognize", ati: "varicella", df: 2, bl: "apply", obj: "Live vaccine contraindication", rk: true, rem: ["varicella"],
+   stem: "Which client should NOT receive a varicella vaccine today?", o: ["A 4-year-old with a mild runny nose", "A 30-year-old receiving chemotherapy for lymphoma", "A healthcare worker without immunity", "A breastfeeding mother"], k: 1, cl: 0,
+   w: ["Mild illness isn't a contraindication.", "Correct — significant immunosuppression contraindicates live vaccines.", "Recommended.", "Breastfeeding mothers can be vaccinated."], src: "ATI topic 1; CDC Pink Book" },
+ { id: "A-T21", sec: "t", ty: "mc", sys: "infect", sk: "act", ati: "tetracycline", df: 2, bl: "apply", obj: "Tetracycline administration", rk: false, rem: ["tetracycline"],
+   stem: "A client takes tetracycline and an antacid. Which plan is best?", o: ["Take together to reduce stomach upset", "Separate them by the interval in the product label", "Take tetracycline with milk", "Stop the antiacid permanently"], k: 1, cl: 0,
+   w: ["Antacids bind tetracycline.", "Correct.", "Dairy calcium binds it.", "Not necessary — spacing works."], src: "ATI topic 16" },
+ { id: "A-T22", sec: "t", ty: "mc", sys: "infect", sk: "act", ati: "allergy", df: 3, bl: "apply", obj: "Anaphylaxis with IV antibiotic", rk: true, rem: ["allergy", "epinephrine"],
+   stem: "Five minutes into IV ceftriaxone, a client has wheezing, throat tightness, BP 84/48. After stopping the infusion, which action is priority?", o: ["Give oral diphenhydramine", "Give IM epinephrine per anaphylaxis protocol and call for help", "Restart the infusion at half rate", "Document the reaction"], k: 1, cl: 0,
+   w: ["Adjunct only.", "Correct.", "Re-exposes the client.", "After stabilization."], src: "ATI topic 19" },
+ { id: "A-T23", sec: "t", ty: "num", sys: "infect", sk: "act", ati: "iv_rate", df: 2, bl: "apply", obj: "IVPB rate", rk: false, rem: ["iv_rate"],
+   stem: "Ceftriaxone 1 g in 50 mL NS to infuse over 30 minutes by pump. Rate in mL/h? Enter the number only.", ans: 100, tol: 0, unit: "mL/h",
+   w: ["50 mL ÷ 0.5 h = 100 mL/h."], src: "MED Math — IV rates" },
+ { id: "A-T24", sec: "t", ty: "mc", sys: "infect", sk: "recognize", ati: null, df: 2, bl: "apply", obj: "Fluoroquinolone adverse effect", rk: true, rem: ["ciprofloxacin"],
+   stem: "Which report from an older adult taking ciprofloxacin needs prompt follow-up?", o: ["Mild nausea", "Sudden heel pain while walking", "Dry mouth", "Taking it 2 hours before an antacid"], k: 1, cl: 0,
+   w: ["Minor.", "Correct — tendinitis/rupture risk (boxed warning), higher in older adults and with steroids.", "Minor.", "Correct spacing."], src: "PDF p. 32" },
+ { id: "A-T25", sec: "t", ty: "mc", sys: "infect", sk: "analyze", ati: null, df: 3, bl: "analyze", obj: "Rifampin interactions", rk: false, rem: ["rifampin", "coc"],
+   stem: "A client starting rifampin uses a combined oral contraceptive. What should the nurse reinforce?", o: ["No interaction exists", "Rifampin can make the contraceptive less effective — use a backup/alternative method as advised", "Orange urine means toxicity", "Take rifampin only on weekends"], k: 1, cl: 2,
+   w: ["Rifampin is a strong enzyme inducer.", "Correct — rifampin/rifabutin are the antibiotics that reduce hormonal contraceptive effect.", "Orange-red fluids are expected.", "Daily as prescribed."], src: "2.1 update (antibiotics/contraceptives)" },
+ // renal ×5
+ { id: "A-T26", sec: "t", ty: "mc", sys: "renal", sk: "act", ati: "furosemide", df: 2, bl: "apply", obj: "Furosemide pre-dose K⁺", rk: true, rem: ["furosemide"],
+   stem: "Before IV furosemide, K⁺ is 3.0 mEq/L and the client has crackles. Best action?", o: ["Give furosemide; crackles are the priority", "Hold and report the potassium; ask about replacement before diuresis", "Give oral KCl you find in the supply", "Give half the furosemide"], k: 1, cl: 0,
+   w: ["A loop diuretic will push K⁺ lower — arrhythmia risk.", "Correct.", "Needs an order.", "Not the nurse's decision."], src: "ATI topic 10" },
+ { id: "A-T27", sec: "t", ty: "mc", sys: "renal", sk: "evaluate", ati: "f_e", df: 2, bl: "evaluate", obj: "Kayexalate effect", rk: false, rem: ["sps"],
+   stem: "Which finding shows sodium polystyrene sulfonate was effective?", o: ["K⁺ fell from 6.1 to 5.0 mEq/L", "Stool frequency increased", "BP rose", "Sodium rose"], k: 0, cl: 1,
+   w: ["Correct.", "Expected effect, not the goal.", "Not the goal.", "A possible side effect."], src: "PDF p. 52" },
+ { id: "A-T28", sec: "t", ty: "mc", sys: "renal", sk: "recognize", ati: null, df: 2, bl: "apply", obj: "Nephrotoxic NSAIDs", rk: true, rem: ["ibuprofen", "ketorolac"],
+   stem: "Which client is at greatest risk of acute kidney injury from ketorolac?", o: ["A 25-year-old after a sprain", "A 78-year-old with heart failure on furosemide and lisinopril", "A 40-year-old with migraine", "A 30-year-old athlete"], k: 1, cl: 0,
+   w: ["Low risk.", "Correct — age, low effective volume, diuretic + ACE inhibitor ('triple whammy').", "Lower risk.", "Lower risk."], src: "PDF pp. 53, 62" },
+ { id: "A-T29", sec: "t", ty: "num", sys: "renal", sk: "act", ati: "iv_rate", df: 2, bl: "apply", obj: "Gravity drip rate (gtt/min)", rk: false, rem: ["iv_rate"],
+   stem: "A dehydrated client is ordered 0.9% sodium chloride 500 mL over 4 hours by gravity. Drop factor: 20 gtt/mL. How many gtt/min? Round to the nearest whole drop; enter the number only.", ans: 42, tol: 0, unit: "gtt/min",
+   w: ["500 mL × 20 gtt/mL ÷ 240 min = 41.67 → 42 gtt/min."], src: "MED Math — gtt/min" },
+ { id: "A-T30", sec: "t", ty: "sata", sys: "renal", sk: "recognize", ati: "f_e", df: 3, bl: "analyze", obj: "Hypomagnesemia cues", rk: true, rem: ["magsulfate"],
+   stem: "Which findings are consistent with hypomagnesemia? (Select all that apply.)", o: ["Tremors", "Hyperactive deep tendon reflexes", "Absent reflexes", "Torsades de pointes risk", "Flushing and warmth"], k: [0, 1, 3],
+   w: ["Neuromuscular excitability.", "Hyperreflexia.", "Hypermagnesemia.", "Low Mg prolongs QT.", "High Mg (vasodilation)."], src: "Fluid & electrolyte course notes" },
+ // resp ×3
+ { id: "A-T31", sec: "t", ty: "mc", sys: "resp", sk: "act", ati: "copd", df: 2, bl: "apply", obj: "Rescue inhaler", rk: true, rem: ["albuterol", "advair"],
+   stem: "A client with asthma is wheezing and asks for 'my purple Advair inhaler'. What does the nurse give?", o: ["Fluticasone/salmeterol now", "The prescribed albuterol (short-acting) rescue inhaler", "Montelukast", "Tiotropium"], k: 1, cl: 0,
+   w: ["Maintenance only — not for acute symptoms.", "Correct.", "Oral controller.", "Maintenance (COPD)."], src: "PDF pp. 19, 43" },
+ { id: "A-T32", sec: "t", ty: "mc", sys: "resp", sk: "recognize", ati: null, df: 3, bl: "analyze", obj: "Theophylline toxicity", rk: true, rem: ["theophylline"],
+   stem: "A client on theophylline started ciprofloxacin. Now has vomiting, HR 128 and tremor. What should the nurse suspect?", o: ["Expected bronchodilator effect", "Theophylline toxicity from the interaction", "Allergic reaction", "Asthma exacerbation"], k: 1, cl: 0,
+   w: ["These are toxic signs.", "Correct — ciprofloxacin raises theophylline levels.", "No allergy signs.", "Not described."], src: "PDF p. 81" },
+ { id: "A-T33", sec: "t", ty: "mc", sys: "resp", sk: "evaluate", ati: "copd", df: 2, bl: "evaluate", obj: "Inhaled steroid evaluation", rk: false, rem: ["fluticasone"],
+   stem: "A client on inhaled fluticasone has white patches on the tongue. Which question best identifies the cause?", o: ["\"Do you rinse and spit after each use?\"", "\"Do you shake the inhaler?\"", "\"Do you use it during attacks?\"", "\"Do you take it at night?\""], k: 0, cl: 2,
+   w: ["Correct — thrush from steroid deposits.", "Not related to thrush.", "Misuse, but not the thrush cause.", "Timing isn't the cause."], src: "PDF p. 42" },
+ // gi ×3
+ { id: "A-T34", sec: "t", ty: "mc", sys: "gi", sk: "evaluate", ati: null, df: 2, bl: "evaluate", obj: "Lactulose effectiveness", rk: false, rem: ["lactulose"],
+   stem: "Which finding best shows lactulose is working in hepatic encephalopathy?", o: ["Ammonia slightly lower with unchanged confusion", "Client oriented ×3 with 2–3 soft stools/day", "No stool for 2 days", "Six watery stools with dizziness"], k: 1, cl: 0,
+   w: ["Ammonia correlates poorly; mental status matters most.", "Correct.", "Not effective.", "Excessive — dehydration risk."], src: "PDF p. 57 (corrected)" },
+ { id: "A-T35", sec: "t", ty: "num", sys: "gi", sk: "act", ati: "oral_calc", df: 2, bl: "apply", obj: "Oral liquid dose", rk: false, rem: ["ondansetron", "oral_calc"],
+   stem: "Ondansetron 8 mg PO is ordered. Available: oral solution 4 mg/5 mL. How many mL? Enter the number only.", ans: 10, tol: 0, unit: "mL",
+   w: ["8 mg ÷ 4 mg × 5 mL = 10 mL."], src: "MED Math — oral liquids" },
+ { id: "A-T36", sec: "t", ty: "mc", sys: "gi", sk: "act", ati: null, df: 2, bl: "apply", obj: "Ondansetron QT", rk: true, rem: ["ondansetron"],
+   stem: "Before IV ondansetron, which finding should the nurse report?", o: ["Nausea 6/10", "QTc 520 ms on telemetry", "Last BM yesterday", "Mild headache"], k: 1, cl: 0,
+   w: ["Indication.", "Correct — QT prolongation risk.", "Not relevant.", "Common side effect."], src: "GI sourcebook" },
+ // pain ×3
+ { id: "A-T37", sec: "t", ty: "mc", sys: "pain", sk: "act", ati: null, df: 3, bl: "apply", obj: "Naloxone response", rk: true, rem: ["naloxone", "morphine"],
+   stem: "A client on a morphine PCA is difficult to arouse, RR 8, shallow, SpO₂ 86%. After stopping the PCA and calling for help, what next?", o: ["Recheck in 30 minutes", "Support ventilation and give naloxone per protocol; monitor for recurrence", "Give the client coffee", "Remove the PCA permanently and document"], k: 1, cl: 0,
+   w: ["Unsafe delay.", "Correct — naloxone may wear off before morphine.", "Inappropriate.", "Doesn't treat the emergency."], src: "PDF p. 64 (corrected)" },
+ { id: "A-T38", sec: "t", ty: "mc", sys: "pain", sk: "recognize", ati: null, df: 3, bl: "analyze", obj: "Fentanyl patch heat", rk: true, rem: ["fentanyl"],
+   stem: "A client with a fentanyl patch has a fever of 39.4 °C. Why is this important?", o: ["Fever reduces absorption", "Heat increases absorption — risk of overdose and respiratory depression", "Patch should be cut in half", "No concern"], k: 1, cl: 0,
+   w: ["The opposite.", "Correct.", "Never cut.", "Significant risk."], src: "PDF pp. 40–41" },
+ { id: "A-T39", sec: "t", ty: "num", sys: "pain", sk: "act", ati: "oral_calc", df: 2, bl: "apply", obj: "Weight-based dose", rk: false, rem: ["acetaminophen", "oral_calc"],
+   stem: "A child weighs 22 lb. Acetaminophen 15 mg/kg is ordered. How many mg per dose? (1 kg = 2.2 lb) Enter the number only.", ans: 150, tol: 0, unit: "mg",
+   w: ["22 lb ÷ 2.2 = 10 kg; 10 × 15 = 150 mg."], src: "MED Math — mg/kg" },
+ // mps ×3
+ { id: "A-T40", sec: "t", ty: "mc", sys: "mps", sk: "recognize", ati: null, df: 3, bl: "apply", obj: "Magnesium sulfate toxicity", rk: true, rem: ["magsulfate"],
+   stem: "A client with preeclampsia on IV magnesium sulfate has RR 10, absent patellar reflexes and urine output 20 mL/h. Priority action?", o: ["Increase the rate", "Stop the infusion and notify; have calcium gluconate available per order", "Recheck in 1 hour", "Give oxytocin"], k: 1, cl: 2,
+   w: ["Worsens toxicity.", "Correct.", "Delay.", "Not related."], src: "Maternal packet (magnesium sulfate)" },
+ { id: "A-T41", sec: "t", ty: "mc", sys: "mps", sk: "act", ati: "eardrops", df: 1, bl: "apply", obj: "Pediatric ear drops", rk: false, rem: ["eardrops"],
+   stem: "Instilling ear drops for an 18-month-old, the nurse should:", o: ["Pull the pinna down and back", "Pull the pinna up and back", "Use cold drops to soothe", "Insert the tip into the canal"], k: 0, cl: 1,
+   w: ["Correct for under 3.", "Age 3 and older.", "Cold → vertigo.", "Contamination/injury."], src: "ATI topic 13" },
+ { id: "A-T42", sec: "t", ty: "mc", sys: "mps", sk: "analyze", ati: null, df: 3, bl: "analyze", obj: "Isotretinoin pregnancy", rk: true, rem: ["isotretinoin"],
+   stem: "A 19-year-old on isotretinoin says her period is 2 weeks late. What should the nurse do first?", o: ["Reassure — acne drugs often delay periods", "Advise her to stop isotretinoin and arrange a pregnancy test with the prescriber now", "Tell her to double her contraception", "Ask her to wait until the next scheduled visit"], k: 1, cl: 3,
+   w: ["Dangerous assumption.", "Correct — highly teratogenic (iPLEDGE program).", "Doesn't address possible pregnancy.", "Delay."], src: "Integumentary packet" },
+ // remaining scored to reach 42: additional cardio, endo, neuro, infect, renal (already counted) — see blueprint
+ { id: "A-T43", sec: "t", ty: "mc", sys: "endo", sk: "generate", ati: "a1c", df: 2, bl: "apply", obj: "A1c meaning", rk: false, rem: ["a1c"],
+   stem: "A client asks why an A1c is drawn when glucose is checked daily. Best response?", o: ["\"It shows today's sugar more accurately.\"", "\"It shows your average control over about 3 months.\"", "\"It replaces finger sticks.\"", "\"It measures insulin in your blood.\""], k: 1, cl: 0,
+   w: ["Not a current value.", "Correct.", "Daily checks still needed.", "Not insulin."], src: "ATI topic 7" },
+ { id: "A-T44", sec: "t", ty: "mc", sys: "neuro", sk: "prioritize", ati: "unfamiliar", df: 2, bl: "apply", obj: "Unfamiliar med", rk: true, rem: ["unfamiliar"],
+   stem: "An order is received for a medication the nurse has never administered. What is the best first step?", o: ["Give it and look it up after", "Check a current approved drug reference and verify the order before giving", "Ask the client's family what it's for", "Have another LVN give it"], k: 1, cl: 3,
+   w: ["Unsafe.", "Correct.", "Not reliable verification.", "Transfers, doesn't verify."], src: "ATI topic 8" }
+];
+
+/* ================= HESI PHARM — CHALLENGE MODE · FORM B (original, unofficial HESI-style) =================
+   Same blueprint and structure as Form A, with disjoint items: 42 scored traditional · 2 hidden unscored pilot ·
+   12 unfolding case items (B1 renal impairment + antibiotic toxicity; B2 altered cognition after medication changes) · 4 standalone NGN. */
+Object.assign(CH_CASES, {
+  B1: { title: "Renal impairment with antibiotic toxicity", intro: "Mr. D., 67, type 2 diabetes and chronic kidney disease stage 3 (baseline creatinine 1.6 mg/dL), admitted with diabetic foot osteomyelitis. Orders: vancomycin IV every 12 hours and gentamicin IV every 8 hours, both with pharmacy-managed levels; acetaminophen PRN pain. At home he took ibuprofen 400 mg several times a day for foot pain.",
+    stages: [
+      { t: "Day 3 — 0600", ex: { h: ["Finding", "Value"], r: [["Urine output 0000–0600", "110 mL total"], ["Creatinine", "2.5 mg/dL (baseline 1.6)"], ["Reports", "Ringing in both ears; unsteady walking to the bathroom"], ["Temperature", "37.2 °C (38.6 °C on admission)"], ["WBC", "11,200/mm³ (16,800 on admission)"], ["BP", "128/76"]] } },
+      { t: "0630", ex: { h: ["Result", "Value"], r: [["Gentamicin trough", "Flagged HIGH (above the pharmacy target)"], ["Vancomycin trough", "Flagged HIGH"], ["BUN", "42 mg/dL"]] } },
+      { t: "0800 — medications due", ex: { h: ["MAR / bedside", ""], r: [["Gentamicin IV", "Due 0800"], ["Vancomycin IV", "Due 0900"], ["Acetaminophen 650 mg PO", "PRN pain"], ["Bedside table", "Bottle of ibuprofen brought from home"]] } },
+      { t: "0830", ex: "The provider is notified and orders: hold gentamicin; pharmacy to redose vancomycin from levels; discontinue all NSAIDs; strict intake and output; daily creatinine; fall precautions." },
+      { t: "Day 4 — 1310", ex: "Vancomycin is restarted at a new dose, ordered to infuse over at least 60 minutes. Ten minutes in, the client has flushing and itching of the face, neck and upper chest. BP 118/70, no wheezing, no throat tightness. The pump is programmed to finish in 30 minutes." },
+      { t: "Day 7", ex: { h: ["Finding", "Day 3", "Day 7"], r: [["Urine output", "110 mL / 6 h", "1,050 mL / 12 h"], ["Creatinine", "2.5", "1.8"], ["Temperature", "37.2 °C", "36.9 °C"], ["WBC", "11,200", "8,900"], ["Ears", "Ringing, both ears", "Still mild ringing"], ["Gait", "Unsteady", "Steady with walker"]] } }
+    ] },
+  B2: { title: "Altered cognition after medication changes", intro: "Mrs. K., 81, Parkinson disease (carbidopa-levodopa 25/100 mg PO at 0700, 1100, 1500, 1900), depression (sertraline 50 mg PO daily) and urge incontinence. Two days ago oxybutynin 5 mg PO twice daily was started, and she has been taking an OTC sleep aid (diphenhydramine 50 mg) at bedtime. Her daughter says she is 'suddenly not herself.'",
+    stages: [
+      { t: "Admission 1400", ex: { h: ["Finding", "Value"], r: [["Orientation", "Knows her name; says the year is 1998"], ["Behavior", "Picking at the sheets, distractible"], ["Mouth", "Very dry"], ["HR / Temp", "104 / 37.6 °C"], ["Bladder scan", "650 mL"], ["Last bowel movement", "4 days ago"], ["Right-hand resting tremor", "Present — daughter says this is her usual"], ["Bedside glucose", "112 mg/dL"]] } },
+      { t: "1430", ex: "Urinalysis and electrolytes are unremarkable. The provider documents 'acute delirium, likely medication-related' and asks for a medication review." },
+      { t: "1445", ex: "The client is restless and pulling at her IV. A PRN order reads: haloperidol 2 mg IM every 6 hours as needed for agitation." },
+      { t: "1450", ex: "Haloperidol has not been given. The provider is reviewing the medication list and asks the team for a plan." },
+      { t: "1500", ex: "Carbidopa-levodopa is due. The client is calmer with her daughter at the bedside and swallows water safely. Her lunch tray (a steak sandwich and milk) has just arrived." },
+      { t: "Day 3", ex: { h: ["Finding", "Admission", "Day 3"], r: [["Orientation", "Year 1998", "Oriented to person, place, time"], ["Post-void bladder scan", "650 mL", "110 mL"], ["HR", "104", "82"], ["Sleep", "Restless", "Slept 6 h with lights off, TV off, no sleep aid"], ["Right-hand resting tremor", "Present", "Present, unchanged"]] } }
+    ] }
+});
+const CH_B = [
+ /* ---------- CASE B1 — renal impairment + antibiotic toxicity (infect ×4, renal ×2) ---------- */
+ { id: "B-C1-1", sec: "c", cs: "B1", st: 1, ty: "sata", sys: "infect", sk: "recognize", ati: "gentamicin", df: 2, bl: "analyze", obj: "Recognize nephrotoxicity and ototoxicity cues", rk: true, rem: ["gentamicin", "vancomycin"],
+   stem: "Which findings require follow-up as possible medication toxicity? (Select all that apply.)", o: ["Urine output 110 mL in 6 hours", "Creatinine 2.5 mg/dL", "Ringing in both ears", "Unsteady walking", "Temperature 37.2 °C", "WBC 11,200/mm³"], k: [0, 1, 2, 3],
+   w: ["Below about 30 mL/h — falling output on two nephrotoxic drugs.", "Rising from a 1.6 baseline — acute kidney injury on top of CKD.", "Tinnitus is an ototoxicity cue (cochlear).", "Vestibular toxicity shows as dizziness or unsteadiness — also a fall risk.", "Improving from 38.6 °C — the infection is responding.", "Falling from 16,800 — improving, not toxicity."], src: "Review deck pp. 12–14, 51 (aminoglycosides), p. 85 (vancomycin)" },
+ { id: "B-C1-2", sec: "c", cs: "B1", st: 2, ty: "cloze", sys: "renal", sk: "analyze", ati: "gentamicin", df: 3, bl: "analyze", obj: "Analyze why both drug levels are high", rk: true, rem: ["gentamicin", "ibuprofen"],
+   stem: "Complete the sentence.", text: "Both troughs are high most likely because {0}, and kidney injury risk is added to by {1}.", bl2: [{ o: ["the infection is worsening", "kidney clearance of both drugs has dropped", "the doses were given late"], k: 1 }, { o: ["the PRN acetaminophen order", "the improving temperature", "the ibuprofen he took at home"], k: 2 }],
+   w: ["Vancomycin and gentamicin are cleared by the kidneys; when clearance falls, levels build up and toxicity rises.", "NSAIDs reduce kidney blood flow — a third nephrotoxic exposure."], src: "Review deck pp. 12–14, 62 (NSAIDs); drug labeling" },
+ { id: "B-C1-3", sec: "c", cs: "B1", st: 3, ty: "mc", sys: "infect", sk: "prioritize", ati: "gentamicin", df: 2, bl: "analyze", obj: "Prioritize before the next aminoglycoside dose", rk: true, rem: ["gentamicin", "contra"],
+   stem: "At 0800, what is the nurse's priority?", o: ["Give gentamicin on time so the blood level doesn't drop", "Hold gentamicin and report the high troughs, low urine output, creatinine and ear symptoms to the provider", "Give vancomycin first because it is less ototoxic", "Give the client's ibuprofen for foot pain before the antibiotic"], k: 1, cl: 0,
+   w: ["Giving a dose on top of a high trough worsens toxicity — timing doesn't outrank safety.", "Correct — the troughs plus kidney and ear findings are a reason to hold and notify before any dose.", "Vancomycin's trough is also high and it is also nephrotoxic.", "NSAIDs add kidney injury; acetaminophen is the ordered PRN."], src: "Review deck pp. 12–14, 51" },
+ { id: "B-C1-4", sec: "c", cs: "B1", st: 4, ty: "matrix", sys: "renal", sk: "generate", ati: "f_e", df: 2, bl: "apply", obj: "Generate safe actions after the orders", rk: true, rem: ["gentamicin", "ibuprofen"],
+   stem: "For each action, indicate whether it is indicated now.", rows: ["Remove the home ibuprofen and report that he was using it", "Record strict intake and output", "Give half the gentamicin dose to keep it on schedule", "Use fall precautions and assist with walking", "Tell him the ringing will stop as soon as the drug is held"], cols: ["Indicated", "Not indicated"], k: [0, 0, 1, 0, 1],
+   w: ["NSAIDs were discontinued — home supplies at the bedside are a safety risk.", "Ordered; it tracks kidney recovery.", "Dose changes are the prescriber's/pharmacy's decision — and gentamicin is on hold.", "Vestibular toxicity raises fall risk.", "Aminoglycoside ear damage can be permanent — don't promise recovery; report changes."], src: "Review deck p. 51; case orders" },
+ { id: "B-C1-5", sec: "c", cs: "B1", st: 5, ty: "mc", sys: "infect", sk: "act", ati: "allergy", df: 2, bl: "apply", obj: "Act on a vancomycin infusion reaction", rk: true, rem: ["vancomycin", "allergy"],
+   stem: "What should the nurse do first?", o: ["Stop the infusion, check airway, breathing and vital signs, and report", "Continue at the programmed rate and give a PRN antihistamine", "Raise the rate so the dose finishes before the reaction worsens", "Remove the bag and document an anaphylactic allergy"], k: 0, cl: 1,
+   w: ["Correct — flushing and itching of the face/neck during a fast vancomycin infusion is an infusion reaction. Stop, assess for anaphylaxis, report; it is often restarted more slowly per order.", "The pump is running twice as fast as ordered — continuing the cause is unsafe.", "Faster infusion causes the reaction.", "This pattern is rate-related histamine release, not proven anaphylaxis; the provider decides about labeling."], src: "Review deck p. 85; vancomycin labeling" },
+ { id: "B-C1-6", sec: "c", cs: "B1", st: 6, ty: "mc", sys: "infect", sk: "evaluate", ati: "gentamicin", df: 2, bl: "evaluate", obj: "Evaluate outcomes and residual toxicity", rk: false, rem: ["gentamicin"],
+   stem: "Which Day 7 finding still needs follow-up?", o: ["WBC 8,900/mm³", "Creatinine 1.8 mg/dL", "Persistent mild ringing in the ears", "Temperature 36.9 °C"], k: 2, cl: 1,
+   w: ["Normal — infection improving.", "Still above his 1.6 baseline, but trending toward it with good output; keep monitoring.", "Correct — ototoxicity may persist or be permanent; report it for a hearing evaluation.", "Afebrile."], src: "Review deck p. 51" },
+ /* ---------- CASE B2 — altered cognition after medication changes (neuro ×6) ---------- */
+ { id: "B-C2-1", sec: "c", cs: "B2", st: 1, ty: "matrix", sys: "neuro", sk: "recognize", ati: null, df: 2, bl: "analyze", obj: "Recognize anticholinergic toxicity cues in an older adult", rk: true, rem: ["oxybutynin", "diphenhydramine"],
+   stem: "For each admission finding, indicate whether it requires follow-up.", rows: ["Says the year is 1998", "Very dry mouth", "HR 104", "Bladder scan 650 mL", "Right-hand resting tremor", "No bowel movement for 4 days"], cols: ["Requires follow-up", "Expected / her baseline"], k: [0, 0, 0, 0, 1, 0],
+   w: ["New disorientation = acute change.", "Anticholinergic effect.", "Anticholinergic tachycardia.", "Urinary retention — an anticholinergic effect and a delirium trigger.", "Her daughter confirms this is her usual Parkinson tremor.", "Constipation — anticholinergic and Parkinson-related; also a delirium trigger."], src: "Review deck pp. 18, 82 (diphenhydramine, oxybutynin); Neuro packet — Parkinson disease" },
+ { id: "B-C2-2", sec: "c", cs: "B2", st: 2, ty: "cloze", sys: "neuro", sk: "analyze", ati: null, df: 3, bl: "analyze", obj: "Analyze the most likely cause of delirium", rk: true, rem: ["oxybutynin", "diphenhydramine"],
+   stem: "Complete the sentence.", text: "The new confusion is most likely caused by {0}; older adults are more sensitive because {1}.", bl2: [{ o: ["progression of Parkinson disease", "sertraline withdrawal", "the combined anticholinergic effects of oxybutynin and diphenhydramine"], k: 2 }, { o: ["they clear drugs more slowly and have less cholinergic reserve", "they absorb less of each dose", "anticholinergics raise dopamine"], k: 0 }],
+   w: ["Two anticholinergics started within days, with matching dry mouth, retention, constipation and tachycardia.", "Slower clearance plus less acetylcholine reserve → delirium at ordinary doses (Beers criteria lists diphenhydramine to avoid in older adults)."], src: "Review deck p. 82; AGS Beers Criteria 2023" },
+ { id: "B-C2-3", sec: "c", cs: "B2", st: 3, ty: "mc", sys: "neuro", sk: "prioritize", ati: "contra", df: 3, bl: "analyze", obj: "Prioritize a drug-disease contraindication", rk: true, rem: ["haloperidol", "carbidopa", "contra"],
+   stem: "Which action is the priority?", o: ["Give the haloperidol IM to protect the IV site", "Hold the haloperidol and contact the provider — it blocks dopamine and can severely worsen Parkinson disease; use non-drug calming measures now", "Apply wrist restraints until the family arrives", "Give an extra diphenhydramine dose so she can rest"], k: 1, cl: 0,
+   w: ["The IV matters, but this drug can cause serious harm here.", "Correct — dopamine antagonists can cause or worsen parkinsonism; question the order and stay with the client.", "Restraints increase agitation and injury; they're a last resort with an order.", "More anticholinergic drug worsens the delirium."], src: "Neuro packet — drug-induced parkinsonism (haloperidol, phenothiazines, metoclopramide); review deck pp. 78–79" },
+ { id: "B-C2-4", sec: "c", cs: "B2", st: 4, ty: "sata", sys: "neuro", sk: "generate", ati: null, df: 2, bl: "apply", obj: "Generate safe interventions for medication-related delirium", rk: false, rem: ["oxybutynin", "diphenhydramine"],
+   stem: "Which interventions should the nurse include in the plan? (Select all that apply.)", o: ["Report the nightly OTC diphenhydramine to the provider", "Reorient often and keep her glasses on and a family member at the bedside", "Report the 650 mL bladder scan for a catheterization order", "Encourage fluids and fiber within her orders", "Give the next oxybutynin dose for urge incontinence", "Keep the room dark all day so she can rest"], k: [0, 1, 2, 3],
+   w: ["OTC drugs are often missed on a medication list — it's a key contributor.", "Non-drug delirium measures.", "Retention needs an order to drain the bladder.", "Treats constipation, a delirium trigger.", "Oxybutynin is under review as a cause — hold and clarify before the next dose.", "Daylight during the day and dark at night support the sleep–wake cycle."], src: "Review deck p. 82; Beers Criteria" },
+ { id: "B-C2-5", sec: "c", cs: "B2", st: 5, ty: "mc", sys: "neuro", sk: "act", ati: "carbidopa", df: 2, bl: "apply", obj: "Give carbidopa-levodopa safely", rk: false, rem: ["carbidopa"],
+   stem: "What is the best action at 1500?", o: ["Hold the dose because she is confused", "Give it with the steak sandwich and milk to prevent nausea", "Give the scheduled dose on time, then offer the meal", "Crush it into applesauce and give it after the meal"], k: 2, cl: 1,
+   w: ["Missing doses worsens rigidity and mobility; confusion isn't a reason to hold, and she swallows safely.", "High-protein meals compete with levodopa absorption — the course packet teaches giving it before meals and avoiding high-protein foods with it.", "Correct — on-time dosing matters in Parkinson disease, before the protein-rich meal.", "No reason to crush when she swallows safely, and giving it after a protein meal reduces absorption."], src: "Neuro packet — Parkinson medications (take before meals, avoid high-protein foods)" },
+ { id: "B-C2-6", sec: "c", cs: "B2", st: 6, ty: "matrix", sys: "neuro", sk: "evaluate", ati: "carbidopa", df: 2, bl: "evaluate", obj: "Evaluate response after stopping the anticholinergics", rk: false, rem: ["oxybutynin", "carbidopa"],
+   stem: "For each Day 3 finding, indicate whether it shows improvement.", rows: ["Oriented to person, place, time", "Post-void bladder scan 110 mL", "HR 82", "Slept 6 hours without a sleep aid", "Right-hand resting tremor unchanged"], cols: ["Improved", "Unchanged"], k: [0, 0, 0, 0, 1],
+   w: ["Delirium resolving.", "Retention resolved.", "Tachycardia resolved.", "Non-drug sleep plan working.", "Baseline Parkinson tremor — unchanged and expected; not a new problem."], src: "Case data" },
+ /* ---------- Standalone NGN ---------- */
+ { id: "B-N1", sec: "n", ty: "bowtie", sys: "cardio", sk: "generate", ati: "contra", df: 3, bl: "analyze", obj: "Bow-tie: excessive warfarin effect", rk: true, rem: ["warfarin", "vitk"],
+   stem: "A client on warfarin for atrial fibrillation has an INR of 5.6 (goal 2–3), bleeding gums and new bruises on both arms. Vital signs are stable and there is no other bleeding. Complete the bow-tie: the condition most likely, two actions to take, two parameters to monitor.",
+   cond: { o: ["Excessive anticoagulation", "Heparin-induced thrombocytopenia", "Iron-deficiency anemia", "Deep vein thrombosis"], k: 0 }, act: { o: ["Hold the warfarin dose and notify the provider", "Start bleeding precautions (soft toothbrush, electric razor)", "Give aspirin for gum pain", "Tell the client to eat extra spinach to lower the INR", "Give protamine sulfate"], k: [0, 1] }, mon: { o: ["INR", "Signs of bleeding (stool, urine, neuro changes)", "Serum potassium", "Peak flow", "TSH"], k: [0, 1] },
+   w: { cond: "INR well above goal with mucosal bleeding and bruising = over-anticoagulation.", act: "Hold and report (vitamin K, if needed, is the provider's order); protect from injury. Aspirin adds bleeding; sudden diet changes make the INR unstable; protamine reverses heparin, not warfarin.", mon: "Repeat INR and watch for hidden bleeding, including headache or confusion." }, src: "Course CV packet — warfarin; CHEST antithrombotic guidance" },
+ { id: "B-N2", sec: "n", ty: "matrix", sys: "endo", sk: "evaluate", ati: "levothyroxine", df: 2, bl: "evaluate", obj: "Levothyroxine: therapeutic response vs excess", rk: true, rem: ["levothyroxine"],
+   stem: "A client started levothyroxine 6 weeks ago. For each finding, indicate what it suggests.", rows: ["HR 118 with palpitations", "Insomnia and heat intolerance", "Unplanned 4 kg weight loss", "More energy, less constipation", "TSH now in the normal range"], cols: ["Suggests the dose is too high", "Expected therapeutic response"], k: [0, 0, 0, 1, 1],
+   w: ["Hyperthyroid signs — report.", "Hyperthyroid signs.", "Hypermetabolism.", "Hypothyroid symptoms resolving.", "The target of therapy."], src: "Review deck p. 58" },
+ { id: "B-N3", sec: "n", ty: "cloze", sys: "resp", sk: "analyze", ati: "copd", df: 2, bl: "analyze", obj: "Interpret albuterol effects", rk: false, rem: ["albuterol"],
+   stem: "A client with asthma receives an albuterol nebulizer. Wheezing has decreased; HR rose from 92 to 108 and there is a fine hand tremor. Complete the sentence.", text: "These findings are {0}, so the nurse should {1}.", bl2: [{ o: ["an allergic reaction", "expected beta-2 agonist effects", "albuterol toxicity"], k: 1 }, { o: ["reassess breath sounds and keep monitoring heart rate", "hold all future doses", "give a second treatment right away"], k: 0 }],
+   w: ["Tachycardia, tremor and nervousness are common expected effects; report chest pain or a very fast or irregular pulse.", "The treatment worked — reassess; extra doses need an order."], src: "Review deck p. 19" },
+ { id: "B-N4", sec: "n", ty: "sata", sys: "pain", sk: "recognize", ati: null, df: 2, bl: "analyze", obj: "Recognize opioid-induced respiratory depression on a PCA", rk: true, rem: ["morphine", "naloxone"],
+   stem: "A client is using a morphine PCA after surgery. Which findings require immediate action? (Select all that apply.)", o: ["RR 8 and shallow", "Hard to arouse between questions", "SpO₂ 86% on room air", "Pain 6/10 when turning", "Mild nausea", "Itchy nose"], k: [0, 1, 2],
+   w: ["Respiratory depression.", "Sedation comes before respiratory depression — the key early warning.", "Hypoxemia.", "Needs assessment and comfort measures, not an emergency.", "Common, treatable.", "Common histamine effect of morphine."], src: "Review deck pp. 60, 64" },
+ /* ---------- Cardiovascular · blood (13) ---------- */
+ { id: "B-T01", sec: "t", ty: "mc", sys: "cardio", sk: "act", ati: "nitro", df: 2, bl: "apply", obj: "Sublingual nitroglycerin and calling for help", rk: true, rem: ["nitroglycerin"],
+   stem: "A client with stable angina asks when to call 911 after taking sublingual nitroglycerin at home. What is the best response?", o: ["\"If the pain isn't better or is worse 5 minutes after the first tablet.\"", "\"After you've taken three tablets with no relief.\"", "\"Only if you lose consciousness.\"", "\"If the pain lasts longer than an hour.\""], k: 0, cl: 1,
+   w: ["Correct — current teaching: call 911 if not improved 5 minutes after the first dose, then follow the prescribed dosing.", "Waiting for three doses delays care for a possible MI — the older teaching the course review discusses.", "Far too late.", "Far too late."], src: "Review deck p. 61; AHA/ACC chronic coronary disease guidance" },
+ { id: "B-T02", sec: "t", ty: "mc", sys: "cardio", sk: "evaluate", ati: "nitro", df: 2, bl: "evaluate", obj: "Transdermal nitroglycerin teaching", rk: false, rem: ["nitroglycerin"],
+   stem: "Which statement by a client using a nitroglycerin patch shows correct understanding?", o: ["\"I'll leave it on 24 hours a day so it never stops working.\"", "\"I'll take it off at night as prescribed so it keeps working.\"", "\"I'll put the new patch in the same spot each day.\"", "\"I'll use the patch when I have chest pain.\""], k: 1, cl: 0,
+   w: ["Continuous wear causes tolerance; a daily patch-free interval is usually prescribed.", "Correct — the nitrate-free period prevents tolerance.", "Rotate sites to prevent skin irritation.", "Patches are for prevention; sublingual nitroglycerin is the rescue form."], src: "Review deck p. 61" },
+ { id: "B-T03", sec: "t", ty: "mc", sys: "cardio", sk: "act", ati: "enalapril", df: 2, bl: "apply", obj: "Angioedema with an ACE inhibitor", rk: true, rem: ["enalapril"],
+   stem: "Two days after starting enalapril, a client's lips and tongue are swelling and her voice is hoarse. What should the nurse do first?", o: ["Give the next dose with an antihistamine", "Stay with the client, assess the airway and call for emergency help per protocol", "Document a minor drug side effect", "Have the client drink cold water"], k: 1, cl: 0,
+   w: ["The drug must be stopped — angioedema can obstruct the airway.", "Correct — airway first; hoarseness suggests laryngeal involvement.", "Angioedema is a medical emergency.", "Doesn't treat the airway threat."], src: "Review deck pp. 2–9" },
+ { id: "B-T04", sec: "t", ty: "mc", sys: "cardio", sk: "act", ati: "enalapril", df: 1, bl: "apply", obj: "ACE inhibitor cough", rk: false, rem: ["enalapril", "losartan"],
+   stem: "A client taking enalapril for 3 weeks reports a dry, tickly cough that won't go away. What is the best response?", o: ["\"Stop the medicine today.\"", "\"Report it — your provider may switch you to a different class, such as an ARB.\"", "\"That means you're allergic to it.\"", "\"Take a cough suppressant with each dose.\""], k: 1, cl: 0,
+   w: ["Stopping an antihypertensive without the prescriber isn't safe.", "Correct — bradykinin-related cough is common; ARBs usually don't cause it.", "It's a side effect, not an allergy (angioedema is the emergency).", "Masks a reason to change therapy."], src: "Review deck p. 7" },
+ { id: "B-T05", sec: "t", ty: "mc", sys: "cardio", sk: "generate", ati: "furosemide", df: 1, bl: "apply", obj: "Potassium-rich food with furosemide", rk: false, rem: ["furosemide"],
+   stem: "A client taking furosemide has a potassium of 3.4 mEq/L. Which snack should the nurse suggest?", o: ["Saltine crackers", "Apple juice", "Dried apricots", "Cottage cheese"], k: 2, cl: 1,
+   w: ["Low potassium, high sodium.", "Lower in potassium than dried fruit.", "Correct — dried apricots are potassium-dense.", "Not a potassium source."], src: "Review deck pp. 29–31" },
+ { id: "B-T06", sec: "t", ty: "num", sys: "cardio", sk: "act", ati: null, df: 2, bl: "apply", obj: "Weight-based heparin bolus volume", rk: true, rem: ["heparin"],
+   stem: "A heparin bolus of 80 units/kg is ordered for a client who weighs 90 kg. Heparin 5,000 units/mL is available. How many mL contain the bolus? Round to the nearest tenth.", ans: 1.4, tol: 0.05, unit: "mL",
+   w: ["80 × 90 = 7,200 units. 7,200 ÷ 5,000 = 1.44 → 1.4 mL. Heparin is high-alert: independent double-check per policy."], src: "MED Math — weight-based dosing" },
+ { id: "B-T07", sec: "t", ty: "mc", sys: "cardio", sk: "evaluate", ati: null, df: 2, bl: "evaluate", obj: "Beta-blocker discontinuation teaching", rk: true, rem: ["metoprolol"],
+   stem: "Which statement by a client taking metoprolol shows a need for more teaching?", o: ["\"I'll get up slowly from bed.\"", "\"If I feel tired, I'll just stop taking it for a few days.\"", "\"I'll check my pulse and blood pressure as taught.\"", "\"I'll tell my provider if I get short of breath.\""], k: 1, cl: 3,
+   w: ["Correct behavior (orthostatic hypotension).", "Correct — stopping suddenly can cause rebound tachycardia, hypertension or angina; changes need the prescriber.", "Correct behavior.", "Correct — may signal heart failure worsening or bronchospasm."], src: "Course CV packet — beta blockers" },
+ { id: "B-T08", sec: "t", ty: "mc", sys: "cardio", sk: "act", ati: null, df: 2, bl: "apply", obj: "Enoxaparin injection technique", rk: false, rem: ["enoxaparin"],
+   stem: "Which technique is correct for a prefilled enoxaparin syringe?", o: ["Expel the air bubble, then inject IM into the deltoid", "Leave the air bubble, inject subcutaneously into the abdomen at least 2 inches from the navel, and don't rub", "Massage the site afterward to speed absorption", "Aspirate before injecting"], k: 1, cl: 0,
+   w: ["Not IM; the bubble stays in prefilled syringes.", "Correct — per the manufacturer's instructions; rubbing increases bruising.", "Increases bruising.", "Not done with subcutaneous anticoagulants."], src: "Course CV packet — enoxaparin; product labeling" },
+ { id: "B-T09", sec: "t", ty: "mc", sys: "cardio", sk: "act", ati: null, df: 2, bl: "apply", obj: "Dabigatran handling", rk: true, rem: ["dabigatran"],
+   stem: "A client taking dabigatran capsules has trouble swallowing. Which instruction is correct?", o: ["\"Open the capsule and sprinkle it on applesauce.\"", "\"Don't open or chew it — ask your provider about another option.\"", "\"Crush it and mix it with water.\"", "\"Put the capsules in a weekly pill box.\""], k: 1, cl: 0,
+   w: ["Opening the capsule greatly increases absorption and bleeding risk.", "Correct — swallow whole; the provider can choose another anticoagulant.", "Same problem as opening.", "Dabigatran is kept in its original bottle or blister to protect it from moisture."], src: "Dabigatran prescribing information" },
+ { id: "B-T10", sec: "t", ty: "mc", sys: "cardio", sk: "recognize", ati: null, df: 2, bl: "apply", obj: "Pre-dose check for epoetin alfa", rk: true, rem: ["epoetin"],
+   stem: "Before giving epoetin alfa to a client with chronic kidney disease, which finding should the nurse report?", o: ["Hemoglobin 9.4 g/dL", "BP 176/104", "Fatigue", "Ferritin in the normal range"], k: 1, cl: 0,
+   w: ["Anemia is why it's ordered.", "Correct — uncontrolled hypertension is a contraindication and a known adverse effect.", "Expected with anemia.", "Adequate iron supports the response."], src: "Review deck p. 22" },
+ { id: "B-T11", sec: "t", ty: "mc", sys: "cardio", sk: "act", ati: null, df: 1, bl: "apply", obj: "Oral iron administration", rk: false, rem: ["ferrous"],
+   stem: "Which instruction about ferrous sulfate tablets is correct?", o: ["\"Take it with milk to protect your stomach.\"", "\"Take it with orange juice and separate it from antacids.\"", "\"Report dark green or black stools right away.\"", "\"Chew the tablet for faster absorption.\""], k: 1, cl: 0,
+   w: ["Milk and calcium reduce iron absorption.", "Correct — vitamin C improves absorption; antacids reduce it.", "Dark stools are expected with iron (report tarry stools with other bleeding signs).", "Don't chew — swallow whole."], src: "Blood & lymph packet — iron" },
+ { id: "B-T12", sec: "t", ty: "sata", sys: "cardio", sk: "evaluate", ati: "check_nurse", df: 3, bl: "evaluate", obj: "Evaluate a newly licensed nurse's med pass", rk: true, rem: ["check_nurse", "metoprolol", "nitroglycerin"],
+   stem: "The nurse observes a newly licensed nurse's medication pass. Which actions require intervention? (Select all that apply.)", o: ["Crushing a metoprolol succinate extended-release tablet", "Applying a new nitroglycerin patch without removing the old one", "Counting the apical pulse for a full minute before digoxin", "Using two identifiers before giving medications", "Leaving the morning medications on the bedside table"], k: [0, 1, 4],
+   w: ["Crushing ER tablets releases the whole dose at once.", "Double dosing → hypotension; remove and wipe the old patch first.", "Correct practice.", "Correct practice.", "The nurse must watch the client take them."], src: "ATI topic — evaluating a med pass; ISMP do-not-crush list" },
+ { id: "B-T13", sec: "t", ty: "mc", sys: "cardio", sk: "prioritize", ati: "contra", df: 2, bl: "analyze", obj: "Contraindication to a calcium channel blocker dose", rk: true, rem: ["diltiazem", "contra"],
+   stem: "Oral diltiazem is due for a client with atrial fibrillation. Which finding should make the nurse hold the dose and notify the provider?", o: ["HR 96, irregular", "BP 84/50 with dizziness", "Mild ankle swelling", "Headache"], k: 1, cl: 2,
+   w: ["Rate control is the goal — not a reason to hold.", "Correct — hypotension with symptoms; diltiazem lowers BP and slows conduction.", "A common side effect to report, but not the urgent hold reason.", "Common, mild."], src: "Course CV packet — calcium channel blockers" },
+ /* ---------- Endocrine (11) ---------- */
+ { id: "B-T14", sec: "t", ty: "mc", sys: "endo", sk: "evaluate", ati: "levothyroxine", df: 2, bl: "evaluate", obj: "Levothyroxine administration teaching", rk: false, rem: ["levothyroxine"],
+   stem: "Which statement shows the client understands how to take levothyroxine?", o: ["\"I'll take it with my calcium and iron at breakfast.\"", "\"I'll take it on an empty stomach 30 to 60 minutes before breakfast.\"", "\"I'll skip it on days I feel fine.\"", "\"I'll switch brands whenever one is cheaper.\""], k: 1, cl: 0,
+   w: ["Calcium and iron block absorption — separate by about 4 hours.", "Correct.", "Lifelong daily therapy.", "Brand changes need monitoring — tell the provider."], src: "Review deck p. 58" },
+ { id: "B-T15", sec: "t", ty: "mc", sys: "endo", sk: "prioritize", ati: "levothyroxine", df: 3, bl: "analyze", obj: "Levothyroxine and coronary artery disease", rk: true, rem: ["levothyroxine"],
+   stem: "A 78-year-old client with coronary artery disease started levothyroxine last week. Which report is the priority?", o: ["Feeling cold", "Chest pain and palpitations", "Dry skin", "Constipation"], k: 1, cl: 0,
+   w: ["Hypothyroid symptom — still improving.", "Correct — thyroid hormone raises myocardial oxygen demand; older adults with heart disease are started low and watched for angina.", "Hypothyroid symptom.", "Hypothyroid symptom."], src: "Review deck p. 58" },
+ { id: "B-T16", sec: "t", ty: "mc", sys: "endo", sk: "generate", ati: "dm_bb", df: 2, bl: "apply", obj: "Hypoglycemia awareness with a nonselective beta blocker", rk: true, rem: ["dm_bb", "metoprolol"],
+   stem: "A client on insulin is started on propranolol. What teaching about low blood sugar is most important?", o: ["\"A fast heartbeat will still warn you of a low.\"", "\"Sweating may be your main warning sign — check your glucose if you feel 'off.'\"", "\"Propranolol prevents low blood sugar.\"", "\"Stop the propranolol if your sugar is low.\""], k: 1, cl: 0,
+   w: ["Beta blockers blunt tachycardia and tremor.", "Correct — sweating is usually preserved; check rather than guess.", "Beta blockers can mask lows and slow recovery.", "Stopping a beta blocker suddenly is unsafe."], src: "ATI topic — diabetes + beta blockers" },
+ { id: "B-T17", sec: "t", ty: "mc", sys: "endo", sk: "act", ati: "herbal_dm", df: 2, bl: "apply", obj: "Herbal supplements with oral antidiabetics", rk: false, rem: ["herbal_dm", "glipizide"],
+   stem: "A client taking glipizide says she started an herbal supplement a friend recommended 'for blood sugar.' What should the nurse do?", o: ["Tell her supplements are natural and safe", "Ask for the product name, report it to the provider and reinforce checking glucose more often", "Tell her to stop the glipizide while taking it", "Ignore it because supplements aren't drugs"], k: 1, cl: 2,
+   w: ["Supplements can interact and can lower glucose.", "Correct — an added glucose-lowering effect raises hypoglycemia risk.", "Changes to prescribed therapy need the prescriber.", "They belong on the medication list."], src: "ATI topic — diabetes and herbal supplements" },
+ { id: "B-T18", sec: "t", ty: "num", sys: "endo", sk: "act", ati: "iv_rate", df: 2, bl: "apply", obj: "Insulin infusion rate (mL/h)", rk: true, rem: ["regular", "iv_rate"],
+   stem: "Regular insulin 50 units in 250 mL NS is infusing. The order is 4 units/hour. The nurse verifies the pump. What rate in mL/h matches the order? Enter the number only.", ans: 20, tol: 0, unit: "mL/h",
+   w: ["50 ÷ 250 = 0.2 units/mL. 4 ÷ 0.2 = 20 mL/h. IV insulin is high-alert — independent double-check per policy and scope."], src: "MED Math — IV units/h" },
+ { id: "B-T19", sec: "t", ty: "mc", sys: "endo", sk: "recognize", ati: null, df: 2, bl: "apply", obj: "Metformin: lactic acidosis cues", rk: true, rem: ["metformin"],
+   stem: "Which finding in a client taking metformin should the nurse report right away?", o: ["Mild nausea in the first week", "Muscle pain, rapid breathing and unusual sleepiness", "A metallic taste", "Loose stools after starting"], k: 1, cl: 0,
+   w: ["Common early GI effect.", "Correct — possible lactic acidosis, a rare emergency.", "Common, harmless.", "Common early GI effect."], src: "Course endocrine packet — metformin; labeling" },
+ { id: "B-T20", sec: "t", ty: "mc", sys: "endo", sk: "act", ati: "contra", df: 2, bl: "apply", obj: "Sulfonylurea when the client is NPO", rk: true, rem: ["glipizide", "contra"],
+   stem: "A client is NPO for a procedure. Glipizide is due 30 minutes before breakfast. What should the nurse do?", o: ["Give it with sips of water", "Hold it and clarify with the provider, checking glucose per orders", "Give half the dose", "Give it after the procedure with a snack"], k: 1, cl: 0,
+   w: ["Sulfonylureas stimulate insulin release even without food → hypoglycemia.", "Correct.", "Dose changes need an order.", "Timing changes need an order."], src: "Review deck p. 44" },
+ { id: "B-T21", sec: "t", ty: "mc", sys: "endo", sk: "evaluate", ati: null, df: 2, bl: "evaluate", obj: "Long-term corticosteroid teaching", rk: true, rem: ["prednisone"],
+   stem: "Which statement by a client on long-term prednisone shows a need for more teaching?", o: ["\"I'll take it with food.\"", "\"I'll stop it once I feel better.\"", "\"I'll report signs of infection.\"", "\"I'll carry information saying I take steroids.\""], k: 1, cl: 2,
+   w: ["Correct — reduces GI upset.", "Correct — stopping suddenly can cause adrenal insufficiency; it must be tapered by the prescriber.", "Correct — steroids mask and increase infection.", "Correct."], src: "Course endocrine packet — corticosteroids" },
+ { id: "B-T22", sec: "t", ty: "mc", sys: "endo", sk: "act", ati: null, df: 2, bl: "apply", obj: "Glucagon teaching for family", rk: true, rem: ["glucagon"],
+   stem: "A family member asks what to do if their relative with diabetes is found unresponsive at home. What is the best instruction?", o: ["\"Put juice in their mouth.\"", "\"Give glucagon as prescribed, call 911 and turn them on their side.\"", "\"Give an extra dose of insulin.\"", "\"Wait 15 minutes to see if they wake up.\""], k: 1, cl: 0,
+   w: ["Aspiration risk when unresponsive.", "Correct — glucagon can cause vomiting, so side-lying protects the airway.", "Could be fatal if the cause is hypoglycemia.", "Delays treatment."], src: "Course endocrine packet — glucagon" },
+ { id: "B-T23", sec: "t", ty: "mc", sys: "endo", sk: "act", ati: null, df: 2, bl: "apply", obj: "Insulin glargine handling", rk: false, rem: ["glargine"],
+   stem: "Which action is correct when giving insulin glargine?", o: ["Mix it with lispro in one syringe to reduce injections", "Give it separately, at the same time each day, without mixing", "Roll it until it turns cloudy", "Give it IV for faster action"], k: 1, cl: 0,
+   w: ["Glargine is not mixed with other insulins.", "Correct.", "Glargine is clear; NPH is the cloudy insulin.", "Glargine is for subcutaneous use only."], src: "Review deck p. 49" },
+ { id: "B-T24", sec: "t", ty: "mc", sys: "endo", sk: "evaluate", ati: "a1c", df: 2, bl: "evaluate", obj: "Evaluating therapy with A1c", rk: false, rem: ["a1c", "metformin"],
+   stem: "A client's A1c went from 9.1% to 6.9% over 6 months after therapy changes. How should the nurse interpret this?", o: ["Glucose control over the past few months has improved", "Today's glucose is normal", "The client no longer needs medication", "The client is having frequent lows"], k: 0, cl: 1,
+   w: ["Correct — A1c reflects average glucose over about 3 months.", "A1c doesn't show today's value.", "Improvement usually reflects the therapy working.", "A1c alone doesn't show lows — check the glucose log."], src: "ATI topic — A1c" },
+ /* ---------- Neuro · psych · sensation (2) ---------- */
+ { id: "B-T25", sec: "t", ty: "mc", sys: "neuro", sk: "act", ati: "fluoxetine", df: 2, bl: "apply", obj: "SSRI onset and safety teaching", rk: true, rem: ["fluoxetine"],
+   stem: "A client started fluoxetine 1 week ago and says, \"It isn't working, so I'll stop.\" What is the best response?", o: ["\"That's fine — it must be the wrong drug.\"", "\"It can take several weeks to work. Keep taking it, and report any thoughts of harming yourself right away.\"", "\"Double the dose so it works faster.\"", "\"Stop it and start St. John's wort instead.\""], k: 1, cl: 0,
+   w: ["Too early to judge.", "Correct — full effect takes weeks; early treatment needs watching for suicidal thoughts.", "Dose changes need the prescriber.", "St. John's wort with an SSRI raises serotonin syndrome risk."], src: "Psych packet — SSRIs" },
+ { id: "B-T26", sec: "t", ty: "mc", sys: "neuro", sk: "act", ati: "eardrops", df: 1, bl: "apply", obj: "Adult ear drop technique", rk: false, rem: ["eardrops"],
+   stem: "How should the nurse give ear drops to an adult?", o: ["Pull the pinna down and back", "Pull the pinna up and back, with the affected ear up, and keep the head tilted for a few minutes", "Use drops straight from the refrigerator", "Insert the dropper deep into the canal"], k: 1, cl: 0,
+   w: ["Down and back is for children under about 3.", "Correct — straightens the adult canal and lets the drops reach it.", "Cold drops can cause dizziness — warm to room temperature.", "Risk of injury and contamination."], src: "Eyes & ears packet; review deck p. 21" },
+ /* ---------- Antimicrobials · immunity (3) ---------- */
+ { id: "B-T27", sec: "t", ty: "mc", sys: "infect", sk: "act", ati: "varicella", df: 2, bl: "apply", obj: "Teaching after varicella vaccine", rk: true, rem: ["varicella"],
+   stem: "A 24-year-old woman receives the varicella vaccine. Which teaching is essential?", o: ["\"You can start trying to get pregnant right away.\"", "\"Avoid becoming pregnant for 1 month after each dose.\"", "\"You'll need this vaccine every year.\"", "\"Take aspirin for any soreness.\""], k: 1, cl: 0,
+   w: ["Live vaccine — pregnancy should be avoided after vaccination.", "Correct — CDC advises avoiding pregnancy for 1 month after each dose.", "It's a 2-dose series, not yearly.", "Not needed; aspirin after varicella vaccine is avoided in children and teens (Reye syndrome)."], src: "CDC varicella vaccine recommendations" },
+ { id: "B-T28", sec: "t", ty: "mc", sys: "infect", sk: "recognize", ati: "tetracycline", df: 2, bl: "apply", obj: "Tetracycline contraindication", rk: true, rem: ["tetracycline", "contra"],
+   stem: "Tetracycline is ordered for a client at 20 weeks of pregnancy. What should the nurse do?", o: ["Give it with milk", "Hold it and clarify the order — tetracyclines can discolor fetal teeth and affect bone growth", "Give it and teach sun protection", "Give it at bedtime"], k: 1, cl: 2,
+   w: ["Dairy blocks absorption — and the drug shouldn't be given here.", "Correct.", "Photosensitivity teaching is right for other clients, but this is a contraindication.", "Timing doesn't fix a contraindication."], src: "Tetracycline labeling; course integumentary packet" },
+ { id: "B-T29", sec: "t", ty: "num", sys: "infect", sk: "act", ati: "oral_calc", df: 2, bl: "apply", obj: "Pediatric weight-based oral antibiotic dose", rk: true, rem: ["amoxicillin", "oral_calc"],
+   stem: "Amoxicillin 40 mg/kg/day divided every 12 hours is ordered for a child who weighs 18 kg. The suspension is 400 mg/5 mL. How many mL per dose? Enter the number only.", ans: 4.5, tol: 0.05, unit: "mL",
+   w: ["40 × 18 = 720 mg/day ÷ 2 = 360 mg per dose. 360 ÷ 400 × 5 = 4.5 mL. Use an oral syringe."], src: "MED Math — mg/kg/day" },
+ /* ---------- Renal · electrolytes (4) ---------- */
+ { id: "B-T30", sec: "t", ty: "mc", sys: "renal", sk: "recognize", ati: "f_e", df: 2, bl: "apply", obj: "Hypocalcemia cues", rk: true, rem: ["f_e", "cagluc"],
+   stem: "Which finding suggests hypocalcemia after thyroid surgery?", o: ["Tingling around the mouth and a carpal spasm when the BP cuff is inflated", "Polyuria", "Constipation and lethargy", "Hyporeflexia"], k: 0, cl: 2,
+   w: ["Correct — perioral tingling and a positive Trousseau sign.", "Not typical.", "Signs of hypercalcemia.", "Hypocalcemia causes hyperreflexia."], src: "Course F&E notes" },
+ { id: "B-T31", sec: "t", ty: "num", sys: "renal", sk: "act", ati: "oral_calc", df: 1, bl: "apply", obj: "Oral potassium liquid volume", rk: true, rem: ["kcl", "oral_calc"],
+   stem: "Potassium chloride oral solution 20 mEq is ordered. Available: 40 mEq/15 mL. How many mL? Enter the number only.", ans: 7.5, tol: 0.05, unit: "mL",
+   w: ["20 ÷ 40 × 15 = 7.5 mL. Dilute in juice or water per label to reduce GI irritation."], src: "MED Math — liquid dosing" },
+ { id: "B-T32", sec: "t", ty: "mc", sys: "renal", sk: "act", ati: null, df: 1, bl: "apply", obj: "Phenazopyridine teaching", rk: false, rem: ["phenazopyridine"],
+   stem: "Which teaching is correct for phenazopyridine?", o: ["\"It cures the bladder infection.\"", "\"Your urine will turn orange-red, and it may stain contact lenses and clothing.\"", "\"Take it for a month.\"", "\"Report orange urine right away.\""], k: 1, cl: 3,
+   w: ["It relieves symptoms only — the antibiotic treats the infection.", "Correct.", "It's used short-term (usually 2 days with an antibiotic).", "Orange urine is expected; report yellow skin or eyes."], src: "Pain & urinary packet — phenazopyridine" },
+ { id: "B-T33", sec: "t", ty: "mc", sys: "renal", sk: "act", ati: null, df: 2, bl: "apply", obj: "Tamsulosin safety", rk: false, rem: ["tamsulosin"],
+   stem: "A client starting tamsulosin for BPH asks how to take it safely. What should the nurse teach?", o: ["\"Take it on an empty stomach at different times each day.\"", "\"Take it about 30 minutes after the same meal each day and rise slowly.\"", "\"Crush it if it's hard to swallow.\"", "\"It will shrink the prostate within a week.\""], k: 1, cl: 2,
+   w: ["Consistent timing after a meal reduces dizziness.", "Correct — orthostatic hypotension is the main risk.", "Capsules are swallowed whole.", "It relaxes smooth muscle; it doesn't shrink the gland."], src: "Review deck p. 77" },
+ /* ---------- Respiratory (3) ---------- */
+ { id: "B-T34", sec: "t", ty: "mc", sys: "resp", sk: "evaluate", ati: "copd", df: 2, bl: "evaluate", obj: "Tiotropium capsule technique", rk: false, rem: ["tiotropium", "copd"],
+   stem: "A client with COPD says, \"I swallow one Spiriva capsule each morning.\" What should the nurse do?", o: ["Praise the client's routine", "Teach that the capsule goes in the HandiHaler and is inhaled, not swallowed", "Tell the client to take it only during attacks", "Have the client take two capsules"], k: 1, cl: 2,
+   w: ["Swallowing it doesn't deliver the drug to the lungs.", "Correct.", "Tiotropium is maintenance, not rescue.", "Not ordered."], src: "Review deck pp. 19, 43" },
+ { id: "B-T35", sec: "t", ty: "mc", sys: "resp", sk: "recognize", ati: "copd", df: 3, bl: "analyze", obj: "Theophylline interaction with ciprofloxacin", rk: true, rem: ["theophylline", "ciprofloxacin", "copd"],
+   stem: "A client taking theophylline is started on ciprofloxacin. Which finding should the nurse watch for most closely?", o: ["Bradycardia and sleepiness", "Nausea, vomiting, tachycardia and restlessness", "Orange urine", "Dry cough"], k: 1, cl: 0,
+   w: ["The opposite of theophylline excess.", "Correct — ciprofloxacin slows theophylline clearance, so levels and toxicity rise (seizures can follow).", "Not related.", "Not related."], src: "Review deck p. 81; drug interaction references" },
+ { id: "B-T36", sec: "t", ty: "mc", sys: "resp", sk: "recognize", ati: null, df: 2, bl: "apply", obj: "Isoniazid hepatotoxicity", rk: true, rem: ["isoniazid"],
+   stem: "A client taking isoniazid for TB reports dark urine and yellow eyes. What should the nurse do?", o: ["Explain this is expected", "Hold the dose and report it to the provider", "Encourage more fluids", "Give it with an antacid"], k: 1, cl: 0,
+   w: ["Rifampin causes orange fluids; isoniazid doesn't cause jaundice as an expected effect.", "Correct — signs of liver injury.", "Doesn't address liver injury.", "Antacids reduce absorption and don't help."], src: "Review deck p. 76" },
+ /* ---------- Gastrointestinal (2) ---------- */
+ { id: "B-T37", sec: "t", ty: "mc", sys: "gi", sk: "act", ati: null, df: 1, bl: "apply", obj: "PPI timing", rk: false, rem: ["omeprazole"],
+   stem: "When should the nurse give once-daily oral omeprazole capsules?", o: ["With the evening snack", "Before breakfast, swallowed whole", "Opened and the pellets crushed into the morning meal", "Only when heartburn occurs"], k: 1, cl: 0,
+   w: ["Omeprazole works best taken before the first meal of the day.", "Correct — before eating, per the label; delayed-release capsules aren't crushed.", "Crushing the delayed-release pellets destroys the acid protection (some products allow sprinkling whole pellets on applesauce — never crushed).", "Scheduled daily therapy, not PRN."], src: "Review deck pp. 38–39; omeprazole labeling" },
+ { id: "B-T38", sec: "t", ty: "mc", sys: "gi", sk: "recognize", ati: null, df: 2, bl: "apply", obj: "Metoclopramide movement effects", rk: true, rem: ["metoclopramide"],
+   stem: "Which finding in a client taking metoclopramide should be reported right away?", o: ["Lip smacking and tongue movements the client can't control", "Mild drowsiness", "Loose stool", "Less nausea"], k: 0, cl: 1,
+   w: ["Correct — possible tardive dyskinesia (boxed warning); can become permanent.", "Common.", "Common.", "The intended effect."], src: "GI packet — dopamine antagonists" },
+ /* ---------- Pain · musculoskeletal (2) ---------- */
+ { id: "B-T39", sec: "t", ty: "num", sys: "pain", sk: "act", ati: null, df: 1, bl: "apply", obj: "Injectable opioid volume", rk: true, rem: ["morphine"],
+   stem: "Morphine 4 mg IV is ordered. Available: 10 mg/mL. How many mL? Enter the number only.", ans: 0.4, tol: 0.005, unit: "mL",
+   w: ["4 ÷ 10 = 0.4 mL. Assess RR and sedation before and after."], src: "MED Math — injectables" },
+ { id: "B-T40", sec: "t", ty: "mc", sys: "pain", sk: "generate", ati: null, df: 2, bl: "apply", obj: "Hidden acetaminophen in combination products", rk: true, rem: ["acetaminophen"],
+   stem: "A client discharged with oxycodone-acetaminophen also uses an OTC cold medicine. What is the priority teaching?", o: ["\"Take the cold medicine at bedtime only.\"", "\"Check labels — many cold products also contain acetaminophen, and too much can damage your liver.\"", "\"Drink alcohol only in moderation.\"", "\"Take extra doses if the pain is bad.\""], k: 1, cl: 0,
+   w: ["Timing doesn't prevent a total-dose overdose.", "Correct.", "Alcohol adds liver risk and sedation — avoid.", "Exceeding the prescribed dose is unsafe."], src: "Pain packet — acetaminophen" },
+ /* ---------- Maternal · pediatric · reproductive · skin (2) ---------- */
+ { id: "B-T41", sec: "t", ty: "num", sys: "mps", sk: "act", ati: "oral_calc", df: 2, bl: "apply", obj: "Pediatric acetaminophen by weight", rk: true, rem: ["acetaminophen", "oral_calc"],
+   stem: "Acetaminophen 15 mg/kg is ordered for a child who weighs 22 lb. The liquid is 160 mg/5 mL. How many mL? Round to the nearest tenth.", ans: 4.7, tol: 0.05, unit: "mL",
+   w: ["22 lb ÷ 2.2 = 10 kg. 15 × 10 = 150 mg. 150 ÷ 160 × 5 = 4.69 → 4.7 mL."], src: "MED Math — pediatric dosing" },
+ { id: "B-T42", sec: "t", ty: "mc", sys: "mps", sk: "recognize", ati: "allergy", df: 2, bl: "apply", obj: "Sulfonamide allergy and silver sulfadiazine", rk: true, rem: ["silversulf", "allergy"],
+   stem: "Silver sulfadiazine is ordered for a partial-thickness burn. The client's chart lists a sulfonamide allergy (hives). What should the nurse do?", o: ["Apply it — it's topical", "Hold it and clarify the order with the provider", "Apply a thin layer only", "Give diphenhydramine first, then apply it"], k: 1, cl: 0,
+   w: ["Topical sulfonamides can still cause hypersensitivity.", "Correct — silver sulfadiazine is a sulfonamide.", "Amount doesn't remove the risk.", "Premedicating isn't the nurse's call."], src: "Integumentary packet — burn topical agents" },
+ /* ---------- Hidden pilots (unscored) ---------- */
+ { id: "B-P01", sec: "p", ty: "mc", sys: "gi", sk: "act", ati: null, df: 2, bl: "apply", obj: "PILOT — sucralfate timing", rk: false, rem: ["sucralfate"],
+   stem: "When should sucralfate be given?", o: ["With meals", "On an empty stomach before meals and at bedtime, apart from other drugs", "With an antacid", "Only after meals"], k: 1, cl: 0,
+   w: ["Food reduces coating.", "Correct.", "Separate from antacids.", "Before meals."], src: "Pilot item (unscored)" },
+ { id: "B-P02", sec: "p", ty: "mc", sys: "mps", sk: "recognize", ati: null, df: 2, bl: "apply", obj: "PILOT — methylergonovine contraindication", rk: false, rem: ["methylergonovine"],
+   stem: "Methylergonovine is ordered for postpartum bleeding. Which finding should make the nurse hold it and notify the provider?", o: ["Boggy uterus", "BP 162/104", "Lochia rubra", "Cramping"], k: 1, cl: 0,
+   w: ["The reason it's ordered.", "Correct — it causes vasoconstriction; hypertension is a contraindication.", "Expected early.", "Expected effect."], src: "Pilot item (unscored)" }
+];
+
+/* ================= HESI PHARM — CHALLENGE MODE engine (Exams → Pharm Challenge) =================
+   Scoring (documented in-app): 58 scored items, each normalized to 0–1.
+   - Single best answer, numeric, traditional SATA (all-or-nothing): 0 or 1.
+   - NGN multiple response (case/standalone): +1 per correct selection, −1 per incorrect selection, floor 0, ÷ number of keys.
+   - Matrix / cloze: 1 point per correct row/blank ÷ rows/blanks.  - Bow-tie: 5 points (1 condition, 2 actions, 2 parameters) ÷ 5.
+   Educational score = Σ normalized ÷ 58. Pilot items are excluded from numerator and denominator. */
+const CH_FORMS = { A: () => CH_A, B: () => (typeof CH_B !== "undefined" ? CH_B : []) };
+const CH_REQ = { total: 60, t: 42, p: 2, c: 12, n: 4 };
+const CHV = { view: null, rv: "all", res: null };
+function chS() { if (!S.chal) S.chal = {}; const d = { active: null, attempts: [], seen: {}, review: {}, opts: { lock: true, mins: 130 } }; for (const k in d) if (S.chal[k] === undefined) S.chal[k] = d[k]; return S.chal; }
+const chQ = id => { for (const f in CH_FORMS) { const q = CH_FORMS[f]().find(x => x.id === id); if (q) return q; } return null; };
+function chFormStatus(f) {
+  const it = CH_FORMS[f](), c = s => it.filter(q => q.sec === s).length;
+  const counts = { total: it.length, t: c("t"), p: c("p"), c: c("c"), n: c("n") };
+  const ok = Object.keys(CH_REQ).every(k => counts[k] === CH_REQ[k]);
+  return { counts, ok };
+}
+/* ---------- scoring ---------- */
+function chScore(q, a) {
+  const ngn = q.sec === "c" || q.sec === "n";
+  if (q.ty === "mc") { const e = a === q.k ? 1 : 0; return { earned: e, max: 1, norm: e, full: !!e }; }
+  if (q.ty === "num") { const v = MM.parseNum(a); const e = !isNaN(v) && Math.abs(v - q.ans) <= (q.tol || 0) ? 1 : 0; return { earned: e, max: 1, norm: e, full: !!e }; }
+  if (q.ty === "sata") {
+    const sel = new Set(a || []), key = new Set(q.k), good = [...sel].filter(i => key.has(i)).length, bad = sel.size - good;
+    const full = good === key.size && bad === 0;
+    if (!ngn) return { earned: full ? 1 : 0, max: 1, norm: full ? 1 : 0, full };
+    const e = Math.max(0, good - bad); return { earned: e, max: key.size, norm: e / key.size, full };
+  }
+  if (q.ty === "matrix") { const e = q.k.filter((k, r) => (a || [])[r] === k).length; return { earned: e, max: q.k.length, norm: e / q.k.length, full: e === q.k.length }; }
+  if (q.ty === "cloze") { const e = q.bl2.filter((b, i) => (a || [])[i] === b.k).length; return { earned: e, max: q.bl2.length, norm: e / q.bl2.length, full: e === q.bl2.length }; }
+  if (q.ty === "bowtie") { const A = a || {}; let e = A.c === q.cond.k ? 1 : 0; e += (A.a || []).filter(i => q.act.k.includes(i)).length; e += (A.m || []).filter(i => q.mon.k.includes(i)).length; return { earned: e, max: 5, norm: e / 5, full: e === 5 }; }
+  return { earned: 0, max: 1, norm: 0, full: false };
+}
+const chAnswered = (q, a) => q.ty === "mc" ? a != null : q.ty === "num" ? !!String(a || "").trim() : q.ty === "sata" ? (a || []).length > 0 : q.ty === "matrix" ? (a || []).filter(x => x != null).length === q.rows.length : q.ty === "cloze" ? (a || []).filter(x => x != null).length === q.bl2.length : q.ty === "bowtie" ? (a && a.c != null && (a.a || []).length === 2 && (a.m || []).length === 2) : false;
+/* ---------- attempt lifecycle ---------- */
+function chBuildOrder(f) {
+  const items = CH_FORMS[f](), cases = [...new Set(items.filter(q => q.cs).map(q => q.cs))];
+  const others = shuffle(items.filter(q => !q.cs).map(q => q.id));
+  const slots = [Math.round(others.length * 0.3), Math.round(others.length * 0.68)];
+  const out = []; let ci = 0;
+  others.forEach((id, i) => { if (ci < cases.length && i === slots[ci]) { out.push(...items.filter(q => q.cs === cases[ci]).sort((a, b) => a.st - b.st).map(q => q.id)); ci++; } out.push(id); });
+  while (ci < cases.length) { out.push(...items.filter(q => q.cs === cases[ci]).sort((a, b) => a.st - b.st).map(q => q.id)); ci++; }
+  return out;
+}
+function chStart(f) {
+  const s = chS(); if (s.active && !s.active.done) return;
+  const order = chBuildOrder(f), perm = {};
+  order.forEach(id => { const q = chQ(id); if (q.ty === "mc" || q.ty === "sata") perm[id] = shuffle(q.o.map((_, i) => i)); if (q.ty === "cloze") perm[id] = q.bl2.map(b => shuffle(b.o.map((_, i) => i))); if (q.ty === "bowtie") perm[id] = { c: shuffle(q.cond.o.map((_, i) => i)), a: shuffle(q.act.o.map((_, i) => i)), m: shuffle(q.mon.o.map((_, i) => i)) }; });
+  s.active = { form: f, t0: Date.now(), mins: s.opts.mins, lock: s.opts.lock, el: 0, i: 0, order, perm, ans: {}, tpi: {}, flags: {}, locked: {}, reach: {}, done: false };
+  save(); go("challenge", "run");
+}
+function chSubmit() {
+  const s = chS(), A = s.active; if (!A || A.done || A.submitting) return null;
+  A.submitting = true; A.done = true;
+  const items = A.order.map(id => { const q = chQ(id), sc = chScore(q, A.ans[id]); const first = !(s.seen[id] > 0); return { id, sys: q.sys, cj: q.sk, sec: q.sec, norm: sc.norm, earned: sc.earned, max: sc.max, full: sc.full, first, secs: A.tpi[id] || 0, ans: A.ans[id] === undefined ? null : A.ans[id], rk: !!q.rk }; });
+  items.forEach(it => { s.seen[it.id] = (s.seen[it.id] || 0) + 1; });
+  const scored = items.filter(it => it.sec !== "p"), ngn = scored.filter(it => it.sec === "c" || it.sec === "n"), fa = scored.filter(it => it.first);
+  const sum = scored.reduce((a, it) => a + it.norm, 0);
+  const att = { form: A.form, t: Date.now(), mins: A.mins, secs: A.el, n: scored.length, pct: Math.round(1000 * sum / scored.length) / 10, strict: scored.filter(it => it.full).length,
+    ngnE: ngn.reduce((a, it) => a + it.earned, 0), ngnM: ngn.reduce((a, it) => a + it.max, 0), faN: fa.length, faPct: fa.length ? Math.round(1000 * fa.reduce((a, it) => a + it.norm, 0) / fa.length) / 10 : null, items, reasons: {}, timedOut: A.el >= A.mins * 60 };
+  s.attempts.push(att); if (s.attempts.length > 12) s.attempts.splice(0, s.attempts.length - 12);
+  scored.filter(it => !it.full).forEach(it => (chQ(it.id).rem || []).forEach(c => { const r = s.review[c] || { n: 0 }; r.n++; r.due = Date.now() + DAY; r.box = 0; s.review[c] = r; }));
+  s.active = null; save();
+  CHV.res = s.attempts.length - 1; return att;
+}
+/* ---------- views ---------- */
+let CH_TICK = null;
+function vChal(el, arg) {
+  const s = chS();
+  if (CH_TICK) { clearInterval(CH_TICK); CH_TICK = null; }
+  if (arg === "run") { if (s.active && !s.active.done) return chRun(el); arg = null; }
+  if (arg && arg[0] === "r" && s.attempts[+arg.slice(1)]) return chResults(el, +arg.slice(1));
+  const A = s.active, fa = chFormStatus("A"), fb = chFormStatus("B");
+  const due = Object.entries(s.review).filter(([, r]) => r.due <= Date.now());
+  const unseenPass = ["A", "B"].filter(f => { const first = s.attempts.find(a => a.form === f); return first && first.pct >= 80; });
+  el.innerHTML = `<div class="head"><span class="label">Exams · exam readiness</span><h1>HESI PHARM — Challenge Mode</h1><p>Original, unofficial HESI-style pharmacology forms: 60 items (42 scored traditional, 2 hidden unscored pilot, 2 unfolding six-step cases, 4 standalone next-generation items). No hints or rationales until you submit.</p></div>
+   ${A && !A.done ? `<div class="card row between resume"><div class="stack"><span class="label">${ico("play", 14)} Challenge in progress</span><b>Form ${A.form}</b><span class="small muted">Question ${A.i + 1} of ${A.order.length} · ${Math.floor(A.el / 60)} of ${A.mins} min used · ${Object.keys(A.ans).length} answered</span></div><button class="btn primary" id="chRes">Resume</button></div>` : ""}
+   <div class="grid g2">${["A", "B"].map(f => { const st = f === "A" ? fa : fb, prev = s.attempts.filter(a => a.form === f); return `<div class="card stack"><div class="row between"><div class="label">Form ${f}</div>${st.ok ? `<span class="chip badge-S">Complete · ${st.counts.total} items</span>` : `<span class="chip badge-R">In progress · ${st.counts.total}/60</span>`}</div>
+     <p class="small">${f === "A" ? "Cases: heart failure with polypharmacy; diabetes with basal/meal insulin and a beta blocker." : "Cases: renal impairment with antibiotic toxicity; altered cognition with neuro/psych medication changes."}</p>
+     ${prev.length ? `<div class="small">Last: <b>${prev[prev.length - 1].pct}%</b> educational score · ${prev.length} attempt${prev.length > 1 ? "s" : ""}${prev.length > 1 ? " (retakes are not unseen forms)" : ""}</div>` : `<div class="small muted">Not attempted — this is an unseen form.</div>`}
+     <button class="btn ${st.ok ? "primary" : ""}" data-start="${f}" ${st.ok && !(A && !A.done) ? "" : "disabled"}>${st.ok ? `Start Form ${f}` : "Form not complete yet"}</button></div>`; }).join("")}</div>
+   <div class="card stack"><div class="label">Exam settings</div><div class="row"><div class="field" style="min-width:160px"><label for="chMins">Time limit</label><select id="chMins">${[60, 90, 110, 130, 150, 180].map(m => `<option value="${m}" ${s.opts.mins === m ? "selected" : ""}>${m} minutes${m === 130 ? " (default)" : ""}</option>`).join("")}</select></div>
+     <label class="row small" style="gap:8px"><input type="checkbox" id="chLock" ${s.opts.lock ? "checked" : ""} style="width:22px;height:22px"> Lock earlier case answers after moving to the next case step (simulation)</label></div></div>
+   <div class="grid g3"><a class="ins-card" href="#ati"><b>ATI Focused Review</b><span class="small muted">21 topics from your ATI report</span></a>
+    <button class="ins-card" id="chDue" ${due.length ? "" : "disabled"}><b>Follow-up recall</b><span class="small muted">${due.length ? `${due.length} missed concept${due.length > 1 ? "s" : ""} due — new questions, not repeats` : "Nothing due"}</span></button>
+    <a class="ins-card" href="#coverage"><b>Source coverage</b><span class="small muted">Audited course-source-to-app table</span></a></div>
+   <div class="card stack"><div class="label">Targets</div><div class="small">Study target <b>80%</b>; stretch <b>85–90%</b> on two <i>unseen</i> forms. Unseen forms at 80%+: <b>${unseenPass.length}/2</b>. These are educational scores from original items — not Elsevier's scale, and not a prediction of your HESI result.</div>
+    <div class="row"><button class="btn sm" id="chRapid">25-item rapid drill</button><button class="btn sm" id="chFocus">50-item focused practice</button></div><p class="xs muted">The drill and focused practice use the remediation bank (not the exam forms) and are not the HESI format.</p><div id="chPz"></div></div>
+   ${s.attempts.length ? `<div class="card stack"><div class="label">Attempts</div>${s.attempts.map((a, i) => ({ a, i })).reverse().map(({ a, i }) => `<a class="row between small" href="#challenge/r${i}"><span>${fmtDate(a.t)} · Form ${a.form}</span><span class="mono"><b>${a.pct}%</b> · strict ${a.strict}/${a.n} · NGN ${a.ngnE}/${a.ngnM} pts</span></a>`).join("")}</div>` : ""}
+   <details class="card"><summary><b>How scoring works</b></summary><div class="small stack" style="margin-top:8px"><p>58 scored items, each worth up to 1 normalized point. Single best answer, numeric and traditional select-all items: 0 or 1. Next-generation multiple response: +1 per correct choice, −1 per incorrect choice, minimum 0, divided by the number of correct choices. Matrix and cloze: share of rows/blanks correct. Bow-tie: 5 points (condition, 2 actions, 2 parameters) ÷ 5. The educational score is the sum of normalized points ÷ 58. Raw NGN points and strict whole-item accuracy are shown separately. The 2 pilot items are unscored and excluded from both numerator and denominator.</p><p>Format references: ${refA("elsevierWP")} (specialty format) and ${refA("ncsbn26")} — used separately. Public sources don't establish your school's live HESI pharmacology weights; the blueprint here is a personalized study blueprint: 14 cardio/blood, 12 endocrine, 8 neuro/psych, 7 antimicrobial/immunity, 6 renal/electrolyte, 4 respiratory, 3 GI, 3 pain/MSK, 3 maternal/peds/repro/skin.</p></div></details>${foot()}`;
+  const st = f => el.querySelector(`[data-start="${f}"]`); ["A", "B"].forEach(f => { const b = st(f); if (b) b.onclick = () => { b.disabled = true; chStart(f); }; });
+  const r = $("#chRes", el); if (r) r.onclick = () => go("challenge", "run");
+  $("#chMins", el).onchange = e => { s.opts.mins = +e.target.value; save(); };
+  $("#chLock", el).onchange = e => { s.opts.lock = e.target.checked; save(); };
+  const d = $("#chDue", el); if (d && due.length) d.onclick = () => chRemQuiz($("#chPz", el), due.map(([c]) => c), 8, "Follow-up recall", true);
+  $("#chRapid", el).onclick = () => { const pool = shuffle([...ATI_Q, ...LQ_Q.filter(q => q.fmt !== "order")]); Quiz($("#chPz", el), { items: [...pool.filter(q => !S.qs[q.id]), ...pool.filter(q => S.qs[q.id])].slice(0, 25), mode: "exam", title: "25-item rapid drill", again: () => route() }); };
+  $("#chFocus", el).onclick = () => { const w = typeof weakTags === "function" ? weakTags().slice(0, 4).map(x => x.g) : []; const pool = [...ATI_Q, ...LQ_Q.filter(q => q.fmt !== "order")]; const pri = shuffle(pool.filter(q => (q.tags || []).some(t => w.includes(t)) && !S.qs[q.id])), rest = shuffle(pool.filter(q => !pri.includes(q))); Quiz($("#chPz", el), { items: [...pri, ...rest].slice(0, 50), mode: "tutor", conf: true, title: "50-item focused practice", again: () => route() }); };
+}
+function chRemPool(concept) {
+  if (ATI_TOPICS.some(t => t.k === concept)) return atiPool(concept);
+  return [...ATI_Q, ...LQ_Q, ...QUESTIONS.filter(q => !q.gen)].filter(q => q.drug === concept && (q.fmt === "mc" || q.fmt === "sata"));
+}
+function chRemQuiz(box, concepts, n, title, advance) {
+  const out = [];
+  for (let r = 0; out.length < n && r < 4; r++) concepts.forEach(c => { if (out.length >= n) return; const q = chRemPool(c).filter(q => !S.qs[q.id] && !out.includes(q))[0]; if (q) out.push(q); });
+  if (!out.length) { box.innerHTML = `<div class="empty small">No unseen questions left for these concepts. Review the linked lessons instead — repeated questions don't measure new learning.</div>`; return; }
+  Quiz(box, { items: out, mode: "tutor", conf: true, title, again: () => route(), onDone: () => { if (!advance) return; const s = chS(); concepts.forEach(c => { const r = s.review[c]; if (r) { r.box = (r.box || 0) + 1; r.due = Date.now() + [1, 3, 7, 14][Math.min(3, r.box)] * DAY; } }); save(); } });
+  box.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+/* ---------- running exam ---------- */
+function chRun(el) {
+  const s = chS(), A = s.active, q = chQ(A.order[A.i]), N = A.order.length, a = A.ans[q.id];
+  const locked = !!A.locked[q.id];
+  const left = Math.max(0, A.mins * 60 - A.el), mm = Math.floor(left / 60), ss = left % 60;
+  const caseInfo = q.cs ? CH_CASES[q.cs] : null;
+  el.innerHTML = `<div class="ch-top"><div class="row between"><span class="label">Form ${A.form} · Question ${A.i + 1} of ${N}</span><span class="mono ch-timer ${left < 600 ? "low" : ""}" id="chT" role="timer" aria-label="Time remaining">${mm}:${String(ss).padStart(2, "0")}</span></div><div class="progress-line"><i style="width:${(A.i + 1) / N * 100}%"></i></div></div>
+   ${caseInfo ? `<div class="card stack ch-case"><div class="label">Unfolding case · step ${q.st} of 6</div><b>${esc(caseInfo.title)}</b><p class="small">${esc(caseInfo.intro)}</p>${caseInfo.stages.slice(0, q.st).map((sg, k) => `<details ${k === q.st - 1 ? "open" : ""}><summary class="small">${esc(sg.t)}</summary>${chEx(sg.ex)}</details>`).join("")}</div>` : ""}
+   <div class="card q" id="chQ"><p class="q-stem">${esc(q.stem)}</p>${q.ex ? chEx(q.ex) : ""}${chBody(q, a, A.perm[q.id], locked)}${locked ? `<p class="xs muted">${ico("lock", 12)} Locked — this case step was completed.</p>` : ""}</div>
+   <div class="row between"><button class="btn" id="chPrev" ${A.i === 0 ? "disabled" : ""}>Previous</button><button class="btn sm ghost" id="chFlag" aria-pressed="${!!A.flags[q.id]}">${A.flags[q.id] ? "Flagged" : "Flag for review"}</button>${A.i < N - 1 ? `<button class="btn primary" id="chNext">Next</button>` : `<button class="btn primary" id="chEnd">Review & submit</button>`}</div>
+   <details class="card"><summary class="small"><b>Question map</b> · ${Object.keys(A.ans).filter(id => chAnswered(chQ(id), A.ans[id])).length} answered · ${Object.keys(A.flags).filter(k => A.flags[k]).length} flagged</summary><div class="ch-map">${A.order.map((id, k) => { const qq = chQ(id), ans = chAnswered(qq, A.ans[id]); return `<button data-jump="${k}" class="${k === A.i ? "cur" : ""} ${ans ? "ans" : ""} ${A.flags[id] ? "flag" : ""}" aria-label="Question ${k + 1}${ans ? ", answered" : ""}${A.flags[id] ? ", flagged" : ""}${qq.cs ? ", case step" : ""}">${k + 1}</button>`; }).join("")}</div></details>
+   <div id="chSub"></div>`;
+  const persist = () => save();
+  const move = k => { if (k < 0 || k >= N) return; const cur = chQ(A.order[A.i]);
+    if (k > A.i && cur.cs && A.lock) A.locked[cur.id] = true;
+    const tgt = chQ(A.order[k]);
+    if (tgt.cs) { const reached = A.reach[tgt.cs] || 0; if (tgt.st > reached + 1) { const first = A.order.findIndex(id => { const x = chQ(id); return x.cs === tgt.cs && x.st === reached + 1; }); k = first; toast("Case steps unfold in order — continue from the next step."); } }
+    const t2 = chQ(A.order[k]); if (t2.cs) A.reach[t2.cs] = Math.max(A.reach[t2.cs] || 0, t2.st);
+    A.i = k; persist(); chRun(el); window.scrollTo(0, 0); };
+  if (q.cs) { A.reach[q.cs] = Math.max(A.reach[q.cs] || 0, q.st); }
+  $("#chPrev", el).onclick = () => move(A.i - 1);
+  const nx = $("#chNext", el); if (nx) nx.onclick = () => move(A.i + 1);
+  $("#chFlag", el).onclick = () => { A.flags[q.id] = !A.flags[q.id]; persist(); chRun(el); };
+  el.querySelector(".ch-map").onclick = e => { const b = e.target.closest("[data-jump]"); if (b) move(+b.dataset.jump); };
+  const end = $("#chEnd", el); if (end) end.onclick = () => chConfirm(el);
+  if (!locked) chWire($("#chQ", el), q, A, () => { persist(); });
+  CH_TICK = setInterval(() => { if (!el.isConnected || !S.chal.active || S.chal.active !== A) { clearInterval(CH_TICK); CH_TICK = null; return; } if (document.visibilityState === "hidden") return; A.el++; A.tpi[q.id] = (A.tpi[q.id] || 0) + 1; const l = Math.max(0, A.mins * 60 - A.el); const t = $("#chT", el); if (t) { t.textContent = `${Math.floor(l / 60)}:${String(l % 60).padStart(2, "0")}`; t.classList.toggle("low", l < 600); } if (A.el % 10 === 0) save(); if (l <= 0) { clearInterval(CH_TICK); CH_TICK = null; toast("Time is up — the exam was submitted."); const r = chSubmit(); if (r) go("challenge", "r" + CHV.res); } }, 1000);
+}
+function chEx(ex) {
+  if (!ex) return ""; if (typeof ex === "string") return `<p class="small ch-ex">${esc(ex)}</p>`;
+  return `<div class="tbl ch-ex" tabindex="0" role="region" aria-label="Exhibit"><table><thead><tr>${ex.h.map(h => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${ex.r.map(r => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+function chBody(q, a, perm, locked) {
+  const dis = locked ? "disabled" : "";
+  if (q.ty === "mc" || q.ty === "sata") { const sel = q.ty === "sata" ? new Set(a || []) : null; return `<div class="stack" role="${q.ty === "mc" ? "radiogroup" : "group"}" aria-label="Answer options">${q.ty === "sata" ? `<p class="xs muted">Select all that apply.</p>` : ""}${perm.map((oi, n) => { const on = q.ty === "mc" ? a === oi : sel.has(oi); return `<button class="opt ${q.ty === "sata" ? "sq" : ""}" data-o="${oi}" ${q.ty === "mc" ? `role="radio" aria-checked="${on}"` : `aria-pressed="${on}"`} ${dis}><span class="mk">${q.ty === "mc" ? "ABCDEFG"[n] : on ? "✓" : ""}</span><span>${esc(q.o[oi])}</span></button>`; }).join("")}</div>`; }
+  if (q.ty === "num") return `<div class="mm-answer"><div class="field"><label for="chNum">Answer</label><input id="chNum" type="text" inputmode="decimal" autocomplete="off" value="${esc(a || "")}" ${dis}></div><div class="field"><label>Unit</label><div class="chip" style="min-height:44px">${esc(q.unit)}</div></div></div><p class="xs" id="chNumMsg" aria-live="polite"></p>`;
+  if (q.ty === "matrix") return `<div class="tbl"><table class="mx"><thead><tr><th scope="col">Finding / action</th>${q.cols.map(c => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${q.rows.map((r, ri) => `<tr><th scope="row" style="white-space:normal">${esc(r)}</th>${q.cols.map((c, ci) => `<td><input type="radio" name="mx${ri}" data-r="${ri}" data-c="${ci}" aria-label="${esc(r)}: ${esc(c)}" ${(a || [])[ri] === ci ? "checked" : ""} ${dis}></td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  if (q.ty === "cloze") { let i = 0; const html = esc(q.text).replace(/\{(\d)\}/g, (m, d) => { const b = q.bl2[+d], v = (a || [])[+d]; return `<select data-b="${d}" aria-label="Blank ${+d + 1}" ${dis}><option value="">Select…</option>${((Array.isArray(perm) && perm[+d]) || b.o.map((_, k) => k)).map(k => `<option value="${k}" ${v === k ? "selected" : ""}>${esc(b.o[k])}</option>`).join("")}</select>`; }); return `<p class="lead ch-cloze">${html}</p>`; }
+  if (q.ty === "bowtie") { const A = a || { c: null, a: [], m: [] }; const col = (lab, part, key, multi) => `<div class="stack"><h4>${lab}</h4>${perm[part].map(oi => { const on = multi ? (A[part] || []).includes(oi) : A.c === oi; return `<button class="opt ${multi ? "sq" : ""}" data-bt="${part}" data-o="${oi}" aria-pressed="${on}" ${dis}><span class="mk">${on ? "✓" : ""}</span><span>${esc(q[key].o[oi])}</span></button>`; }).join("")}</div>`;
+    return `<p class="xs muted">Choose 1 condition, 2 actions to take and 2 parameters to monitor.</p><div class="bow">${col("Actions to take (2)", "a", "act", true)}${col("Condition most likely (1)", "c", "cond", false)}${col("Parameters to monitor (2)", "m", "mon", true)}</div>`; }
+  return "";
+}
+function chWire(box, q, A, persist) {
+  const id = q.id;
+  box.onclick = e => {
+    const b = e.target.closest(".opt"); if (!b || b.disabled) return;
+    const oi = +b.dataset.o;
+    if (q.ty === "mc") A.ans[id] = oi;
+    else if (q.ty === "sata") { const s = new Set(A.ans[id] || []); s.has(oi) ? s.delete(oi) : s.add(oi); A.ans[id] = [...s]; }
+    else if (q.ty === "bowtie") { const v = A.ans[id] || { c: null, a: [], m: [] }; const p = b.dataset.bt; if (p === "c") v.c = oi; else { const arr = v[p] || []; const k = arr.indexOf(oi); if (k >= 0) arr.splice(k, 1); else { if (arr.length >= 2) arr.shift(); arr.push(oi); } v[p] = arr; } A.ans[id] = v; }
+    persist(); const host = box; const perm = A.perm[id]; host.querySelector(".stack, .bow") && (host.innerHTML = `<p class="q-stem">${esc(q.stem)}</p>${q.ex ? chEx(q.ex) : ""}${chBody(q, A.ans[id], perm, false)}`); chWire(host, q, A, persist);
+    const again = host.querySelector(`[data-o="${oi}"]${b.dataset.bt ? `[data-bt="${b.dataset.bt}"]` : ""}`); again && again.focus();
+  };
+  box.onchange = e => {
+    const r = e.target.closest("[data-r]"); if (r) { const v = (A.ans[id] || q.rows.map(() => null)).slice(); v[+r.dataset.r] = +r.dataset.c; A.ans[id] = v; persist(); }
+    const s = e.target.closest("[data-b]"); if (s) { const v = (A.ans[id] || q.bl2.map(() => null)).slice(); v[+s.dataset.b] = s.value === "" ? null : +s.value; A.ans[id] = v; persist(); }
+  };
+  const n = box.querySelector("#chNum"); if (n) n.oninput = () => { A.ans[id] = n.value; const iss = n.value.trim() ? MM.numIssue(n.value) : ""; const m = box.querySelector("#chNumMsg"); if (m) { m.textContent = iss; m.className = "xs " + (iss ? "err-text" : ""); } persist(); };
+}
+function chConfirm(el) {
+  const A = chS().active, un = A.order.filter(id => !chAnswered(chQ(id), A.ans[id])).length, fl = A.order.filter(id => A.flags[id]).length;
+  const bad = A.order.filter(id => chQ(id).ty === "num" && String(A.ans[id] || "").trim() && MM.numIssue(A.ans[id])).length;
+  $("#chSub", el).innerHTML = `<div class="inline-confirm"><b>Submit Form ${A.form}?</b><span class="small">${un} unanswered · ${fl} flagged${bad ? ` · ${bad} numeric answer${bad > 1 ? "s" : ""} not in a valid number format (will score 0)` : ""}. You can't change answers after submitting.</span><div class="row"><button class="btn primary" id="chDoSub">Submit exam</button><button class="btn ghost" id="chNo">Keep working</button></div></div>`;
+  $("#chNo", el).onclick = () => { $("#chSub", el).innerHTML = ""; };
+  $("#chDoSub", el).onclick = e => { e.currentTarget.disabled = true; const r = chSubmit(); if (r) go("challenge", "r" + CHV.res); };
+  $("#chSub", el).scrollIntoView({ behavior: "smooth", block: "center" });
+}
+/* ---------- results & review ---------- */
+const ERR_REASONS = [["", "Why did I miss it?"], ["knowledge", "Didn't know the content"], ["cue", "Missed a cue in the stem/exhibit"], ["priority", "Chose a reasonable but lower-priority action"], ["misread", "Misread the question"], ["calc", "Calculation/unit error"], ["changed", "Changed from right to wrong"], ["guess", "Guessed"]];
+function chAnsText(q, a) {
+  if (a == null || a === "") return "No answer";
+  if (q.ty === "mc") return q.o[a]; if (q.ty === "num") return `${a} ${q.unit}`; if (q.ty === "sata") return a.map(i => q.o[i]).join("; ") || "No answer";
+  if (q.ty === "matrix") return q.rows.map((r, i) => `${r}: ${a[i] != null ? q.cols[a[i]] : "—"}`).join(" · ");
+  if (q.ty === "cloze") return q.bl2.map((b, i) => a[i] != null ? b.o[a[i]] : "—").join(" / ");
+  if (q.ty === "bowtie") return `Condition: ${a.c != null ? q.cond.o[a.c] : "—"} · Actions: ${(a.a || []).map(i => q.act.o[i]).join(", ") || "—"} · Monitor: ${(a.m || []).map(i => q.mon.o[i]).join(", ") || "—"}`;
+  return "";
+}
+function chKeyText(q) {
+  if (q.ty === "mc") return q.o[q.k]; if (q.ty === "num") return `${q.ans} ${q.unit}`; if (q.ty === "sata") return q.k.map(i => q.o[i]).join("; ");
+  if (q.ty === "matrix") return q.rows.map((r, i) => `${r}: ${q.cols[q.k[i]]}`).join(" · "); if (q.ty === "cloze") return q.bl2.map(b => b.o[b.k]).join(" / ");
+  if (q.ty === "bowtie") return `Condition: ${q.cond.o[q.cond.k]} · Actions: ${q.act.k.map(i => q.act.o[i]).join(", ")} · Monitor: ${q.mon.k.map(i => q.mon.o[i]).join(", ")}`;
+}
+function chRationale(q, a) {
+  if (q.ty === "mc" || q.ty === "sata") return `<div class="why">${q.o.map((o, i) => `<div><b>${esc(o)}</b>${(q.ty === "mc" ? i === q.k : q.k.includes(i)) ? " ✓" : ""} — ${esc(q.w[i])}</div>`).join("")}</div>${q.ty === "mc" && q.cl != null ? `<div class="small"><b>Closest distractor:</b> ${esc(q.o[q.cl])} — ${esc(q.w[q.cl])}</div>` : ""}${q.ty === "mc" && a != null && a !== q.k ? `<div class="small"><b>Why your answer sounded right but wasn't best:</b> ${esc(q.w[a])}</div>` : ""}`;
+  if (q.ty === "matrix") return `<div class="why">${q.rows.map((r, i) => `<div><b>${esc(r)}</b> → ${esc(q.cols[q.k[i]])} — ${esc(q.w[i])}</div>`).join("")}</div>`;
+  if (q.ty === "cloze") return `<div class="why">${q.bl2.map((b, i) => `<div><b>Blank ${i + 1}: ${esc(b.o[b.k])}</b> — ${esc(q.w[i])}</div>`).join("")}</div>`;
+  if (q.ty === "bowtie") return `<div class="why"><div><b>Condition</b> — ${esc(q.w.cond)}</div><div><b>Actions</b> — ${esc(q.w.act)}</div><div><b>Monitor</b> — ${esc(q.w.mon)}</div></div>`;
+  return `<div class="why"><div>${esc(q.w[0])}</div></div>`;
+}
+function chResults(el, idx) {
+  const s = chS(), R = s.attempts[idx], scored = R.items.filter(it => it.sec !== "p");
+  const grp = key => { const m = {}; scored.forEach(it => { const k = it[key]; m[k] = m[k] || { n: 0, e: 0 }; m[k].n++; m[k].e += it.norm; }); return m; };
+  const bySys = grp("sys"), bySk = grp("cj");
+  const hiMiss = scored.filter(it => it.rk && !it.full);
+  const slow = [...scored].sort((a, b) => b.secs - a.secs).slice(0, 5);
+  const show = CHV.rv;
+  const list = R.items.filter(it => show === "all" ? true : show === "missed" ? it.sec !== "p" && it.norm === 0 : show === "partial" ? it.sec !== "p" && it.norm > 0 && !it.full : show === "pilot" ? it.sec === "p" : true);
+  el.innerHTML = `<div class="head"><span class="label"><a href="#challenge">Challenge Mode</a> · results</span><h1>Form ${R.form} — ${R.pct}%</h1><p>Educational score: ${R.pct}% of 58 normalized points. Not Elsevier's proprietary scale, and not a prediction of your HESI result.${R.timedOut ? " Time expired — unanswered items scored 0." : ""}</p></div>
+   <div class="grid g4"><div class="card stat"><span class="label">Educational score</span><span class="v">${R.pct}%</span><span class="xs muted">target 80% · stretch 85–90%</span></div><div class="card stat"><span class="label">Strict whole-item</span><span class="v">${R.strict}/${R.n}</span><span class="xs muted">${Math.round(100 * R.strict / R.n)}% fully correct</span></div><div class="card stat"><span class="label">NGN raw points</span><span class="v">${R.ngnE}/${R.ngnM}</span><span class="xs muted">16 next-gen items</span></div><div class="card stat"><span class="label">Unseen first attempts</span><span class="v">${R.faN ? R.faPct + "%" : "—"}</span><span class="xs muted">${R.faN} of ${R.n} items were new to you</span></div></div>
+   <div class="grid g2"><div class="card stack"><div class="label">By system</div>${Object.entries(bySys).map(([k, v]) => `<div class="sysrow"><span>${esc(CH_SYS[k] || k)}</span><div class="bar ${v.n >= 3 && v.e / v.n >= .8 ? "ok" : ""}"><i style="width:${100 * v.e / v.n}%"></i></div><span class="mono xs">${v.n >= 3 ? Math.round(100 * v.e / v.n) + "%" : "n<3"}</span></div>`).join("")}<p class="xs muted">Percentages hidden when a category has fewer than 3 items.</p></div>
+    <div class="card stack"><div class="label">By clinical-judgment skill</div>${CJ_SKILLS.map(([k, n]) => { const v = bySk[k]; return v ? `<div class="sysrow"><span>${n}</span><div class="bar"><i style="width:${100 * v.e / v.n}%"></i></div><span class="mono xs">${v.n >= 3 ? Math.round(100 * v.e / v.n) + "%" : "n<3"}</span></div>` : ""; }).join("")}</div></div>
+   ${hiMiss.length ? `<div class="flagbox stack"><b>High-risk items missed (${hiMiss.length})</b><div class="pills">${hiMiss.map(it => `<a class="pill" href="#rv-${it.id}">${esc(chQ(it.id).obj)}</a>`).join("")}</div></div>` : ""}
+   <div class="card stack"><div class="row between"><div class="label">Repeat wrong concepts — new questions, not the same ones</div><button class="btn primary sm" id="chRep">Practice missed concepts</button></div><div class="xs muted">Missed concepts are also scheduled for spaced follow-up recall (1, 3, 7, 14 days).</div><div id="chRz"></div></div>
+   <div class="card stack"><div class="label">Time</div><div class="small">${Math.floor(R.secs / 60)} min ${R.secs % 60} s used of ${R.mins} · average ${Math.round(R.secs / R.items.length)} s per item</div><div class="small">Slowest: ${slow.map(it => `${esc(chQ(it.id).obj)} (${it.secs}s)`).join(" · ")}</div></div>
+   <div class="card stack"><div class="row between"><div class="label">Detailed review</div><div class="seg sm" role="group">${[["all", "All"], ["missed", "Missed"], ["partial", "Partial"], ["pilot", "Pilot"]].map(([k, n]) => `<button data-rv="${k}" aria-pressed="${show === k}">${n}</button>`).join("")}</div></div>
+    ${list.map(it => { const q = chQ(it.id); return `<details class="ch-rv" id="rv-${it.id}"><summary><span class="chip ${it.sec === "p" ? "" : it.full ? "badge-S" : it.norm > 0 ? "badge-R" : "badge-flag"}">${it.sec === "p" ? "Pilot · unscored" : it.full ? "Correct" : it.norm > 0 ? `Partial ${Math.round(it.norm * 100)}%` : "Missed"}</span> <span class="small">${esc(q.obj)}</span> <span class="xs muted">${esc(CH_SYS[q.sys])} · ${esc((CJ_SKILLS.find(c => c[0] === q.sk) || [, q.sk])[1])}${q.cs ? ` · case ${q.cs} step ${q.st}` : ""}</span></summary>
+      <div class="stack" style="margin-top:10px">${q.cs ? `<p class="xs muted">${esc(CH_CASES[q.cs].title)}</p>` : ""}<p class="q-stem">${esc(q.stem)}</p>${q.ex ? chEx(q.ex) : ""}
+       <div class="small"><b>Your answer:</b> ${esc(chAnsText(q, it.ans))}</div><div class="small"><b>Correct:</b> ${esc(chKeyText(q))}</div>${chRationale(q, it.ans)}
+       <div class="xs muted">Objective: ${esc(q.obj)} · difficulty ${q.df}/3 · ${esc(q.bl)} · source: ${esc(q.src)}${q.ati ? ` · ATI topic: <a href="#ati/${q.ati}">${esc((ATI_TOPICS.find(t => t.k === q.ati) || {}).n || q.ati)}</a>` : ""} · ${esc(q.id)}</div>
+       ${it.sec !== "p" && !it.full ? `<div class="row"><select data-reason="${it.id}" aria-label="Reason for the miss">${ERR_REASONS.map(([k, n]) => `<option value="${k}" ${R.reasons[it.id] === k ? "selected" : ""}>${n}</option>`).join("")}</select><button class="btn sm" data-new="${it.id}">New question on this concept</button></div><div data-nz="${it.id}"></div>` : ""}</div></details>`; }).join("")}</div>${foot()}`;
+  el.onclick = e => { const b = e.target.closest("[data-rv]"); if (b) { CHV.rv = b.dataset.rv; chResults(el, idx); return; } const n = e.target.closest("[data-new]"); if (n) { const q = chQ(n.dataset.new); chRemQuiz(el.querySelector(`[data-nz="${n.dataset.new}"]`), q.rem || [], 1, "Follow-up: " + q.obj); } };
+  el.onchange = e => { const sl = e.target.closest("[data-reason]"); if (sl) { R.reasons[sl.dataset.reason] = sl.value; save(); } };
+  $("#chRep", el).onclick = () => { const cs = [...new Set(scored.filter(it => !it.full).flatMap(it => chQ(it.id).rem || []))]; chRemQuiz($("#chRz", el), cs, 10, "Missed concepts — new questions"); };
+}
+
+/* ================= SOURCE COVERAGE CENTER (Exams → Source coverage) ================= */
+const COVER_VER = "2.3";
+/* Review-deck first-pass gap list (59 + zolpidem as written in the request) and the ATI focus drugs, verbatim */
+const GAP_TERMS = ["amikacin", "amiloride", "amphotericin B", "atorvastatin", "benazepril", "bisacodyl", "bumetanide", "calcium carbonate", "captopril", "carbamide peroxide", "chlorpheniramine", "chlorthalidone", "coal tar", "codeine", "conjugated estrogens", "dextromethorphan", "diazepam", "diphenhydramine", "enalapril", "eplerenone", "esomeprazole", "febuxostat", "fentanyl", "flavoxate", "fluticasone/salmeterol", "fluvastatin", "hydrogen peroxide", "hydromorphone", "imipramine", "indapamide", "indomethacin", "insulin aspart", "insulin detemir", "insulin glulisine", "itraconazole", "ketorolac", "levofloxacin", "lovastatin", "mannitol", "meloxicam", "mineral oil", "neomycin", "nortriptyline", "pitavastatin", "PEG 3350 with electrolytes", "pravastatin", "pregabalin", "ramipril", "rosuvastatin", "salicylic acid", "simvastatin", "sodium bicarbonate", "sodium polystyrene sulfonate", "streptomycin", "tiotropium", "tobramycin", "tolterodine", "torsemide", "triamterene", "zolpidem"];
+const ATI_FOCUS = ["varicella vaccine", "fluoxetine", "levothyroxine", "nitroglycerin", "furosemide", "tetracycline", "gentamicin", "carbidopa/levodopa"];
+const COV_ST = ["complete", "partial", "class-only", "duplicate/alias", "historical", "not clinically verified", "missing", "nonmedication"];
+const CV = { q: "", st: "", f: "" };
+const normT = s => String(s).toLowerCase().replace(/[()]/g, " ").replace(/\s+/g, " ").trim();
+function covRoute(d) {
+  const t = [d.nur, d.teach, d.mon, d.ind, d.g, d.b, d.cls].join(" ");
+  const R = [[/\bIV\b|intraven|infus/i, "IV"], [/\bPO\b|oral|tablet|capsule|swallow/i, "PO"], [/\bIM\b|intramusc/i, "IM"], [/subcut|SubQ|\bSC\b|injection/i, "SubQ/inj"], [/inhal|inhaler|nebul|diskus|handihaler/i, "Inhaled"], [/topical|ointment|cream|lotion|shampoo|gel\b/i, "Topical"], [/transdermal|patch/i, "Transdermal"], [/ophthalm|eye drop/i, "Ophthalmic"], [/\bear\b|otic|drops? in the ear/i, "Otic"], [/rectal|suppositor|enema/i, "Rectal"], [/sublingual|\bSL\b/i, "SL"], [/vaginal/i, "Vaginal"]];
+  return R.filter(([re]) => re.test(t)).map(r => r[1]).join(", ") || "—";
+}
+function covFindCard(term) {
+  const n = normT(term), al = COVER_ALIAS[n] || COVER_ALIAS[term.toLowerCase()];
+  if (al) return { id: al[0], st: al[1], note: al[2] };
+  const first = n.split(/[\/ ]/)[0];
+  const hit = DRUGS.find(d => normT(d.g) === n || normT(d.g).startsWith(n) || n.split("/").every(p => normT(d.g + " " + d.b).includes(p.trim())) || normT(d.b).split(/[;,\/]/).map(s => s.trim()).includes(n))
+    || DRUGS.find(d => normT(d.g).split(/[\s\/(),]/).includes(first) && first.length > 4);
+  return hit ? { id: hit.id, st: null, note: "" } : null;
+}
+const ATI_CARDS = () => new Set(ATI_TOPICS.flatMap(t => t.cards));
+const isReview = d => !!(LQ_EMPH[d.id] || (d.src && d.src[0] === "LQ"));
+function covRows() {
+  const ati = ATI_CARDS(), rows = [];
+  DRUGS.forEach(d => {
+    const st = d.v === "S" ? "complete" : d.v === "P" ? "partial" : "complete";
+    const note = [d.v === "R" ? "Reference-sourced: not found in the course files searched — check your drug guide" : d.v === "P" ? "Core facts in course file; † items are supplementary reference" : "Confirmed in course file", d.flag ? "Review flag: " + d.flag : ""].filter(Boolean).join(" · ");
+    rows.push({ t: d.g, b: d.b || "", c: d.cls || "", r: covRoute(d), sys: (d.sys || []).map(s => (SYS[s] || {}).n || s).join(", "), src: d.src ? `${SRC[d.src[0]] || (d.src[0] === "LQ" ? "PHARM HESI REVIEW (87 pp.)" : d.src[0])} — ${d.src[1] || ""}` : "—", rv: isReview(d), at: ati.has(d.id), id: d.id, st, note, kind: "card" });
+  });
+  Object.entries(COVER_ALIAS).forEach(([term, [id, st, note]]) => {
+    const d = DRUG[id]; if (!d || normT(d.g) === normT(term)) return;
+    rows.push({ t: term, b: "", c: d.cls || "", r: "per product", sys: (d.sys || []).map(s => (SYS[s] || {}).n || s).join(", "), src: "Listed in review deck / course packets (class entry)", rv: GAP_TERMS.map(normT).includes(normT(term)), at: false, id, st, note, kind: "alias" });
+  });
+  covCompactRows().forEach(r => rows.push(r));
+  return rows;
+}
+function covGaps() {
+  const out = [...GAP_TERMS.map(t => ({ t, set: "Review-deck gap list" })), ...ATI_FOCUS.map(t => ({ t, set: "ATI focus drug" }))];
+  return out.map(o => { const f = covFindCard(o.t); const d = f && DRUG[f.id]; return { ...o, id: d ? d.id : "", g: d ? d.g : "", st: !d ? "missing" : f.st || (d.v === "P" ? "partial" : "complete"), note: f && f.note ? f.note : d ? (normT(d.g) === normT(o.t) ? "Dedicated card" : `Covered on the ${d.g} card`) : "No card yet — unresolved gap" }; });
+}
+/* ---- 2.3: screening CSV reconciliation (CSV is a discovery index; each term is resolved against the app, not trusted as-is) ---- */
+const CSV_ST_ORDER = ["complete", "partial", "class-only", "duplicate/alias", "historical", "not clinically verified", "missing", "nonmedication"];
+function covCSVResolve(term) {
+  const n = normT(term), c = typeof compactInfo === "function" ? compactInfo(term) : null;
+  if (c) return { id: c.id, st: c.st, how: c.mode === "same" ? "dedicated card" : c.mode === "alias" ? "alias of a card" : c.mode === "class" ? "linked class entry" : "compact entry (no card)", cls: c.cls, note: c.note };
+  const al = COVER_ALIAS[n];
+  if (al && DRUG[al[0]]) return { id: al[0], st: al[1], how: normT(DRUG[al[0]].g) === n ? "dedicated card" : "alias of a card", cls: DRUG[al[0]].cls || "", note: al[2] };
+  const cardSt = d => d.v === "P" ? "partial" : "complete";
+  let d = DRUGS.find(x => normT(x.g) === n);
+  if (d) return { id: d.id, st: cardSt(d), how: "dedicated card", cls: d.cls || "", note: "" };
+  d = DRUGS.find(x => normT(x.b || "").split(/[;,\/]/).map(z => z.trim()).includes(n)) || DRUGS.find(x => (" " + normT(x.g + " " + (x.b || "")) + " ").replace(/[\/,;()]/g, " ").includes(" " + n + " "));
+  if (d) return { id: d.id, st: cardSt(d), how: "named on a card", cls: d.cls || "", note: `Covered on the ${d.g} card` };
+  return { id: "", st: "missing", how: "unresolved", cls: "", note: "No card or class entry yet" };
+}
+const csvFileName = i => String(CSV_FILES[i] || "").replace(/\.(pdf|docx)$/i, "").replace(/_/g, " ");
+function covCSVRows() {
+  if (typeof CSV_TERMS === "undefined") return [];
+  return CSV_TERMS.map(([t, ex, pg, at, pr, fl, dk, fc]) => { const r = covCSVResolve(t); return { t, ex: !!ex, pg, at: !!at, pr, fl, dk: dk || "", fc: fc || "", ...r }; });
+}
+function covCSVStats(cr) {
+  const by = k => cr.reduce((m, r) => (m[r[k]] = (m[r[k]] || 0) + 1, m), {});
+  const fileN = (CSV_FILES || []).map((_, i) => ({ i, terms: 0, v: 0, n: 0, u: 0 }));
+  cr.forEach(r => r.fl.forEach(([fi], j) => { const f = fileN[fi]; if (!f) return; f.terms++; f[r.fc[j] || "u"]++; }));
+  return { st: by("st"), how: by("how"), resolved: cr.filter(r => r.st !== "missing").length, dv: cr.filter(r => r.dk === "v").length, di: cr.filter(r => r.dk === "i").length, dp: cr.filter(r => r.pg).length, fileN, notInCopy: cr.filter(r => r.fc.includes("n")), openCards: cr.filter(r => r.pg && r.st === "class-only") };
+}
+function covCompactRows() {
+  if (typeof COMPACT === "undefined") return [];
+  return Object.keys(COMPACT).map(compactInfo).filter(c => c.mode !== "same" && !COVER_ALIAS[normT(c.term)]).map(c => ({ t: c.term, b: "", c: c.cls, r: "per product", sys: (SYS[c.sys] || {}).n || c.sys, src: "Screening CSV term · course files (compact entry)", rv: GAP_TERMS.map(normT).includes(normT(c.term)), at: false, id: c.id, st: c.st, note: c.note + " (Standard reference point — verify with your drug guide.)", kind: "compact" }));
+}
+function covCSV(rows) {
+  const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const head = ["Generic", "Brand aliases", "Drug class", "Formulation/route", "Systems", "Source file/pages", "Review-deck flag", "ATI focus", "Card ID", "Status", "Notes"];
+  return [head.map(q).join(","), ...rows.map(r => [r.t, r.b, r.c, r.r, r.sys, r.src, r.rv ? "yes" : "", r.at ? "yes" : "", r.id, r.st, r.note].map(q).join(","))].join("\n");
+}
+function vCover(el, arg) {
+  if (typeof arg === "string" && arg.startsWith("q=")) { try { CV.q = decodeURIComponent(arg.slice(2)); } catch (e) { CV.q = arg.slice(2); } CV.st = ""; CV.f = ""; }
+  const cr = covCSVRows(), cs = covCSVStats(cr), CQ = { q: "", st: "" };
+  const rows = covRows(), gaps = covGaps(), audit = typeof LQ_AUDIT !== "undefined" ? LQ_AUDIT : [];
+  const pages = new Set(); audit.forEach(r => (String(r[0]).match(/\d+(–\d+)?/g) || []).forEach(x => { const [a, b] = x.split("–").map(Number); for (let i = a; i <= (b || a); i++) pages.add(i); }));
+  const pend = audit.filter(r => !/^Verified/.test(r[4]));
+  const gapRes = gaps.filter(g => g.st !== "missing").length, unresolved = gaps.filter(g => g.st === "missing");
+  const counts = Object.fromEntries(COV_ST.map(s => [s, rows.filter(r => r.st === s).length]));
+  const cards = rows.filter(r => r.kind === "card"), refOnly = DRUGS.filter(d => d.v === "R").length;
+  const filt = () => rows.filter(r => (!CV.st || r.st === CV.st) && (!CV.f || (CV.f === "rv" ? r.rv : CV.f === "at" ? r.at : CV.f === "alias" ? r.kind !== "card" : true)) && (!CV.q || normT([r.t, r.b, r.c, r.id].join(" ")).includes(normT(CV.q))));
+  const table = list => `<div class="tbl" tabindex="0" role="region" aria-label="Coverage table"><table><thead><tr><th scope="col">Generic</th><th scope="col">Brand</th><th scope="col">Class</th><th scope="col">Route</th><th scope="col">Systems</th><th scope="col">Source</th><th scope="col">Review</th><th scope="col">ATI</th><th scope="col">Card</th><th scope="col">Status</th><th scope="col">Notes</th></tr></thead><tbody>${list.map(r => `<tr><th scope="row">${esc(r.t)}</th><td>${esc(r.b)}</td><td>${esc(r.c)}</td><td>${esc(r.r)}</td><td>${esc(r.sys)}</td><td class="xs">${esc(r.src)}</td><td>${r.rv ? "Yes" : ""}</td><td>${r.at ? "Yes" : ""}</td><td>${DRUG[r.id] ? `<a href="#library/${r.id}">${esc(r.id)}</a>` : esc(r.id)}</td><td><span class="chip">${esc(r.st)}</span></td><td class="xs">${esc(r.note)}</td></tr>`).join("")}</tbody></table></div>`;
+  el.innerHTML = `<div class="head"><span class="label">Exams · Source coverage · v${COVER_VER}</span><h1>Source coverage</h1><p>Every medication card and linked class entry, with where it came from and how far it has been checked. A status describes the card, not your mastery.</p></div>
+   <div class="grid g2">
+    <div class="card stack"><div class="label">Review deck (87 pages)</div><div class="big"><b>${pages.size}/87</b> <span class="small muted">pages audited</span></div><p class="xs muted">${audit.length} audit rows. ${pend.length ? `${pend.length} row${pend.length > 1 ? "s" : ""} still pending: ${pend.map(r => esc(r[0]) + " (" + esc(r[4]) + ")").join("; ")}.` : "No pending rows."} Image-only slides were read from the page images, not text extraction.</p></div>
+    <div class="card stack"><div class="label">Adjudicated terms</div><div class="big"><b>${gapRes}/${gaps.length}</b> <span class="small muted">resolved to a card or class entry</span></div><p class="xs muted">${GAP_TERMS.length} review-deck gap terms + ${ATI_FOCUS.length} ATI focus drugs. ${unresolved.length ? `Unresolved: ${unresolved.map(u => esc(u.t)).join(", ")}.` : "No unresolved terms."}</p></div>
+    <div class="card stack"><div class="label">Cards</div><div class="big"><b>${cards.length}</b> <span class="small muted">dedicated cards · ${rows.length - cards.length} linked class/alias entries</span></div><p class="xs muted">${COV_ST.filter(s => counts[s]).map(s => `${s} ${counts[s]}`).join(" · ")}. ${refOnly} cards are reference-sourced (not found in the course files searched).</p></div>
+    <div class="card stack"><div class="label">What this audit does not cover</div><ul class="xs muted"><li>Screening CSV: every term is resolved against this build's cards (below). The CSV's own status column is treated as a lead, not as proof.</li><li>Compact entries give standard reference points, not facts checked line by line against course text — verify with your drug guide.</li><li>CSV locations are text-block indices, not page numbers. Files with no text copy this session were not re-checked (listed below).</li><li>Project packets were searched by text; their extracted text has no page markers, so locations are file-level (plus the page cited on each card).</li><li>Absence of a name in a search is not treated as "complete".</li></ul></div>
+   </div>
+
+   <div class="card stack" id="csvsec"><div class="label">Screening CSV · PHARM_2026_Source_Coverage (${cr.length} terms)</div>
+    <div class="big"><b>${cs.resolved}/${cr.length}</b> <span class="small muted">terms resolved to a card, alias or class entry</span></div>
+    <p class="xs muted">${CSV_ST_ORDER.filter(k => cs.st[k]).map(k => `${k} ${cs.st[k]}`).join(" · ")}. How: ${Object.entries(cs.how).map(([k, v]) => `${k} ${v}`).join(" · ")}. Aliases and classes are not counted as separate drugs — each resolves to the card that teaches it.</p>
+    <p class="xs muted">Review-deck pages: ${cs.dp} terms list pages; ${cs.dv} confirmed in that page's text; ${cs.di} sit on image-heavy pages that can't be text-checked (those pages were read visually in the page audit, but the term-on-page match was not re-checked).</p>
+    ${cr.length - cs.resolved ? `<p class="small"><b>Unresolved:</b> ${cr.filter(r => r.st === "missing").map(r => esc(r.t)).join(", ")}</p>` : `<p class="xs muted">No unresolved terms.</p>`}
+    ${cs.openCards.length ? `<p class="small"><b>Open item — ${cs.openCards.length} review-deck drugs are covered only as class entries, not full cards:</b> ${cs.openCards.map(r => esc(r.t)).join(", ")}. The 2.3 plan asks for full individual cards for review-deck drugs; these are tracked here until written.</p>` : ""}
+    ${cs.notInCopy.length ? `<p class="xs muted"><b>Not found in the project copy:</b> ${cs.notInCopy.map(r => esc(r.t)).join(", ")} — the CSV cites ${[...new Set(cs.notInCopy.flatMap(r => r.fl.filter((_, j) => r.fc[j] === "n").map(([fi]) => esc(csvFileName(fi)))))].join(", ")}, a different version from the copy in this project.</p>` : ""}
+    <details><summary class="small"><b>Source files</b> (${CSV_FILES.length})</summary><div class="tbl" tabindex="0" role="region" aria-label="CSV source files"><table><thead><tr><th scope="col">File named in the CSV</th><th scope="col">Terms</th><th scope="col">Found in project copy</th><th scope="col">Not found</th><th scope="col">Not re-checked</th><th scope="col">Copy checked</th></tr></thead><tbody>${cs.fileN.map(f => `<tr><th scope="row" class="xs">${esc(csvFileName(f.i))}</th><td>${f.terms}</td><td>${f.v}</td><td>${f.n}</td><td>${f.u}</td><td class="xs">${esc((typeof CSV_LOCAL !== "undefined" && CSV_LOCAL[f.i]) || "no text copy this session — inaccessible for re-check")}</td></tr>`).join("")}</tbody></table></div></details>
+    <details id="csvdet"><summary class="small"><b>All ${cr.length} CSV terms</b></summary>
+     <div class="cov-filters row"><input class="input" id="csvq" type="search" placeholder="Search CSV terms" aria-label="Search CSV terms"><select class="input" id="csvs" aria-label="CSV status filter"><option value="">All statuses</option>${CSV_ST_ORDER.filter(k => cs.st[k]).map(k => `<option>${k}</option>`).join("")}</select></div>
+     <div class="xs muted" id="csvn"></div><div id="csvt"></div></details>
+   </div>
+   <div class="card stack"><div class="row between"><div class="label">Coverage table</div><button class="btn sm" id="covx">${ico("down", 16)} Export CSV</button></div>
+    <div class="cov-filters row"><input class="input" id="covq" type="search" placeholder="Search generic, brand, class" aria-label="Search coverage" value="${esc(CV.q)}">
+     <select class="input" id="covs" aria-label="Status filter"><option value="">All statuses</option>${COV_ST.map(s => `<option ${CV.st === s ? "selected" : ""}>${s}</option>`).join("")}</select>
+     <select class="input" id="covf" aria-label="Flag filter"><option value="">All entries</option><option value="rv" ${CV.f === "rv" ? "selected" : ""}>Review-deck drugs</option><option value="at" ${CV.f === "at" ? "selected" : ""}>ATI focus</option><option value="alias" ${CV.f === "alias" ? "selected" : ""}>Class, alias and compact entries</option></select></div>
+    <div class="xs muted" id="covn"></div><div id="covt"></div><div id="covmsg" class="xs" role="status"></div></div>
+   <details class="card"><summary><b>Gap-term adjudication</b> <span class="small muted">(${gaps.length} terms)</span></summary><div class="tbl" tabindex="0" role="region" aria-label="Gap terms"><table><thead><tr><th scope="col">Term</th><th scope="col">List</th><th scope="col">Card</th><th scope="col">Status</th><th scope="col">Note</th></tr></thead><tbody>${gaps.map(g => `<tr><th scope="row">${esc(g.t)}</th><td>${esc(g.set)}</td><td>${g.id ? `<a href="#library/${g.id}">${esc(g.g)}</a>` : "—"}</td><td><span class="chip">${esc(g.st)}</span></td><td class="xs">${esc(g.note)}</td></tr>`).join("")}</tbody></table></div></details>
+   <details class="card"><summary><b>Review-deck page audit</b> <span class="small muted">(${audit.length} rows)</span></summary><div class="tbl" tabindex="0" role="region" aria-label="Review deck audit"><table><thead><tr><th scope="col">Pages</th><th scope="col">Content</th><th scope="col">Before 2.1</th><th scope="col">Action</th><th scope="col">Check</th></tr></thead><tbody>${audit.map(r => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join("")}</tbody></table></div></details>${foot()}`;
+  const draw = () => { const l = filt(); $("#covn", el).textContent = `${l.length} of ${rows.length} entries`; $("#covt", el).innerHTML = l.length ? table(l) : `<div class="empty">No entries match.</div>`; };
+  const dkTxt = r => !r.pg ? "" : r.dk === "v" ? " ✓ text" : r.dk === "i" ? " (image page)" : "";
+  const fcTxt = c => c === "v" ? "✓" : c === "n" ? "✗ not in copy" : "not re-checked";
+  const csvTable = list => `<div class="tbl" tabindex="0" role="region" aria-label="CSV terms table"><table><thead><tr><th scope="col">Term</th><th scope="col">CSV said</th><th scope="col">App entry</th><th scope="col">Resolution</th><th scope="col">Status</th><th scope="col">Review pages</th><th scope="col">ATI</th><th scope="col">Source files (mentions)</th></tr></thead><tbody>${list.map(r => `<tr><th scope="row">${esc(r.t)}</th><td class="xs">${r.ex ? "existing match" : "needs coverage"}</td><td>${r.id && DRUG[r.id] ? `<a href="#library/${r.id}">${esc(DRUG[r.id].g)}</a>` : "—"}</td><td class="xs">${esc(r.how)}${r.note ? " · " + esc(r.note) : ""}</td><td><span class="chip">${esc(r.st)}</span></td><td class="xs">${esc(r.pg)}${dkTxt(r)}</td><td>${r.at ? "Yes" : ""}</td><td class="xs">${r.fl.map(([fi, n], j) => `${esc(csvFileName(fi))} ×${n} (${fcTxt(r.fc[j])})`).join("; ")}</td></tr>`).join("")}</tbody></table></div>`;
+  const drawCSV = () => { const l = cr.filter(r => (!CQ.st || r.st === CQ.st) && (!CQ.q || normT(r.t + " " + r.cls + " " + r.id).includes(normT(CQ.q)))); $("#csvn", el).textContent = `${l.length} of ${cr.length} terms`; $("#csvt", el).innerHTML = l.length ? csvTable(l) : `<div class="empty">No terms match.</div>`; };
+  $("#csvdet", el).addEventListener("toggle", e => { if (e.target.open && !$("#csvt", el).innerHTML) drawCSV(); });
+  $("#csvq", el).oninput = e => { CQ.q = e.target.value; drawCSV(); };
+  $("#csvs", el).onchange = e => { CQ.st = e.target.value; drawCSV(); };
+  draw();
+  $("#covq", el).oninput = e => { CV.q = e.target.value; draw(); };
+  $("#covs", el).onchange = e => { CV.st = e.target.value; draw(); };
+  $("#covf", el).onchange = e => { CV.f = e.target.value; draw(); };
+  $("#covx", el).onclick = async () => {
+    const data = covCSV(rows) + "\n\n" + ["Term", "List", "Card", "Status", "Note"].join(",") + "\n" + gaps.map(g => [g.t, g.set, g.id, g.st, g.note].map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n")
+      + "\n\nScreening CSV reconciliation (" + cs.resolved + "/" + cr.length + " resolved; CSV is a discovery index)\n" + ["Term", "CSV said", "Card ID", "Resolution", "Status", "Review pages", "Deck text check", "ATI", "Source files (mentions; check)", "Note"].join(",") + "\n"
+      + cr.map(r => [r.t, r.ex ? "existing match" : "needs coverage", r.id, r.how, r.st, r.pg, r.dk === "v" ? "found in page text" : r.dk === "i" ? "image page - not text-checked" : "", r.at ? "yes" : "", r.fl.map(([fi, n], j) => `${csvFileName(fi)} x${n} (${r.fc[j] === "v" ? "found" : r.fc[j] === "n" ? "not in project copy" : "not re-checked"})`).join("; "), r.note].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n")
+      + "\n\nv" + COVER_VER + " · " + new Date().toISOString().slice(0, 10);
+    const name = `pharm-master-coverage-v${COVER_VER}.csv`, m = $("#covmsg", el);
+    try { const dl = window.claude && window.claude.use ? await window.claude.use("downloads") : null; if (dl) { await dl.save({ filename: name, data, mimeType: "text/csv" }); m.textContent = "Coverage report sent to your device."; return; } } catch (e) { if (e && e.code === "declined") { m.textContent = "Export canceled."; return; } }
+    try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data], { type: "text/csv" })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); m.textContent = "Coverage report downloaded."; } catch (e) { m.textContent = "Export isn't available in this view."; }
+  };
+}
+
+/* ================= LAB VALUES MASTER LAB — reference data (2.4) =================
+   Every card says what KIND of number it shows:
+     T = common adult teaching range (lab-specific ranges win) · L = assay/lab-specific (no single universal number)
+     D = therapeutic drug target (indication- and protocol-specific) · G = patient-specific treatment goal
+   src rows: [source key, location, what that source says]. "REF" rows are current standard references, not course text.
+   Educational simulation content — not a bedside order set. Use the reporting lab's range, the order and facility policy. */
+const LAB_SRC = {
+  REN: "RENAL_AND_URINARY_SYSTEM_FINAL_MASTER.pdf",
+  DECK: "PHARM HESI REVIEW (slides PDF)",
+  CV: "Cardiovascular_System_Part_2_COMPLETE_Linear.pdf",
+  MS: "Med_Surg_All_Sources_Linear_Master_2026.pdf",
+  BL: "Blood_and_Lymph_Complete_Linear_Source_Packet.pdf",
+  PAIN: "Pain_Management_and_Urinary_System_Combined.pdf",
+  PSY: "Psychiatric_Nursing_Complete_Linear_Study_Packet.pdf",
+  NEU: "Neuro_Complete_Original_Sources_Word_for_Word.docx",
+  MAT: "Maternal_Health_Linear_Chapter_Sources_Updated.pdf",
+  PEDS: "PEDS_Complete_Linear_Word_Sources_2026.pdf",
+  MSK: "Musculoskeletal_Complete_Project_Combined (2).pdf",
+  REP: "Reproductive_Health_Combined_Chapters.pdf",
+  INT: "Integumentary_Complete_Linear_Combined.pdf",
+  FUND: "Fundamentals HESI review 3.pdf",
+  REF: "Current standard reference (not course text) — verify with your lab and drug guide"
+};
+const LAB_CATS = [
+  ["cbc", "CBC", "#c2410c", "blood"], ["lytes", "Electrolytes", "#0e7490", "lyte"], ["renal", "Kidney function", "#4338ca", "kidney"],
+  ["liver", "Liver function", "#a16207", "liver"], ["coag", "Coagulation", "#be123c", "drop"], ["endo", "Glucose & endocrine", "#15803d", "endo"],
+  ["abg", "Arterial blood gases", "#0369a1", "lung"], ["cardiac", "Cardiac & high-yield", "#9d174d", "heart"], ["tdm", "Drug levels (TDM)", "#6d28d9", "pill"]
+];
+const LAB_KIND = { T: "Common adult teaching range", L: "Assay- and lab-specific", D: "Therapeutic drug target", G: "Patient-specific goal" };
+const LABS = [];
+const L = o => { LABS.push(Object.assign({ lo: null, hi: null, drugsUp: [], drugsDown: [], low: [], lowS: [], high: [], highS: [], nurse: [], src: [], top: false }, o)); };
+
+/* ───────── CBC ───────── */
+L({ id: "wbc", cat: "cbc", n: "White blood cells", ab: "WBC", u: "cells/mm³", lo: 5000, hi: 10000, rng: "5,000–10,000/mm³", kind: "T", top: true,
+  what: "Infection-fighting cells made in the bone marrow.",
+  low: ["Chemotherapy and other bone-marrow suppression", "Clozapine, carbamazepine, methimazole/PTU (agranulocytosis)", "Aplastic anemia, severe infection, autoimmune disease"],
+  lowS: ["Infection with few classic signs (fever may be the only sign)", "Sore throat, mouth sores, chills"],
+  high: ["Bacterial infection, inflammation, stress, tissue injury", "Corticosteroids (prednisone) raise WBC", "Leukemia (very high or abnormal cells)"],
+  highS: ["Fever, localized redness/warmth, purulent drainage — depends on the cause"],
+  drugsDown: ["clozapine", "carbamazepine", "methimazole", "ptu", "methotrexate", "vincristine", "mercaptopurine"], drugsUp: ["prednisone", "filgrastim"],
+  nurse: ["Low WBC: neutropenic precautions per order, strict hand hygiene, report fever right away", "High WBC: look for the source — assess temperature, wounds, lungs, urine", "Always look at the ANC, not the total WBC alone"],
+  scen: "A client on clozapine has a sore throat and temperature 38.4 °C (101.1 °F).", scenA: "Hold the next dose and report now — check ANC/CBC; a sore throat plus fever can be agranulocytosis.",
+  mem: "WBC = 'White Battle Cells' — low means no army, so infection hides.",
+  src: [["MS", "Hematology slides — leukocytes", "5,000–10,000 cells/mm³"], ["BL", "Leukemia section, p. 39–46", "Leukopenia: WBC < 5,000 cells/mm³; infections can be fatal"], ["REF", "Many labs", "~4,500–11,000/mm³"]],
+  diff: "Course: 5,000–10,000/mm³. Many labs report ~4,500–11,000/mm³ — use the range printed on the report." });
+L({ id: "anc", cat: "cbc", n: "Absolute neutrophil count", ab: "ANC", u: "cells/mm³", lo: 1500, hi: 8000, rng: "Neutropenia < 1,500/mm³ · severe < 500/mm³", kind: "T", top: true,
+  what: "The number of neutrophils — the first-responder WBCs. ANC = WBC × (% segs + % bands).",
+  low: ["Chemotherapy (nadir is often ~7–14 days after a dose)", "Clozapine (ANC monitored on a set schedule)", "Methimazole/PTU, carbamazepine, viral infections"],
+  lowS: ["Fever may be the ONLY sign of infection", "No pus formation, minimal inflammation"],
+  high: ["Bacterial infection, steroids, stress, filgrastim effect"], highS: ["Signs of the underlying infection"],
+  drugsDown: ["clozapine", "methotrexate", "vincristine", "mercaptopurine", "methimazole", "ptu", "carbamazepine"], drugsUp: ["filgrastim", "prednisone"],
+  nurse: ["ANC < 1,000–1,500: neutropenic precautions per policy (no fresh flowers, avoid crowds, hand hygiene)", "Any fever in a neutropenic client is an emergency — report immediately", "Filgrastim raises neutrophils; expect bone pain"],
+  scen: "Day 10 after chemotherapy: WBC 1,800/mm³, neutrophils 20%, bands 5%.", scenA: "ANC = 1,800 × 0.25 = 450 — severe neutropenia. Protective precautions; report any temperature rise at once.",
+  mem: "'ANC under 500 — guard like gold.'",
+  src: [["BL", "Agranulocytosis, p. 36", "Normal ANC 3,000–7,000 cells/mm³; agranulocytosis can reach 100 cells/mm³; neutrophils 60–70% of WBC"], ["PSY", "Atypical antipsychotics — clozapine", "ANC monitoring"], ["REF", "Current hematology references", "Neutropenia < 1,500; severe < 500 cells/mm³"]],
+  diff: "Course packet lists a normal ANC of 3,000–7,000/mm³. Current references define neutropenia as < 1,500/mm³ — so an ANC of 2,000 is below the course 'normal' but is not neutropenia by the usual definition." });
+L({ id: "lymph", cat: "cbc", n: "Lymphocytes", ab: "Lymphs", u: "% of WBC", lo: 20, hi: 40, rng: "~20–40% of WBC", kind: "T",
+  what: "B and T cells — antibodies and viral defense.",
+  low: ["Corticosteroids, chemotherapy, HIV, severe stress"], lowS: ["Opportunistic and viral infections"],
+  high: ["Viral infections (mono), chronic lymphocytic leukemia"], highS: ["Lymph node enlargement, fatigue"],
+  drugsDown: ["prednisone", "methotrexate"],
+  nurse: ["Interpret with the full differential and the clinical picture"],
+  scen: "A client on long-term prednisone has low lymphocytes and a new cough.", scenA: "Steroid immunosuppression raises infection risk — report the cough and fever, monitor respiratory status.",
+  mem: "Lymphs = 'viral police'.", src: [["REF", "Standard CBC differential", "~20–40%"]] });
+L({ id: "eos", cat: "cbc", n: "Eosinophils", ab: "Eos", u: "% of WBC", lo: 1, hi: 4, rng: "~1–4% of WBC", kind: "T",
+  what: "WBCs involved in allergy and parasite defense.",
+  low: ["Corticosteroids, acute stress"], lowS: [],
+  high: ["Allergic reactions, asthma, drug reactions, parasites"], highS: ["Rash, wheezing, itching"],
+  nurse: ["A rising eosinophil count with a new rash can signal a drug reaction — report it"],
+  scen: "New rash and eosinophilia 10 days after starting a new antiseizure drug.", scenA: "Possible serious drug reaction — hold per order, report promptly, assess skin and mucosa.",
+  mem: "Eos = 'E for allErgy'.", src: [["INT", "Contact dermatitis — diagnostic tests", "Elevated IgE and eosinophilia"], ["REF", "Standard differential", "~1–4%"]] });
+L({ id: "rbc", cat: "cbc", n: "Red blood cells", ab: "RBC", u: "million/mm³", lo: 4.2, hi: 6.1, rng: "M ~4.7–6.1 · F ~4.2–5.4 million/mm³", kind: "T",
+  what: "Oxygen-carrying cells; live about 120 days.",
+  low: ["Bleeding, hemolysis, bone-marrow suppression", "Iron, B12 or folate deficiency", "CKD (low erythropoietin)"], lowS: ["Fatigue, pallor, dyspnea on exertion, tachycardia"],
+  high: ["Dehydration (hemoconcentration), polycythemia, chronic hypoxia, smoking", "Epoetin alfa (over-response)"], highS: ["Headache, dizziness, clot risk"],
+  drugsUp: ["epoetin"], drugsDown: ["methotrexate", "vincristine"],
+  nurse: ["Read with Hgb and Hct", "Assess for bleeding and orthostatic changes"],
+  scen: "A client with CKD on epoetin alfa has a rising Hgb and new headache with BP 168/96.", scenA: "Report — epoetin over-response raises BP and clot risk; dose is adjusted by the prescriber.",
+  mem: "RBC = 'Really Big Carriers' of O₂.", src: [["MS", "Hematology slides — erythrocytes", "RBC function; iron/B12/folate needed"], ["REF", "Standard CBC", "M 4.7–6.1, F 4.2–5.4 million/mm³"]] });
+L({ id: "hgb", cat: "cbc", n: "Hemoglobin", ab: "Hgb", u: "g/dL", lo: 12, hi: 18, rng: "F 12–16 · M 13–18 g/dL (course)", kind: "T", top: true,
+  what: "The oxygen-carrying protein inside red cells.",
+  low: ["Bleeding (GI, surgical, menstrual), hemolysis", "Anticoagulant-related bleeding (heparin, warfarin, DOACs)", "Iron/B12/folate deficiency, CKD, bone-marrow suppression"],
+  lowS: ["Fatigue, pallor, tachycardia, dyspnea, dizziness", "Black tarry stools if GI bleed"],
+  high: ["Dehydration, polycythemia, chronic hypoxia (COPD), high altitude, epoetin"], highS: ["Headache, clot risk, ruddy skin"],
+  drugsDown: ["heparin", "enoxaparin", "warfarin", "apixaban", "dabigatran", "aspirin", "ibuprofen", "methotrexate"], drugsUp: ["epoetin", "ferrous"],
+  nurse: ["A falling Hgb on an anticoagulant = look for bleeding (stool, urine, gums, IV sites, BP/HR)", "Transfusion: verify per policy, monitor for reactions", "Iron: dark stools are expected; give with vitamin C, separate from antacids"],
+  scen: "Post-op day 2 on enoxaparin: Hgb 7.6 g/dL (8.9 yesterday), HR 112, dizzy when standing.", scenA: "Possible bleeding — keep client safe in bed, check vitals and wound/stool, report now; hold the next anticoagulant dose per order.",
+  mem: "Hgb is the 'O₂ taxi' — fewer taxis, faster heart.",
+  src: [["MS", "Hematology slides — erythrocytes", "Female 12–16 g/dL; male 13–18 g/dL"], ["BL", "Hypovolemic anemia, p. 22–25", "Transfuse PRBCs when Hgb < 7 g/dL (acute/ICU) or < 8 g/dL (symptomatic, cardiac, peri-op ortho/cardiac); 1 unit raises Hgb ~1 g/dL / Hct ~3%"], ["REF", "Many labs", "F ~12–15.5, M ~13.5–17.5 g/dL"]],
+  diff: "Exact cutoffs differ slightly between labs and by age, sex and pregnancy. Transfusion thresholds in the course packet are clinical guidelines, not lab ranges.", crit: "A sudden drop matters even when the number is still 'near normal'." });
+L({ id: "hct", cat: "cbc", n: "Hematocrit", ab: "Hct", u: "%", lo: 37, hi: 52, rng: "F ~37–47% · M ~42–52%", kind: "T",
+  what: "Percent of blood volume made of red cells — roughly 3 × Hgb.",
+  low: ["Same causes as low Hgb; overhydration dilutes it"], lowS: ["Same as anemia"],
+  high: ["Dehydration (falsely high), burns in the first 24–48 h, polycythemia"], highS: ["Thick blood, clot risk"],
+  nurse: ["Hct rises with fluid loss and falls with fluid overload — check volume status", "Burn shock: RBCs stay in vessels while plasma leaks — Hct looks high"],
+  scen: "Burn client 6 hours after injury: Hct 56%.", scenA: "Expected hemoconcentration from fluid shift — supports aggressive fluid resuscitation per order; monitor urine output.",
+  mem: "'Hct ≈ 3 × Hgb.'", src: [["INT", "Burns — fluid loss and burn shock", "RBCs remain in vessels → falsely elevated hematocrit"], ["REF", "Standard CBC", "F 37–47%, M 42–52%"]] });
+L({ id: "plt", cat: "cbc", n: "Platelets", ab: "PLT", u: "/mm³", lo: 150000, hi: 400000, rng: "150,000–400,000/mm³", kind: "T", top: true,
+  what: "Cell fragments that form the first plug when a vessel bleeds.",
+  low: ["Heparin-induced thrombocytopenia (HIT) — usually 5–10 days after starting heparin", "Chemotherapy, valproate, bone-marrow disease, DIC, ITP", "Aspirin and NSAIDs don't lower the count but stop platelets from working"],
+  lowS: ["Petechiae, bruising, bleeding gums, nosebleeds", "< 50,000: bleeding with minor injury · < 20,000: significant bleeding · < 5,000: spontaneous CNS/GI hemorrhage"],
+  high: ["Inflammation, iron deficiency, after splenectomy, myeloproliferative disease"], highS: ["Clot risk"],
+  drugsDown: ["heparin", "enoxaparin", "valproate", "methotrexate", "vincristine", "mercaptopurine", "carbamazepine"],
+  nurse: ["Bleeding precautions: soft toothbrush, electric razor, no IM injections or rectal temps, pressure on puncture sites", "Platelets fall > 50% on heparin, or a new clot: suspect HIT — stop heparin per order and report", "Avoid aspirin and NSAIDs when the count is low"],
+  scen: "Day 7 of heparin: platelets 72,000/mm³ (baseline 240,000) and a new swollen, painful calf.", scenA: "Suspect HIT (platelet drop > 50% + new clot) — report immediately; heparin is stopped and a non-heparin anticoagulant is chosen by the prescriber.",
+  mem: "Platelets: '150 to 400 — under 50, bleeding's at the door.'",
+  src: [["BL", "Thrombocytopenia, p. 46–52", "< 150,000 thrombocytopenia; < 50,000 petechiae/purpura; < 20,000 significant bleeding; < 5,000 spontaneous CNS or GI hemorrhage"], ["NEU", "Antiepileptics — valproate", "Platelet count before and during therapy"], ["REF", "HIT", "Platelet fall > 50% typically 5–10 days after heparin exposure"]] });
+L({ id: "mcv", cat: "cbc", n: "MCV (with MCH, MCHC)", ab: "MCV", u: "fL", lo: 80, hi: 100, rng: "MCV ~80–100 fL", kind: "T",
+  what: "Average red-cell size. MCH/MCHC describe how much hemoglobin each cell carries (color).",
+  low: ["Iron deficiency (small, pale cells — microcytic, hypochromic)", "Thalassemia"], lowS: ["Pica, spoon nails, glossitis, fatigue"],
+  high: ["B12 or folate deficiency (megaloblastic — large cells)", "Methotrexate, alcohol use, liver disease"], highS: ["B12 deficiency adds neuro signs: numbness, tingling, balance loss, confusion"],
+  drugsUp: ["methotrexate"], drugsDown: [],
+  nurse: ["Pernicious anemia needs lifelong IM B12", "Iron: Z-track for iron dextran; oral iron turns stool dark"],
+  scen: "A vegan client has MCV 112 fL, tingling feet and a smooth red tongue.", scenA: "Large cells + neuro signs point to B12 deficiency — report; B12 replacement is ordered by the provider.",
+  mem: "'Iron = Itty bitty cells; B12 = Big cells.'",
+  src: [["BL", "Iron deficiency anemia, p. 8; Megaloblastic anemia, p. 16–21", "Iron deficiency: MCV low; megaloblastic: MCV > 100 fL"], ["REF", "Standard indices", "MCV 80–100 fL"]] });
+
+/* ───────── ELECTROLYTES ───────── */
+L({ id: "k", cat: "lytes", n: "Potassium", ab: "K⁺", u: "mEq/L", lo: 3.5, hi: 5.0, rng: "3.5–5.0 mEq/L", kind: "T", top: true,
+  what: "The main electrolyte inside cells; it sets the heart's and muscles' electrical resting state.",
+  why: "K⁺ controls how cells reset after each beat. Too little → cells are irritable (ectopy, U waves). Too much → cells can't reset (peaked T waves, bradycardia, arrest).",
+  low: ["Loop and thiazide diuretics (furosemide, HCTZ)", "Vomiting, diarrhea, NG suction", "Insulin and albuterol shift K⁺ into cells", "Corticosteroids, amphotericin B", "Low magnesium makes K⁺ hard to correct"],
+  lowS: ["Muscle weakness, cramps, leg cramps, fatigue", "Decreased bowel sounds / constipation", "Flat T waves, prominent U waves, PVCs, dysrhythmias", "Raises digoxin toxicity risk"],
+  high: ["ACE inhibitors, ARBs, spironolactone (less aldosterone)", "Potassium supplements, salt substitutes (KCl)", "Kidney failure, acidosis, tissue breakdown (burns, crush)", "Trimethoprim (SMX-TMP), NSAIDs", "Hemolyzed sample can falsely raise K⁺"],
+  highS: ["Muscle weakness, paresthesias", "Peaked T waves, wide QRS, bradycardia, heart block, VF", "The ECG can look normal even when K⁺ is dangerously high"],
+  drugsDown: ["furosemide", "hctz", "prednisone", "regular", "albuterol", "amphob", "sps"], drugsUp: ["spironolactone", "lisinopril", "enalapril", "losartan", "kcl", "smxtmp", "ibuprofen"],
+  nurse: ["Before a diuretic or digoxin: check the latest K⁺ — hold and report if low per order", "Never give IV potassium by IV push or IM; dilute and use a pump per policy", "Oral KCl with food and a full glass of water; don't crush extended-release tablets", "High K⁺ with ECG changes: continuous monitoring, report immediately; insulin + glucose, calcium gluconate or a binder may be ordered", "Suspect hemolysis? A prompt repeat draw may be ordered — but treat the patient if symptomatic"],
+  scen: "A client on furosemide and digoxin reports nausea and 'seeing yellow'. K⁺ 3.0 mEq/L, apical pulse 52.", scenA: "Low K⁺ increases digoxin toxicity. Hold digoxin and furosemide, report the K⁺, pulse and symptoms now; a digoxin level is likely.",
+  mem: "'Low K: Lazy muscles, U waves rise. High K: Tall T waves, the heart may stall.'",
+  src: [["REN", "Lab interpretation table, pp. 7–8", "3.5–5.0 mEq/L; hemolysis can falsely elevate; K⁺ ≥ 6.5 or new ECG changes require emergency escalation; a normal ECG can't exclude danger"], ["DECK", "p. 8 — ACE inhibitors", "Risk of hyperkalemia > 5.0 mEq/L"], ["CV", "Potassium-sparing diuretics / eplerenone", "Hyperkalemia > 5.5 mEq/L in susceptible clients; eplerenone contraindicated if K⁺ > 5.5"]],
+  crit: "Critical-value cutoffs are set by each facility. Report any value outside the range printed on the report, any rapid change, and any symptom or ECG change." });
+L({ id: "na", cat: "lytes", n: "Sodium", ab: "Na⁺", u: "mEq/L", lo: 135, hi: 145, rng: "135–145 mEq/L", kind: "T", top: true,
+  what: "The main electrolyte outside cells; it reflects water balance. 'Where sodium goes, water goes.'",
+  why: "Low Na⁺ (too much water) → water moves into brain cells → swelling, confusion, seizures. High Na⁺ (too little water) → cells shrink → thirst, agitation, seizures.",
+  low: ["Thiazide and loop diuretics", "SIADH — SSRIs (fluoxetine, sertraline), carbamazepine", "Too much free water, vomiting/diarrhea replaced with water", "Heart failure, cirrhosis (dilutional)"],
+  lowS: ["Headache, nausea, confusion, lethargy", "Muscle cramps, seizures, coma when severe or rapid"],
+  high: ["Dehydration, poor water intake (older adults)", "Diabetes insipidus — including lithium-induced", "Excess IV sodium (hypertonic saline, sodium bicarbonate)"],
+  highS: ["Thirst, dry sticky mucous membranes", "Agitation, confusion, muscle twitching, seizures"],
+  drugsDown: ["hctz", "furosemide", "fluoxetine", "sertraline", "carbamazepine", "venlafaxine"], drugsUp: ["lithium"],
+  nurse: ["Low Na⁺ on lithium raises the lithium level — report", "Seizure precautions when severely low; neuro checks", "Correction must be gradual (too fast → osmotic demyelination) — follow orders exactly", "Daily weights and I&O"],
+  scen: "An older adult started sertraline 2 weeks ago and is newly confused. Na⁺ 126 mEq/L.", scenA: "Possible SSRI-related SIADH. Safety and seizure precautions, neuro checks, report now; fluid restriction may be ordered.",
+  mem: "'Where sodium goes, water goes.'",
+  src: [["REN", "Lab interpretation table, pp. 7–8", "135–145 mEq/L; reflects water balance"], ["CV", "Diuretics — electrolyte imbalance", "Hyponatremia < 135, hypernatremia > 145 mEq/L; Na⁺ < 130 in HF linked to reduced survival"], ["PSY", "Lithium", "Low sodium raises lithium levels"]] });
+L({ id: "ca", cat: "lytes", n: "Calcium (total)", ab: "Ca²⁺", u: "mg/dL", lo: 8.5, hi: 10.5, rng: "~8.5–10.5 mg/dL", kind: "T", top: true,
+  what: "Needed for bone, nerve signals, muscle contraction (including the heart) and clotting.",
+  why: "Low Ca²⁺ makes nerves over-excitable (tetany, spasm). High Ca²⁺ dulls nerves and muscles (weakness, constipation, confusion).",
+  low: ["After thyroid or parathyroid surgery (parathyroid injury)", "Loop diuretics, magnesium sulfate used beyond 5–7 days", "Low albumin lowers TOTAL calcium (ionized may be normal)", "Kidney failure, vitamin D deficiency, pancreatitis, massive transfusion"],
+  lowS: ["Numbness/tingling around the mouth and fingers", "Positive Chvostek and Trousseau signs, muscle cramps, tetany", "Laryngospasm, seizures, prolonged QT"],
+  high: ["Thiazide diuretics (reduce calcium excretion)", "Lithium, excess calcium/vitamin D supplements or antacids", "Cancer with bone involvement, hyperparathyroidism, immobility"],
+  highS: ["Weakness, fatigue, constipation, nausea", "Confusion, kidney stones, polyuria", "Shortened QT; raises digoxin toxicity risk"],
+  drugsDown: ["furosemide", "magsulfate", "alendronate"], drugsUp: ["hctz", "lithium", "antacid"],
+  nurse: ["After thyroidectomy: ask about tingling, check Chvostek/Trousseau, keep IV calcium gluconate available per order", "Low albumin? Ionized calcium tells you the true active level", "High calcium: fluids and mobility per order; strain urine if stones suspected"],
+  scen: "12 hours after a thyroidectomy the client says her lips and fingers are tingling.", scenA: "Suspect hypocalcemia from parathyroid injury — check Chvostek/Trousseau and airway, report now; IV calcium gluconate may be ordered.",
+  mem: "'Low calcium CATS: Convulsions, Arrhythmias, Tetany, Spasms.'",
+  src: [["REN", "Lab interpretation table, pp. 7–8", "Total about 8.5–10.5 mg/dL; albumin affects total calcium; ionized calcium may be needed"], ["MSK", "Diagnostic tests table", "Calcium 9.0–10.5 mg/dL"], ["MAT", "Magnesium sulfate", "Not recommended beyond 5–7 days for preterm labor — can cause low calcium"]],
+  diff: "Renal master: 8.5–10.5 mg/dL. MSK table: 9.0–10.5 mg/dL. A total calcium of 8.7 is normal by one and low by the other — use the reporting lab's range, and check albumin/ionized calcium." });
+L({ id: "ica", cat: "lytes", n: "Ionized calcium", ab: "iCa", u: "mg/dL", lo: 4.5, hi: 5.6, rng: "~4.5–5.6 mg/dL", kind: "L",
+  what: "The free, active calcium — not affected by albumin.",
+  low: ["Massive transfusion (citrate binds calcium), alkalosis, hypoparathyroidism"], lowS: ["Tetany, paresthesias, dysrhythmias"],
+  high: ["Hyperparathyroidism, malignancy"], highS: ["Same as high total calcium"],
+  nurse: ["Ordered when albumin is low or the client is critically ill — trust iCa over total calcium then"],
+  scen: "Albumin 2.2 g/dL, total Ca 7.9 mg/dL, no symptoms.", scenA: "Total calcium is low partly because albumin is low — an ionized calcium clarifies the true level.",
+  mem: "'Ionized = Is it really low?'",
+  src: [["MSK", "F&E lecture (calcium, p. 498 of the course text)", "Calcium 4.5–5.6 (this matches ionized-calcium units)"], ["REN", "Lab table, pp. 7–8", "Ionized calcium may be needed to clarify physiologic calcium"]],
+  diff: "The 4.5–5.6 figure from the MSK lecture fits ionized calcium. Don't compare it with a total calcium (8.5–10.5)." });
+L({ id: "mg", cat: "lytes", n: "Magnesium", ab: "Mg²⁺", u: "mg/dL", lo: 1.7, hi: 2.4, rng: "~1.7–2.4 mg/dL (renal master)", kind: "T", top: true,
+  what: "Calms nerves and muscles; needed for potassium and calcium balance and a steady heart rhythm.",
+  why: "Low Mg²⁺ → over-excitable nerves and heart (tremor, torsades) and the kidney keeps wasting K⁺. High Mg²⁺ → depressed nerves (reflexes vanish, breathing slows).",
+  low: ["Alcohol use disorder, malnutrition, diarrhea", "Loop/thiazide diuretics, long-term PPIs (omeprazole, pantoprazole), amphotericin B", "Refeeding"],
+  lowS: ["Tremor, hyperreflexia, Chvostek/Trousseau", "Torsades de pointes, seizures", "Hypokalemia that won't correct"],
+  high: ["Kidney failure", "Magnesium sulfate infusion (preeclampsia, preterm labor)", "Magnesium antacids/laxatives in renal impairment"],
+  highS: ["Loss of deep tendon reflexes (often the first sign)", "Hypotension, flushing, bradycardia", "Respiratory depression → arrest"],
+  drugsDown: ["furosemide", "hctz", "omeprazole", "pantoprazole", "amphob"], drugsUp: ["magsulfate", "antacid"],
+  nurse: ["On magnesium sulfate: DTRs, respirations, urine output and LOC on a set schedule; calcium gluconate at the bedside", "Low Mg²⁺: replace Mg before expecting K⁺ to rise", "Digoxin toxicity risk rises with low Mg²⁺"],
+  scen: "A client on IV magnesium sulfate: RR 10/min, patellar reflexes absent, urine 20 mL/h.", scenA: "Signs of magnesium toxicity. Stop the infusion per protocol, call for help, support breathing, have calcium gluconate ready.",
+  mem: "'Mag is a sedative — high Mag puts reflexes and breathing to sleep.'",
+  src: [["REN", "Lab table, pp. 7–8", "Mg roughly 1.7–2.4 mg/dL; low Mg can hinder potassium repletion"], ["MSK", "F&E lecture (magnesium, p. 500 of the course text)", "1.5–2.5"], ["MAT", "Magnesium sulfate nursing implications", "Baseline serum magnesium; calcium gluconate 10% IV for toxicity"]],
+  diff: "Renal master 1.7–2.4 mg/dL; MSK lecture 1.5–2.5. Some books use 1.3–2.1 mEq/L — different units. Check the units on the report." });
+L({ id: "phos", cat: "lytes", n: "Phosphorus (phosphate)", ab: "PO₄", u: "mg/dL", lo: 2.5, hi: 4.5, rng: "~2.5–4.5 mg/dL", kind: "T",
+  what: "Bone and energy (ATP) mineral; moves opposite to calcium.",
+  low: ["Refeeding syndrome, alcohol use, DKA treatment", "Phosphate-binding antacids"], lowS: ["Weakness, respiratory muscle weakness, confusion"],
+  high: ["Chronic kidney disease", "Tumor lysis, excess phosphate laxatives/enemas"], highS: ["Usually few symptoms; low calcium signs; itching in CKD"],
+  drugsDown: ["antacid"],
+  nurse: ["CKD: phosphate binders are taken WITH meals", "High phosphate pulls calcium down — watch for low-calcium signs"],
+  scen: "A client with CKD asks when to take calcium carbonate prescribed as a phosphate binder.", scenA: "With meals — it binds dietary phosphate in the gut.",
+  mem: "'Phos and Ca on a seesaw.'", src: [["REN", "Lab table, pp. 7–8", "Phosphate about 2.5–4.5 mg/dL; in advanced CKD phosphate can rise"]] });
+L({ id: "cl", cat: "lytes", n: "Chloride", ab: "Cl⁻", u: "mEq/L", lo: 98, hi: 106, rng: "~98–106 mEq/L", kind: "T",
+  what: "Travels with sodium; helps balance acids and bases.",
+  low: ["Vomiting, NG suction, loop diuretics (with metabolic alkalosis)"], lowS: ["Signs of the alkalosis or volume loss"],
+  high: ["Large volumes of normal saline, diarrhea (non-gap metabolic acidosis)"], highS: ["Signs of acidosis"],
+  drugsDown: ["furosemide"], nurse: ["Interpret with sodium and bicarbonate (CO₂)"],
+  scen: "NG tube to suction for 3 days: Cl⁻ 90, CO₂ 33.", scenA: "Loss of stomach acid → metabolic alkalosis with low chloride; report, expect fluid/electrolyte replacement orders.",
+  mem: "'Chloride follows sodium.'", src: [["REN", "Lab table, pp. 7–8", "Cl about 98–106 mEq/L"]] });
+L({ id: "co2", cat: "lytes", n: "Bicarbonate / total CO₂", ab: "CO₂", u: "mEq/L", lo: 22, hi: 29, rng: "~22–29 mEq/L (chemistry panel)", kind: "T",
+  what: "On a chemistry panel, total CO₂ mostly reflects bicarbonate — the body's main base.",
+  low: ["Metabolic acidosis: DKA, diarrhea, kidney failure, lactic acidosis, salicylate toxicity", "Acetazolamide"], lowS: ["Kussmaul (deep, rapid) breathing, lethargy"],
+  high: ["Metabolic alkalosis: vomiting, NG suction, loop/thiazide diuretics, excess antacids/bicarbonate"], highS: ["Slow shallow breathing, tingling, muscle cramps"],
+  drugsDown: ["metformin", "aspirin"], drugsUp: ["furosemide", "hctz", "antacid"],
+  nurse: ["Read with the ABG and anion gap; report trends"],
+  scen: "A client with type 1 diabetes: glucose 520, CO₂ 12, deep rapid breathing.", scenA: "Metabolic acidosis from DKA — this is an emergency; report and prepare for IV fluids, insulin and K⁺ monitoring.",
+  mem: "'CO₂ on a chem panel = base (HCO₃).'", src: [["REN", "Lab table, pp. 7–8", "Chemistry total CO₂ about 22–29 mEq/L; usually approximates bicarbonate"]] });
+
+/* ───────── KIDNEY ───────── */
+L({ id: "bun", cat: "renal", n: "Blood urea nitrogen", ab: "BUN", u: "mg/dL", lo: 7, hi: 20, rng: "~7–20 mg/dL", kind: "T", top: true,
+  what: "Waste from protein breakdown, cleared by the kidneys. Affected by hydration, protein and bleeding — not kidney-specific.",
+  low: ["Liver failure, overhydration, low protein intake"], lowS: [],
+  high: ["Dehydration (prerenal), GI bleeding (digested blood protein)", "Kidney injury, high-protein feeds, corticosteroids, tetracyclines"], highS: ["Confusion, nausea, fatigue when very high (uremia)"],
+  drugsUp: ["prednisone", "tetracycline", "gentamicin", "vancomycin", "ibuprofen"],
+  nurse: ["Read with creatinine — a high BUN with a normal creatinine often means dehydration or bleeding", "Check I&O, weight, mucous membranes, stool for blood"],
+  scen: "BUN 38, creatinine 1.0, dry mucous membranes after 2 days of vomiting.", scenA: "Pattern suggests dehydration (prerenal) — report; expect fluids; reassess after.",
+  mem: "'BUN = Bodily Urea, Not kidney-specific.'",
+  src: [["REN", "Lab table, pp. 7–8", "Often 7–20 mg/dL; influenced by perfusion, GI bleeding, protein intake, catabolism and hydration"]] });
+L({ id: "cr", cat: "renal", n: "Creatinine", ab: "Cr", u: "mg/dL", lo: 0.6, hi: 1.3, rng: "~0.6–1.3 mg/dL", kind: "T", top: true,
+  what: "Waste from muscle; the best routine blood marker of kidney filtration. Trend matters more than one value.",
+  low: ["Low muscle mass (older adults, amputees), pregnancy"], lowS: [],
+  high: ["AKI or CKD", "Nephrotoxic drugs: gentamicin, vancomycin, NSAIDs, amphotericin B, IV contrast", "ACE inhibitors/ARBs: a small rise is expected; a large rise needs review", "Dehydration, obstruction"], highS: ["Decreased urine output, edema, fatigue"],
+  drugsUp: ["gentamicin", "vancomycin", "ibuprofen", "ketorolac", "amphob", "lisinopril", "enalapril", "losartan"],
+  nurse: ["Before a renally cleared drug, look at creatinine/eGFR and the trend", "A rise of ≥ 0.3 mg/dL in 48 h meets an AKI criterion — report", "Hold nephrotoxic drugs only per order; ask the prescriber/pharmacist about renal dosing"],
+  scen: "Day 4 of gentamicin: creatinine 1.0 → 1.6 mg/dL and urine output falling.", scenA: "Possible nephrotoxicity — report before the next dose; expect a level and dose change; monitor I&O and hearing.",
+  mem: "'Creatinine = kidney's report card; one test doesn't make the grade — watch the trend.'",
+  src: [["REN", "Lab table, pp. 7–8", "Often about 0.6–1.3 mg/dL; trend from baseline; muscle mass, meds, assay and timing influence it; may lag AKI"], ["DECK", "p. 51 — IM gentamicin", "Assess renal function (creatinine, BUN)"], ["REF", "KDIGO AKI", "Rise ≥ 0.3 mg/dL within 48 h, or ≥ 1.5 × baseline within 7 days"]] });
+L({ id: "egfr", cat: "renal", n: "Estimated GFR", ab: "eGFR", u: "mL/min/1.73 m²", lo: 90, hi: null, rng: "≥ 90 normal · < 60 for > 3 months = CKD · < 15 kidney failure", kind: "T", top: true,
+  what: "An estimate of how much blood the kidneys filter each minute, calculated from creatinine, age and sex.",
+  low: ["CKD, AKI, dehydration, nephrotoxic drugs"], lowS: ["Often silent until advanced; edema, fatigue, high K⁺ and phosphate later"],
+  high: [], highS: [],
+  drugsDown: ["gentamicin", "vancomycin", "ibuprofen", "amphob"],
+  nurse: ["Many drugs need renal-dose review: aminoglycosides, vancomycin, enoxaparin, dabigatran, apixaban, digoxin, lithium, metformin, nitrofurantoin, allopurinol, pregabalin, acyclovir, morphine/meperidine metabolites", "Metformin: contraindicated with eGFR < 30; starting not recommended at 30–45; may be held around iodinated contrast per protocol", "eGFR is unreliable when creatinine is changing quickly (AKI)"],
+  scen: "A client with eGFR 24 is newly ordered enoxaparin 1 mg/kg every 12 hours.", scenA: "Clarify with the prescriber/pharmacist — enoxaparin needs dose adjustment when CrCl < 30 mL/min.",
+  mem: "'GFR under 60 → think twice about the dose.'",
+  src: [["REN", "Lab table, pp. 7–8", "eGFR estimates filtration in relatively stable conditions; misleading with rapidly changing creatinine"], ["PAIN", "Nitrofurantoin safety alert", "Not recommended with CrCl < 60 (Beers 2015: usable if ≥ 30, avoid long-term)"], ["REF", "KDIGO CKD; metformin labeling", "Stages by GFR; metformin contraindicated < 30"]] });
+L({ id: "bunratio", cat: "renal", n: "BUN-to-creatinine ratio", ab: "BUN:Cr", u: "ratio", lo: 10, hi: 20, rng: "~10:1–20:1", kind: "T",
+  what: "Compares BUN with creatinine to suggest WHERE a problem may be.",
+  low: ["Liver disease, low protein intake, overhydration"], lowS: [],
+  high: ["> 20:1 suggests prerenal causes (dehydration, low perfusion), GI bleeding, high protein intake or steroids"], highS: [],
+  nurse: ["Limitation: a ratio is a hint, not a diagnosis — muscle mass, protein intake, bleeding and drugs change it", "Always pair it with volume assessment and trends"],
+  scen: "BUN 44, creatinine 1.1 (ratio 40:1), black stools.", scenA: "High ratio + melena suggests upper GI bleeding — check vitals and Hgb, report now.",
+  mem: "'High ratio — think dry or bleeding before kidney.'", src: [["REN", "Lab table, pp. 7–8", "BUN reflects perfusion, GI bleeding, protein intake — evaluate with the clinical picture"], ["REF", "Standard interpretation", "~10–20:1"]] });
+L({ id: "usg", cat: "renal", n: "Urine specific gravity", ab: "USG", u: "", lo: 1.003, hi: 1.029, rng: "1.003–1.029 (course table)", kind: "T",
+  what: "How concentrated the urine is compared with water.",
+  low: ["Overhydration, diabetes insipidus (< 1.005), diuretics", "Fixed at ~1.010 can mean the kidney can't concentrate (renal disease)"], lowS: ["Large volumes of pale urine"],
+  high: ["Dehydration (> 1.018 is an early sign per course), vomiting, diarrhea, SIADH", "Glucose, protein, IV contrast and mannitol falsely raise it"], highS: ["Dark, scant urine"],
+  drugsDown: ["furosemide", "lithium"], drugsUp: ["mannitol"],
+  nurse: ["Read with intake/output, weight and serum sodium"],
+  scen: "A client on lithium has thirst, large volumes of pale urine and USG 1.002.", scenA: "Possible lithium-induced nephrogenic diabetes insipidus — report; check sodium and lithium level.",
+  mem: "'Higher number = drier patient.'",
+  src: [["PAIN", "Table 41.1 Urinalysis", "1.003–1.029; > 1.018 early sign of dehydration; < 1.010 dilute; fixed ≅ 1.010 renal disease; < 1.005 DI or overhydration; > 1.026 decreased intake"], ["REN", "Urine specimens and findings, p. 8", "Affected by glucose, protein and contrast"]],
+  diff: "Many labs print ~1.005–1.030. The course table uses 1.003–1.029." });
+L({ id: "uacr", cat: "renal", n: "Urine albumin-to-creatinine ratio", ab: "UACR", u: "mg/g", lo: null, hi: 30, rng: "A1 < 30 · A2 30–300 · A3 > 300 mg/g", kind: "T",
+  what: "Detects early kidney damage (albumin leaking into urine), especially in diabetes and hypertension.",
+  low: [], lowS: [],
+  high: ["Diabetic or hypertensive kidney disease", "Temporary rises: fever, exercise, blood, infection"], highS: ["Foamy urine when heavy"],
+  drugsDown: ["lisinopril", "enalapril", "losartan", "empagliflozin"],
+  nurse: ["Confirm a high result on repeat testing", "ACE inhibitors/ARBs and SGLT2 inhibitors protect the kidney — reinforce adherence"],
+  scen: "A client with diabetes has UACR 85 mg/g on two tests.", scenA: "Moderately increased albuminuria (A2) — the prescriber may start/adjust an ACE inhibitor or ARB; teach BP and glucose control.",
+  mem: "'30 and 300.'", src: [["REN", "Lab table, pp. 7–8", "A1 < 30, A2 30–300, A3 > 300; confirm persistence; fever, exercise, blood or infection may affect"]] });
+L({ id: "uprot", cat: "renal", n: "Urine protein (dipstick)", ab: "U-prot", u: "", lo: null, hi: null, rng: "0 to trace", kind: "T",
+  what: "Protein normally stays in the blood; spilling into urine signals kidney (glomerular) damage.",
+  low: [], lowS: [],
+  high: ["Kidney disease, preeclampsia (toxemia of pregnancy), lupus, heart disease", "Heavy proteinuria + low albumin + edema suggests nephrotic syndrome"], highS: ["Foamy or frothy urine, edema"],
+  nurse: ["Pregnant client with new proteinuria and high BP: assess for preeclampsia signs (headache, visual changes, RUQ pain) and report"],
+  scen: "32 weeks pregnant: BP 156/102, 2+ protein, headache.", scenA: "Possible preeclampsia with severe features — report immediately.",
+  mem: "'Foamy pee → protein leak.'", src: [["PAIN", "Table 41.1 Urinalysis", "Protein 0 to trace; foamy urine; kidney disease, toxemia of pregnancy"], ["REN", "Urine findings, p. 8", "Heavy proteinuria + low serum albumin + edema suggests nephrotic process"]] });
+L({ id: "uo", cat: "renal", n: "Urine output", ab: "UO", u: "mL/kg/h", lo: 0.5, hi: null, rng: "Adult AKI criterion: < 0.5 mL/kg/h for ≥ 6 h", kind: "T", top: true,
+  what: "The most real-time bedside sign of kidney perfusion.",
+  low: ["Hypovolemia/hypoperfusion (shock, dehydration)", "Intrinsic kidney injury (nephrotoxins)", "Obstruction — check the catheter and bladder first"], lowS: ["Concentrated urine, rising BUN/creatinine"],
+  high: ["Diuretics, diabetes insipidus, hyperglycemia (osmotic diuresis), diuretic phase of burns/AKI recovery"], highS: ["Dehydration risk, electrolyte loss"],
+  drugsUp: ["furosemide", "mannitol", "hctz"],
+  nurse: ["Low output: check catheter patency/kinks, bladder scan per policy, then report with vitals", "A fixed 30 mL/h alert is a bedside convention — weight-based is more accurate (70 kg × 0.5 = 35 mL/h)", "Before nephrotoxic or renally cleared drugs, know the output trend"],
+  scen: "70-kg adult: 120 mL urine over the last 6 hours.", scenA: "120 ÷ 6 = 20 mL/h; 20 ÷ 70 = 0.29 mL/kg/h — below 0.5. Check catheter/bladder, then report.",
+  mem: "'Half a mL per kilo per hour.'",
+  src: [["REN", "Assessment, p. 7", "< 0.5 mL/kg/h for ≥ 6 h meets a published AKI criterion; a fixed 30 mL/h alert can miss changes; 70 kg × 0.5 = 35 mL/h"], ["INT", "Burns — emergent phase", "Hourly output 30–50 mL recommended"]] });
+
+/* ───────── LIVER ───────── */
+L({ id: "ast", cat: "liver", n: "AST", ab: "AST", u: "U/L", lo: 10, hi: 40, rng: "~10–40 U/L (lab-specific)", kind: "L",
+  what: "An enzyme in liver, heart and muscle; leaks into blood when cells are damaged.",
+  low: [], lowS: [],
+  high: ["Hepatotoxic drugs: acetaminophen overdose, isoniazid, rifampin, pyrazinamide, valproate, azole antifungals, methotrexate", "Alcohol, hepatitis, muscle injury, MI"], highS: ["Fatigue, nausea, dark urine, jaundice, RUQ pain"],
+  drugsUp: ["acetaminophen", "isoniazid", "rifampin", "pyrazinamide", "valproate", "itraconazole", "methotrexate", "atorvastatin"],
+  nurse: ["Teach clients on hepatotoxic drugs to report dark urine, yellow skin/eyes, anorexia", "Avoid alcohol with these drugs"],
+  scen: "Week 6 of isoniazid: anorexia, dark urine, AST 210 U/L.", scenA: "Possible drug-induced hepatitis — hold per order and report promptly.",
+  mem: "'AST is 'All Sorts of Tissue' — not liver-only.'", src: [["PAIN", "NSAID hepatotoxicity table", "Elevated bilirubin, AST, ALT, ALP; increased PT"], ["REF", "Typical adult", "~10–40 U/L"]] });
+L({ id: "alt", cat: "liver", n: "ALT", ab: "ALT", u: "U/L", lo: 7, hi: 56, rng: "~7–56 U/L (lab-specific)", kind: "L", top: true,
+  what: "The most liver-specific enzyme; rises with liver-cell injury.",
+  low: [], lowS: [],
+  high: ["Same hepatotoxic drugs as AST; acetaminophen overdose can push it into the thousands", "Statins: mild rises can occur — testing is done at baseline and when symptoms suggest injury"], highS: ["Jaundice, dark urine, clay stools, RUQ pain, anorexia"],
+  drugsUp: ["acetaminophen", "isoniazid", "rifampin", "pyrazinamide", "valproate", "itraconazole", "methotrexate", "atorvastatin"],
+  nurse: ["Acetaminophen: total from all products ≤ 4 g/day (≤ 2 g/day with chronic alcohol use per course); antidote acetylcysteine", "Report liver symptoms before the next hepatotoxic dose"],
+  scen: "A client took 'extra-strength pain pills and a cold medicine' for 3 days; now nausea and RUQ pain.", scenA: "Both may contain acetaminophen — find the total dose, report now; acetylcysteine may be ordered.",
+  mem: "'ALT = Liver's Truth-teller.'",
+  src: [["PAIN", "Acetaminophen", "Max 4 g/day adult; chronic alcohol ≤ 2 g/day; hepatotoxicity 2–4 days after overdose with rising AST/ALT and PT; antidote acetylcysteine"], ["REF", "Typical adult", "~7–56 U/L (varies widely)"]] });
+L({ id: "alp", cat: "liver", n: "Alkaline phosphatase", ab: "ALP", u: "units/L", lo: 25, hi: 142, rng: "M 35–142 · F 25–125 units/L (course)", kind: "L",
+  what: "Enzyme from bone and bile ducts.",
+  low: ["Malnutrition (uncommon finding)"], lowS: [],
+  high: ["Bile-duct obstruction, liver disease", "Bone growth (children normally higher), Paget's disease, bone metastasis (e.g., prostate cancer)", "Pregnancy (placenta)"], highS: ["Itching, jaundice (biliary); bone pain"],
+  nurse: ["Interpret with age and pregnancy — high values are normal in growing children"],
+  scen: "A 10-year-old's ALP is above the adult range.", scenA: "Expected with bone growth — compare with the pediatric range.",
+  mem: "'ALP = Always Linked to Pipes (bile) and Pillars (bone).'",
+  src: [["REP", "Other diagnostic studies (male)", "Normal ALP 35–142 units/L males, 25–125 units/L females; used in prostate cancer bone metastasis"]] });
+L({ id: "bili", cat: "liver", n: "Bilirubin (total)", ab: "Bili", u: "mg/dL", lo: 0.3, hi: 1.0, rng: "~0.3–1.0 mg/dL adult", kind: "T",
+  what: "Yellow pigment from broken-down red cells, cleared by the liver into bile.",
+  low: [], lowS: [],
+  high: ["Hemolysis, liver disease, bile obstruction", "Newborns (physiologic jaundice; newborn ranges differ)", "Rifampin, other hepatotoxic drugs"], highS: ["Jaundice (skin, sclera), dark urine, pale stools, itching"],
+  drugsUp: ["rifampin", "isoniazid"],
+  nurse: ["Rifampin turns urine/tears orange-red — that's not bilirubin; jaundice is", "Newborn: assess skin color in daylight, feeding, stools"],
+  scen: "A client on rifampin has orange urine but white sclera.", scenA: "Expected rifampin discoloration — teach it stains contact lenses; jaundice (yellow sclera) would need reporting.",
+  mem: "'Bili = yellow — look at the eyes, not just the skin.'", src: [["MAT", "Newborn values table", "Direct bilirubin 0–1 mg/dL (newborn)"], ["REF", "Adult total", "~0.3–1.0 mg/dL"]] });
+L({ id: "alb", cat: "liver", n: "Albumin", ab: "Alb", u: "g/dL", lo: 3.5, hi: 5.0, rng: "~3.5–5.0 g/dL", kind: "T", top: true,
+  what: "The main blood protein; holds fluid in vessels and carries drugs (phenytoin, warfarin) and calcium.",
+  low: ["Liver disease, malnutrition, nephrotic syndrome, burns, critical illness"], lowS: ["Edema, ascites, poor wound healing"],
+  high: ["Dehydration (hemoconcentration)"], highS: [],
+  nurse: ["Low albumin → more FREE (active) phenytoin; toxicity can happen with a 'normal' total level", "Low albumin lowers total calcium — check ionized calcium", "Encourage protein intake for healing per plan"],
+  scen: "Albumin 2.1 g/dL; phenytoin level 15 mcg/mL (within 10–20); client has nystagmus and ataxia.", scenA: "Free phenytoin may be high despite a 'normal' total — report the toxicity signs; a free level may be ordered.",
+  mem: "'Albumin = the blood's sponge and taxi.'", src: [["INT", "Burns — nutrition monitoring", "Serum albumin monitored"], ["REF", "Typical adult", "3.5–5.0 g/dL"]] });
+L({ id: "tprot", cat: "liver", n: "Total protein", ab: "TP", u: "g/dL", lo: 6.0, hi: 8.0, rng: "~6.0–8.0 g/dL", kind: "T",
+  what: "Albumin + globulins.",
+  low: ["Malnutrition, liver disease, protein loss (kidney, burns)"], lowS: ["Edema"],
+  high: ["Dehydration, multiple myeloma (high globulin)"], highS: ["Older adult with back pain and high total protein → suspect myeloma (course)"],
+  nurse: ["Interpret with albumin"],
+  scen: "An older adult has back pain and a high total serum protein.", scenA: "The course flags this combination as suspicious for multiple myeloma — report.",
+  mem: "'Protein total = albumin + globulin.'", src: [["BL", "Multiple myeloma, p. 62", "Most suspicious finding: older adult with back pain and elevated total serum protein"]] });
+
+/* ───────── COAGULATION ───────── */
+L({ id: "pt", cat: "coag", n: "Prothrombin time", ab: "PT", u: "seconds", lo: 11, hi: 13.5, rng: "~11–13.5 s (lab-specific)", kind: "L",
+  what: "How long the 'extrinsic' clotting pathway takes; reported with the INR so labs can be compared.",
+  low: [], lowS: [],
+  high: ["Warfarin, liver disease (poor clotting-factor production), vitamin K deficiency, DIC"], highS: ["Bleeding, bruising"],
+  drugsUp: ["warfarin"], drugsDown: ["vitk"],
+  nurse: ["Use the INR, not the PT seconds, to judge warfarin"],
+  scen: "A client with cirrhosis (no warfarin) has a prolonged PT/INR.", scenA: "The liver isn't making enough clotting factors — bleeding precautions; report.",
+  mem: "'WarfarIN → INR (both have 'in'); Heparin → PTT.'", src: [["CV", "Coagulation studies", "PT, INR, aPTT used to monitor anticoagulant therapy"], ["PAIN", "Hepatotoxicity", "Increased PT with liver injury"]] });
+L({ id: "inr", cat: "coag", n: "INR", ab: "INR", u: "", lo: 0.8, hi: 1.1, rng: "~0.8–1.1 without warfarin · warfarin goal usually 2–3 (2.5–3.5 mechanical valve)", kind: "G", top: true,
+  what: "A standardized PT. Without warfarin it is about 1; the warfarin goal depends on WHY it's prescribed.",
+  low: ["Missed warfarin doses, more vitamin K in the diet, enzyme inducers (rifampin, carbamazepine)"], lowS: ["Clot risk (stroke, DVT/PE)"],
+  high: ["Warfarin excess; interacting drugs (amiodarone, SMX-TMP, metronidazole, many antibiotics, azoles)", "Liver disease, poor intake, diarrhea"], highS: ["Bleeding gums, nosebleeds, hematuria, black stools, bruising, headache (intracranial bleed)"],
+  drugsUp: ["warfarin", "smxtmp", "itraconazole", "ciprofloxacin"], drugsDown: ["vitk", "rifampin", "carbamazepine"],
+  nurse: ["Check the INR and the client's TARGET before giving warfarin", "Above target, no bleeding: hold/report per order; vitamin K may be ordered", "Bleeding with a high INR: emergency — assess, report; IV vitamin K and a 4-factor PCC may be ordered for major bleeding", "Teach consistent (not zero) vitamin K intake and to report new medications"],
+  scen: "A client on warfarin for atrial fibrillation has INR 4.6, no bleeding, and started SMX-TMP 4 days ago.", scenA: "Above the 2–3 goal from an interaction. Hold the dose and report per order; assess for bleeding; the prescriber decides on vitamin K.",
+  mem: "'Warfarin wears an INR badge — 2 to 3, valves 2.5 to 3.5.'",
+  src: [["CV", "Warfarin", "Mechanical prosthetic valve target INR 2.5–3.5"], ["REF", "ACC/AHA/CHEST", "INR 2–3 for most indications (AF, VTE)"]],
+  crit: "The INR target is patient-specific. 'Normal' INR (~1) is not the goal for a client on warfarin." });
+L({ id: "aptt", cat: "coag", n: "Activated partial thromboplastin time", ab: "aPTT", u: "seconds", lo: 30, hi: 40, rng: "~30–40 s · heparin goal 1.5–2.5 × control (protocol)", kind: "G", top: true,
+  what: "How long the 'intrinsic' pathway takes. Used to adjust IV unfractionated heparin (or anti-Xa, by protocol).",
+  low: ["Subtherapeutic heparin"], lowS: ["Clot extension risk"],
+  high: ["Heparin effect (intended), heparin excess", "Hemophilia, DIC, liver disease"], highS: ["Bleeding"],
+  drugsUp: ["heparin", "dabigatran"], drugsDown: ["protamine"],
+  nurse: ["Draw ~4–6 h after starting or changing the infusion, from the arm WITHOUT the heparin line", "Adjust only per the heparin protocol/order — two-nurse checks per policy", "Above protocol range or bleeding: stop/adjust per protocol and report; protamine reverses heparin", "Also watch platelets (HIT) and Hgb"],
+  scen: "Heparin protocol goal 60–85 s. Six hours after the rate change the aPTT is 112 s; no bleeding.", scenA: "Above the protocol range — follow the protocol (usually hold, then reduce the rate), assess for bleeding and report.",
+  mem: "'Heparin → PTT: 'H' and 'P' — Heparin Partners with PTT.'",
+  src: [["CV", "Heparin", "Therapeutic when aPTT is 1.5–2.5 × control; samples 4–6 h after starting a continuous IV infusion; anti-factor Xa increasingly used"], ["MS", "Lab values / PE management", "Normal 30–40 s; aPTT 1.5–2.5 × normal on heparin; another slide says 1.5–2 ×"], ["MS", "VTE slides", "PTT maintained at 1.5–2 × normal; protamine sulfate is the antagonist"]],
+  diff: "Your course files give 1.5–2.5 × (CV, MS lab slide) and 1.5–2 × (MS VTE slide). On the job, the facility's heparin protocol sets the exact number in seconds or anti-Xa units." });
+L({ id: "antixa", cat: "coag", n: "Anti-factor Xa", ab: "Anti-Xa", u: "IU/mL", lo: null, hi: null, rng: "Protocol-specific (e.g., UFH often ~0.3–0.7 IU/mL)", kind: "D",
+  what: "Measures heparin activity directly. An alternative to aPTT for IV heparin; used for LMWH only in selected situations.",
+  low: ["Subtherapeutic heparin/LMWH"], lowS: [],
+  high: ["Heparin/LMWH accumulation — e.g., enoxaparin with poor kidney function"], highS: ["Bleeding"],
+  drugsUp: ["heparin", "enoxaparin"],
+  nurse: ["LMWH (enoxaparin): routine monitoring is usually NOT needed; anti-Xa may be ordered in kidney impairment, obesity, pregnancy or children (timed ~4 h after a dose for a peak)", "DOACs: PT/INR is not used to adjust the dose"],
+  scen: "A pregnant client on enoxaparin has an anti-Xa ordered 4 hours after the morning dose.", scenA: "Appropriate — pregnancy is a selected situation; draw at the ordered time and record the dose time.",
+  mem: "'Anti-Xa = heparin's direct meter.'", src: [["CV", "Heparin", "Blood samples for aPTT or anti-factor Xa drawn 4–6 h after starting the infusion"], ["REF", "CHEST / ASH guidance", "LMWH anti-Xa only in selected populations; DOACs not dosed by PT/INR"]] });
+L({ id: "fib", cat: "coag", n: "Fibrinogen", ab: "Fib", u: "mg/dL", lo: 200, hi: 400, rng: "~200–400 mg/dL", kind: "T",
+  what: "Clotting factor I — the raw material for the fibrin mesh.",
+  low: ["DIC (consumed), massive bleeding, severe liver disease, thrombolytics"], lowS: ["Oozing from IV sites, petechiae, hemorrhage"],
+  high: ["Inflammation, pregnancy, infection"], highS: [],
+  nurse: ["Low fibrinogen + low platelets + high D-dimer + bleeding from many sites = think DIC — report urgently"],
+  scen: "Septic client oozing from every IV site: platelets 40,000, fibrinogen 90, D-dimer high.", scenA: "Pattern fits DIC — bleeding precautions, report now; treat the cause, blood products per order.",
+  mem: "'Fibrinogen = the glue supply; DIC empties it.'", src: [["BL", "DIC, p. 58–62", "Fibrinogen deficiency, prolonged PT/aPTT, thrombocytopenia, elevated D-dimer"]] });
+L({ id: "ddimer", cat: "coag", n: "D-dimer", ab: "D-dimer", u: "assay units", lo: null, hi: null, rng: "Assay-specific cutoff (often < 0.5 mcg/mL FEU)", kind: "L",
+  what: "A breakdown product of clots — shows clotting and clot-breakdown happened somewhere.",
+  low: [], lowS: [],
+  high: ["DVT/PE, DIC", "Also surgery, pregnancy, cancer, infection, older age — it's NOT specific"], highS: ["Depends on the cause"],
+  nurse: ["A normal D-dimer helps rule out a clot when suspicion is low; a high one needs imaging — it doesn't prove a clot"],
+  scen: "Day 1 after hip surgery, D-dimer is elevated without symptoms.", scenA: "Expected after surgery and not diagnostic — keep up VTE prevention and assess calves and breathing.",
+  mem: "'D-dimer: great at saying No, poor at saying Yes.'", src: [["BL", "DIC, p. 58–62", "Elevated D-dimer — indirect measure of clotting"], ["CV", "MI lab studies", "D-dimer listed with serum enzymes"]] });
+
+/* ───────── GLUCOSE & ENDOCRINE ───────── */
+L({ id: "fglu", cat: "endo", n: "Fasting glucose", ab: "FBG", u: "mg/dL", lo: 70, hi: 99, rng: "70–99 mg/dL (course slide: 70–100; > 126 abnormal)", kind: "T", top: true,
+  what: "Blood sugar after ≥ 8 hours without calories.",
+  why: "The brain runs on glucose — low glucose causes rapid neuro and sympathetic signs. High glucose pulls water out (polyuria, dehydration) and over time damages vessels.",
+  low: ["Insulin or a sulfonylurea (glipizide) with a missed/late meal", "Alcohol, exercise, kidney impairment (insulin lasts longer)", "Beta blockers can MASK shakiness and tachycardia"],
+  lowS: ["< 70: shaky, sweaty, hungry, anxious, tachycardic", "< 54 or confused: serious — can progress to seizures/unconsciousness"],
+  high: ["Diabetes, illness/stress, missed insulin", "Corticosteroids (prednisone), thiazides, epinephrine, olanzapine/clozapine"],
+  highS: ["Polyuria, polydipsia, blurred vision, fatigue", "DKA (type 1): fruity breath, Kussmaul breathing, vomiting; HHS (type 2): very high glucose, severe dehydration"],
+  drugsDown: ["regular", "lispro", "nph", "glargine", "degludec", "glipizide", "semaglutide"], drugsUp: ["prednisone", "hctz", "epinephrine", "olanzapine", "clozapine"],
+  nurse: ["Check glucose before insulin and sulfonylureas; know the client's meal timing", "Hypoglycemia, awake and can swallow: 15 g fast carbs, recheck in 15 min, repeat until ≥ 70, then a snack/meal", "Unconscious: glucagon IM/SC or IV dextrose per order — nothing by mouth", "Steroids: expect higher glucose — monitor and report per sliding-scale orders"],
+  scen: "A client got regular insulin at 0730; breakfast tray is delayed. At 0830 she is sweaty and shaky; glucose 58 mg/dL.", scenA: "Give 15 g fast-acting carbohydrate now (she can swallow), recheck in 15 minutes, then a meal; report.",
+  mem: "'Rule of 15: 15 grams, 15 minutes, repeat.'",
+  src: [["MS", "Diabetes diagnostics slide", "Fasting blood glucose 70–100 mg/dL; > 126 abnormal"], ["PEDS", "Diabetes in children", "Random level higher than 200 mg/dL"], ["REF", "ADA Standards of Care", "Normal fasting < 100; diabetes ≥ 126 on two tests; hypoglycemia < 70 (level 1), < 54 (level 2)"]],
+  diff: "Course slide: 70–100 mg/dL. ADA: normal fasting is < 100 (so 100–125 = prediabetes). Same idea, one-number difference at the top." });
+L({ id: "rglu", cat: "endo", n: "Random / point-of-care glucose", ab: "RBG", u: "mg/dL", lo: 70, hi: 180, rng: "Hospital target often 140–180 mg/dL (order-specific)", kind: "G",
+  what: "Glucose at any time — including fingersticks before meals and insulin.",
+  low: ["Insulin peak without food, NPO, vomiting"], lowS: ["As fasting glucose"],
+  high: ["Meals, infection, steroids, missed insulin, TPN/tube feeds"], highS: ["As fasting glucose"],
+  drugsDown: ["regular", "lispro"], drugsUp: ["prednisone"],
+  nurse: ["Random ≥ 200 with symptoms supports a diabetes diagnosis", "Correctional (sliding-scale) insulin follows the written order and the client's own target", "Hold-and-clarify if NPO and a full meal-time insulin dose is due"],
+  scen: "NPO for surgery, fingerstick 132; lispro 8 units with breakfast is ordered.", scenA: "No meal is coming — hold the mealtime lispro and clarify with the provider; basal insulin plans are separate.",
+  mem: "'Mealtime insulin needs a meal.'", src: [["PEDS", "Diabetes in children", "Random level > 200 mg/dL"], ["REF", "ADA hospital care", "Most hospitalized adults: 140–180 mg/dL"]] });
+L({ id: "a1c", cat: "endo", n: "Hemoglobin A1c", ab: "A1c", u: "%", lo: 4, hi: 5.6, rng: "< 5.7% normal · 5.7–6.4% prediabetes · ≥ 6.5% diabetes · goal often < 7%", kind: "G", top: true,
+  what: "Average glucose over about 3 months (RBC lifespan). No fasting needed.",
+  low: ["Anemia from bleeding/hemolysis, recent transfusion, pregnancy (falsely low)", "Frequent hypoglycemia"], lowS: [],
+  high: ["Poorly controlled diabetes over months", "Iron deficiency can falsely raise it"], highS: ["Long-term vessel, nerve, kidney and eye damage"],
+  drugsDown: ["metformin", "glipizide", "empagliflozin", "semaglutide", "glargine"],
+  nurse: ["Use it to evaluate long-term treatment, not today's insulin dose", "Goals are individualized (looser for frail older adults)"],
+  scen: "A client's A1c fell from 9.4% to 7.1% in 3 months on metformin plus diet.", scenA: "Treatment is working — reinforce the plan; fingersticks still guide day-to-day decisions.",
+  mem: "'A1c = 'Average 3 months'.'",
+  src: [["MS", "Diabetes diagnostics", "< 5.7% WNL; another slide lists 4–6%"], ["PEDS", "Diabetes in children", "Nondiabetic 4–6.5%; ≥ 6.5% on two tests indicates diabetes"], ["CV", "Metabolic syndrome goals", "A1c < 7.0%"]],
+  diff: "Course files describe 'normal' as < 5.7%, 4–6% and 4–6.5%. Current ADA: < 5.7% normal, 5.7–6.4% prediabetes, ≥ 6.5% diabetes." });
+L({ id: "tsh", cat: "endo", n: "Thyroid-stimulating hormone", ab: "TSH", u: "mIU/L", lo: 0.4, hi: 4.0, rng: "~0.4–4.0 mIU/L (lab-specific)", kind: "L", top: true,
+  what: "The pituitary's 'make more thyroid hormone' signal. It moves OPPOSITE to thyroid hormone in primary thyroid disease.",
+  why: "Low thyroid hormone → pituitary shouts louder (high TSH). Too much hormone → pituitary goes quiet (low TSH).",
+  low: ["Hyperthyroidism", "Too much levothyroxine"], lowS: ["Tachycardia, palpitations, heat intolerance, weight loss, insomnia, nervousness, tremor"],
+  high: ["Primary hypothyroidism", "Too little levothyroxine or poor absorption (taken with calcium, iron, antacids, food)", "Amiodarone and lithium can cause hypothyroidism"], highS: ["Fatigue, weight gain, cold intolerance, constipation, bradycardia, dry skin"],
+  drugsDown: ["levothyroxine"], drugsUp: ["methimazole", "ptu", "lithium"],
+  nurse: ["TSH is usually rechecked ~6–8 weeks after a levothyroxine dose change", "Levothyroxine on an empty stomach, 30–60 min before breakfast, 4 h apart from calcium/iron/antacids", "Report chest pain, palpitations or tachycardia on levothyroxine (especially older adults)"],
+  scen: "On levothyroxine 150 mcg: HR 118, insomnia, weight loss; TSH 0.05 mIU/L.", scenA: "Signs of over-replacement. Report before the next dose; the dose is likely reduced.",
+  mem: "'TSH is the thyroid's opposite twin.'",
+  src: [["DECK", "p. 58 — levothyroxine", "Monitor TSH and T4 to adjust the dose; over-treatment: tachycardia, heat intolerance, insomnia, weight loss, nervousness; under-treatment: fatigue, weight gain, cold intolerance, bradycardia"], ["REF", "ATA guidance", "Typical ~0.4–4.0 mIU/L; recheck 6–8 weeks after dose change"]] });
+L({ id: "ft4", cat: "endo", n: "Free T4", ab: "FT4", u: "ng/dL", lo: 0.8, hi: 1.8, rng: "~0.8–1.8 ng/dL (lab-specific)", kind: "L",
+  what: "The unbound, active thyroid hormone (levothyroxine is synthetic T4).",
+  low: ["Hypothyroidism; pituitary disease (TSH may then be low too)"], lowS: ["Hypothyroid signs"],
+  high: ["Hyperthyroidism, levothyroxine excess"], highS: ["Hyperthyroid signs; thyroid storm = fever, severe tachycardia, delirium"],
+  drugsUp: ["levothyroxine"], drugsDown: ["methimazole", "ptu"],
+  nurse: ["Primary hypothyroid = high TSH + low FT4. Hyperthyroid = low TSH + high FT4.", "Estrogen raises total (not free) T4 by raising binding protein"],
+  scen: "TSH 12 mIU/L, FT4 0.5 ng/dL, fatigue and weight gain.", scenA: "Pattern of primary hypothyroidism — levothyroxine is the usual treatment.",
+  mem: "'Free T4 = the hormone that's free to work.'", src: [["DECK", "p. 58", "Monitor TSH and T4"], ["REP", "Oral contraceptive interactions", "Estrogens raise thyroid-binding globulin, lowering free T4 in clients without thyroid function"]] });
+L({ id: "t3", cat: "endo", n: "T3", ab: "T3", u: "ng/dL", lo: 80, hi: 200, rng: "Total ~80–200 ng/dL (lab-specific)", kind: "L",
+  what: "The most active thyroid hormone; mostly made from T4 in tissues.",
+  low: ["Severe illness, hypothyroidism"], lowS: [], high: ["Hyperthyroidism (sometimes only T3 is high)"], highS: ["Hyperthyroid signs"],
+  drugsDown: ["methimazole", "ptu"],
+  nurse: ["Used mainly when hyperthyroidism is suspected; not used to adjust levothyroxine"],
+  scen: "Low TSH, normal FT4, palpitations and weight loss.", scenA: "A T3 level may be ordered — some hyperthyroidism raises T3 first.",
+  mem: "'T3 is 'turbo' thyroid.'", src: [["REF", "ATA guidance", "T3 useful in suspected hyperthyroidism"]] });
+L({ id: "cort", cat: "endo", n: "Cortisol", ab: "Cortisol", u: "mcg/dL", lo: 5, hi: 23, rng: "Morning ~5–23 mcg/dL (time- and assay-dependent)", kind: "L",
+  what: "The stress hormone from the adrenal cortex; highest in the morning.",
+  low: ["Addison's disease (primary adrenal insufficiency)", "Abrupt stop of long-term corticosteroids (adrenal suppression)"], lowS: ["Fatigue, hypotension, hypoglycemia, low Na⁺ and high K⁺, hyperpigmentation (Addison's)", "Adrenal crisis: shock, vomiting, confusion"],
+  high: ["Cushing's syndrome/disease, stress", "Exogenous steroids produce Cushing-like effects (and suppress the body's own cortisol)"], highS: ["Moon face, buffalo hump, weight gain, high glucose, thin skin, infection, hypertension, low K⁺"],
+  drugsDown: ["prednisone"],
+  nurse: ["Never stop long-term steroids abruptly — taper per order", "Time of draw matters (morning)", "Stress-dose steroids may be ordered for surgery or illness in adrenal insufficiency"],
+  scen: "A client stopped prednisone 20 mg/day (taken for 6 months) last week; now dizzy, BP 84/50, glucose 61.", scenA: "Possible adrenal crisis from abrupt withdrawal — emergency; report immediately.",
+  mem: "'Addison's = Adds nothing (low cortisol); Cushing's = Cushion of cortisol.'", src: [["REF", "Endocrine Society", "Morning cortisol interpretation; adrenal insufficiency"]] });
+L({ id: "acth", cat: "endo", n: "ACTH", ab: "ACTH", u: "pg/mL", lo: 10, hi: 60, rng: "Morning ~10–60 pg/mL (lab-specific)", kind: "L",
+  what: "The pituitary signal that tells the adrenals to make cortisol.",
+  low: ["Exogenous steroids (feedback suppression), pituitary failure"], lowS: [],
+  high: ["Addison's disease (adrenals don't respond)", "Pituitary Cushing's disease"], highS: ["Hyperpigmentation in Addison's"],
+  drugsDown: ["prednisone"],
+  nurse: ["Pairs with cortisol: low cortisol + high ACTH → primary adrenal (Addison's)"],
+  scen: "Low cortisol with high ACTH.", scenA: "The adrenal glands are the problem (primary adrenal insufficiency).",
+  mem: "'ACTH shouts when the adrenals are deaf.'", src: [["REF", "Endocrine Society", "ACTH with cortisol localizes adrenal disorders"]] });
+
+/* ───────── ABG ───────── */
+L({ id: "ph", cat: "abg", n: "pH", ab: "pH", u: "", lo: 7.35, hi: 7.45, rng: "7.35–7.45", kind: "T", top: true,
+  what: "Acid–base balance of the blood. Below 7.35 = acidosis; above 7.45 = alkalosis.",
+  low: ["Respiratory acidosis (hypoventilation: opioids, benzodiazepines, COPD)", "Metabolic acidosis (DKA, diarrhea, kidney failure, lactic acidosis)"], lowS: ["Headache, confusion, lethargy; hyperkalemia often follows acidosis"],
+  high: ["Respiratory alkalosis (hyperventilation: anxiety, pain, early salicylate toxicity)", "Metabolic alkalosis (vomiting, NG suction, diuretics, antacids)"], highS: ["Light-headedness, tingling, muscle cramps; hypokalemia often accompanies alkalosis"],
+  drugsDown: ["morphine", "hydromorphone", "fentanyl", "lorazepam", "diazepam"], drugsUp: ["furosemide", "antacid"],
+  nurse: ["Read pH first, then PaCO₂ (lungs) and HCO₃ (kidneys)", "Opioid-related respiratory acidosis: stimulate, airway, naloxone per order"],
+  scen: "After IV morphine: RR 8, pH 7.29, PaCO₂ 58, HCO₃ 25.", scenA: "Uncompensated respiratory acidosis from hypoventilation — stimulate the client, support airway/breathing, give naloxone per order and report.",
+  mem: "'ROME — Respiratory Opposite, Metabolic Equal.'",
+  src: [["MS", "ABG slides", "pH 7.35–7.45"], ["REN", "Interpreting acid–base status", "pH 7.35–7.45; read pH first, match the disturbance to PaCO₂ or bicarbonate"], ["MSK", "ABG normal values", "pH 7.35–7.45"]] });
+L({ id: "paco2", cat: "abg", n: "PaCO₂", ab: "PaCO₂", u: "mmHg", lo: 35, hi: 45, rng: "35–45 mmHg", kind: "T", top: true,
+  what: "Carbon dioxide in arterial blood — the LUNG (respiratory) acid.",
+  low: ["Hyperventilation (anxiety, pain, early sepsis, salicylate toxicity, overventilation)"], lowS: ["Tingling, light-headedness"],
+  high: ["Hypoventilation (opioids, sedatives, COPD, neuromuscular weakness)"], highS: ["Drowsiness, headache, confusion"],
+  drugsUp: ["morphine", "hydromorphone", "fentanyl", "lorazepam", "diazepam"], drugsDown: ["aspirin"],
+  nurse: ["High PaCO₂ = the lungs aren't blowing off acid → support ventilation", "COPD clients may live with a higher PaCO₂ — compare with their baseline"],
+  scen: "Panic attack, RR 34: pH 7.52, PaCO₂ 28, HCO₃ 24.", scenA: "Respiratory alkalosis from hyperventilation — coach slow breathing, stay with the client.",
+  mem: "'CO₂ = acid you breathe out.'", src: [["MS", "ABG slides", "PaCO₂ 35–45 (lungs)"], ["REN", "Acid–base", "PaCO₂ 35–45 mmHg"]] });
+L({ id: "hco3", cat: "abg", n: "Bicarbonate (ABG)", ab: "HCO₃", u: "mEq/L", lo: 22, hi: 26, rng: "22–26 mEq/L (course also 21–28)", kind: "T", top: true,
+  what: "The KIDNEY (metabolic) base.",
+  low: ["Metabolic acidosis: DKA, diarrhea, kidney failure, lactic acidosis"], lowS: ["Kussmaul respirations (lungs compensating)"],
+  high: ["Metabolic alkalosis: vomiting, NG suction, loop/thiazide diuretics, excess antacids/bicarbonate"], highS: ["Slow shallow breathing (compensation)"],
+  drugsUp: ["furosemide", "hctz", "antacid"],
+  nurse: ["If HCO₃ and pH move the SAME direction → metabolic problem"],
+  scen: "Prolonged vomiting: pH 7.51, PaCO₂ 46, HCO₃ 34.", scenA: "Metabolic alkalosis, partly compensated (PaCO₂ rising). Replace fluids/electrolytes per order; check K⁺.",
+  mem: "'Bicarb = the base the kidneys bank.'",
+  src: [["REN", "Acid–base", "Bicarbonate about 22–26 mEq/L"], ["MS", "ABG slides", "HCO₃ 21–28 (kidney)"], ["MSK", "ABG normal values", "HCO₃ 21–28 mEq/L"]],
+  diff: "Renal master 22–26; Med-Surg and MSK slides 21–28 mEq/L. HESI-style questions usually use 22–26." });
+L({ id: "pao2", cat: "abg", n: "PaO₂", ab: "PaO₂", u: "mmHg", lo: 80, hi: 100, rng: "80–100 mmHg", kind: "T",
+  what: "Oxygen dissolved in arterial blood.",
+  low: ["Hypoxemia: pneumonia, PE, HF, COPD, hypoventilation"], lowS: ["Restlessness and confusion (often early), tachycardia, tachypnea, cyanosis (late)"],
+  high: ["Supplemental oxygen"], highS: [],
+  nurse: ["Restlessness can be the first sign of hypoxia — assess before sedating", "Oxygen per order; COPD targets may be lower"],
+  scen: "A newly restless post-op client: SpO₂ 86% on room air.", scenA: "Treat as hypoxia — raise the head of bed, apply O₂ per order, assess lungs, report.",
+  mem: "'Restless? Check O₂ before you sedate.'", src: [["MS", "ABG slides", "PaO₂ 80–100 mmHg"], ["MSK", "ABG normal values", "PaO₂ 80–100 mmHg"]] });
+L({ id: "sao2", cat: "abg", n: "Oxygen saturation", ab: "SaO₂ / SpO₂", u: "%", lo: 95, hi: 100, rng: "95–100% (course also 92–100%) · COPD targets often 88–92% per order", kind: "G",
+  what: "Percent of hemoglobin carrying oxygen (SaO₂ from ABG, SpO₂ from pulse oximeter).",
+  low: ["Hypoxemia from lung or heart causes, hypoventilation"], lowS: ["Dyspnea, tachycardia, restlessness, cyanosis"],
+  high: [], highS: [],
+  nurse: ["Pulse oximetry can mislead: carbon monoxide poisoning reads normal; poor perfusion, cold fingers, anemia and nail polish cause errors", "COPD: titrate oxygen to the ordered target range"],
+  scen: "Fire victim from an enclosed room: SpO₂ 99%, headache, nausea, confusion.", scenA: "Pulse ox can't detect carbon monoxide — give 100% oxygen per order and expect a carboxyhemoglobin level.",
+  mem: "'CO fools the clip.'",
+  src: [["MS", "ABG slides", "SaO₂ 92–100%"], ["MSK", "ABG normal values", "SaO₂ 95–100%"], ["INT", "Burns — CO poisoning", "Pulse oximeters cannot distinguish oxyhemoglobin from carboxyhemoglobin"], ["FUND", "Pulse via oximeter", "Low BP, anemia, cold extremities affect accuracy"]],
+  diff: "Med-Surg slide 92–100%; MSK 95–100%. Your order's target range applies — especially for COPD." });
+L({ id: "be", cat: "abg", n: "Base excess", ab: "BE", u: "mEq/L", lo: -2, hi: 2, rng: "−2 to +2 mEq/L", kind: "T",
+  what: "How much base is above or below normal — another view of the metabolic side.",
+  low: ["Negative (base deficit): metabolic acidosis, shock, lactic acidosis"], lowS: [], high: ["Positive: metabolic alkalosis"], highS: [],
+  nurse: ["Trend in shock/sepsis as resuscitation works"],
+  scen: "BE −9 in a septic client.", scenA: "Significant metabolic acidosis — report; often improves as perfusion is restored.",
+  mem: "'Base excess follows HCO₃.'", src: [["REF", "Standard ABG", "−2 to +2 mEq/L"]] });
+
+/* ───────── CARDIAC & HIGH-YIELD ───────── */
+L({ id: "trop", cat: "cardiac", n: "Troponin", ab: "cTnI / cTnT", u: "assay-specific", lo: null, hi: null, rng: "Assay-specific (above the 99th percentile = elevated)", kind: "L", top: true,
+  what: "A heart-muscle protein released when myocardial cells are injured. The RISE-and-FALL pattern matters.",
+  low: [], lowS: [],
+  high: ["MI (with symptoms/ECG changes)", "Also myocarditis, PE, sepsis, kidney disease, heart failure"], highS: ["Chest pain/pressure, dyspnea, diaphoresis — women, older adults and people with diabetes may have atypical signs"],
+  nurse: ["Serial draws are timed — draw on schedule and report rises", "A single elevated value doesn't prove MI; a normal first value doesn't rule it out"],
+  scen: "Chest pressure 1 hour ago; first troponin normal.", scenA: "Too early to rule out MI — repeat per protocol, continuous monitoring, report pain changes.",
+  mem: "'Troponin: Tells the truth about heart muscle — but needs a second look.'",
+  src: [["CV", "Serum cardiac markers / MI", "Troponin I is the best indicator of MI; rises within 3 h, peaks ~12 h, detectable up to 2 weeks; elevated troponin without ST elevation = NSTEMI"]] });
+L({ id: "bnp", cat: "cardiac", n: "BNP / NT-proBNP", ab: "BNP", u: "pg/mL", lo: null, hi: 100, rng: "BNP > 100 pg/mL suggests HF · NT-proBNP > 300 pg/mL", kind: "T", top: true,
+  what: "A hormone the ventricles release when stretched by volume or pressure.",
+  low: ["Effective HF treatment lowers it; obesity lowers it"], lowS: [],
+  high: ["Heart failure (higher = more severe)", "Kidney failure, older age, PE", "Sacubitril/valsartan raises BNP (not NT-proBNP)"], highS: ["Dyspnea, crackles, edema, weight gain, orthopnea"],
+  drugsDown: ["furosemide"],
+  nurse: ["Trend it with daily weight, lung sounds and edema to judge diuretic response"],
+  scen: "HF client after 2 days of IV furosemide: weight down 2.1 kg, BNP 1,240 → 610 pg/mL.", scenA: "Improving — evidence the diuresis is working; keep monitoring K⁺ and renal function.",
+  mem: "'BNP = Big Number? Pump struggling.'", src: [["CV", "Heart failure laboratory tests", "BNP > 100 pg/mL indicates HF; NT-proBNP > 300 pg/mL; higher = more severe"]] });
+L({ id: "lact", cat: "cardiac", n: "Lactate", ab: "Lactate", u: "mmol/L", lo: 0.5, hi: 2.0, rng: "~0.5–2.0 mmol/L", kind: "T",
+  what: "Made when tissues don't get enough oxygen (anaerobic metabolism).",
+  low: [], lowS: [],
+  high: ["Sepsis and shock (≥ 2 is concerning; ≥ 4 is a severe-sepsis flag)", "Seizures, heavy exercise, liver failure, metformin (rare lactic acidosis), epinephrine"], highS: ["Hypotension, tachycardia, altered mental status, mottled skin"],
+  drugsUp: ["metformin", "epinephrine"],
+  nurse: ["Sepsis bundles repeat lactate to judge response to fluids", "A falling lactate = perfusion improving"],
+  scen: "Septic client: lactate 4.6 → 2.1 mmol/L after fluids.", scenA: "Improving perfusion — continue the plan and monitoring.",
+  mem: "'Lactate = tissues gasping.'", src: [["REF", "Surviving Sepsis Campaign", "Lactate ≥ 2 concerning; measure and remeasure"]] });
+L({ id: "chol", cat: "cardiac", n: "Total cholesterol", ab: "TC", u: "mg/dL", lo: null, hi: 200, rng: "Desirable < 200 mg/dL", kind: "G",
+  what: "All cholesterol carried in the blood.",
+  low: [], lowS: [], high: ["Diet, genetics, hypothyroidism, diabetes, nephrotic syndrome"], highS: ["None until atherosclerosis causes events"],
+  drugsDown: ["atorvastatin"],
+  nurse: ["Treatment is based on overall cardiovascular risk and LDL, not total cholesterol alone"],
+  scen: "Total cholesterol 230 mg/dL in a client with diabetes.", scenA: "Review the full lipid panel and risk — statin therapy decisions are made by the prescriber.",
+  mem: "'Under 200 is desirable.'", src: [["CV", "Lipid metabolism", "Serum lipids (cholesterol, triglycerides)"], ["REF", "ACC/AHA", "Desirable total < 200 mg/dL"]] });
+L({ id: "ldl", cat: "cardiac", n: "LDL cholesterol", ab: "LDL", u: "mg/dL", lo: null, hi: 100, rng: "< 100 mg/dL (individualized)", kind: "G", top: true,
+  what: "'Lousy' cholesterol that builds plaque.",
+  low: ["Statin effect"], lowS: [], high: ["Diet, genetics, hypothyroidism, diabetes"], highS: ["Atherosclerosis risk"],
+  drugsDown: ["atorvastatin"],
+  nurse: ["Statins: lipid panel at baseline and after starting; liver tests at baseline and if symptoms; CK only if muscle symptoms", "Report unexplained muscle pain/weakness or dark urine (rhabdomyolysis)"],
+  scen: "On atorvastatin: diffuse muscle aching and dark urine.", scenA: "Possible rhabdomyolysis — hold and report; CK and kidney function may be ordered.",
+  mem: "'LDL = Lousy; HDL = Happy.'", src: [["CV", "Metabolic syndrome goals", "LDL < 100 mg/dL (individualized)"], ["DECK", "pp. 72–73 — statins", "Lipid panel; liver enzymes; muscle pain"]] });
+L({ id: "hdl", cat: "cardiac", n: "HDL cholesterol", ab: "HDL", u: "mg/dL", lo: 40, hi: null, rng: "> 40 mg/dL men · > 50 mg/dL women", kind: "G",
+  what: "'Happy' cholesterol that removes cholesterol from vessels.",
+  low: ["Smoking, inactivity, obesity, type 2 diabetes"], lowS: ["Higher cardiovascular risk"], high: [], highS: [],
+  nurse: ["Exercise, weight loss and smoking cessation raise HDL"],
+  scen: "HDL 34 mg/dL in a smoker.", scenA: "Low — teach smoking cessation and activity.",
+  mem: "'HDL — keep it High.'", src: [["CV", "Metabolic syndrome goals", "HDL > 50 women, > 40 men"]] });
+L({ id: "tg", cat: "cardiac", n: "Triglycerides", ab: "TG", u: "mg/dL", lo: null, hi: 150, rng: "< 150 mg/dL", kind: "G",
+  what: "Blood fats from food and the liver.",
+  low: [], lowS: [], high: ["Obesity, diabetes, alcohol, non-fasting sample", "Isotretinoin, olanzapine/clozapine, corticosteroids, estrogen"], highS: ["Very high (> 500–1,000): pancreatitis risk"],
+  drugsUp: ["isotretinoin", "olanzapine", "clozapine", "prednisone", "estrogen"], drugsDown: ["atorvastatin"],
+  nurse: ["Fasting sample preferred when TG is the focus", "Severe abdominal pain with very high TG → report (pancreatitis)"],
+  scen: "On isotretinoin, TG 480 mg/dL.", scenA: "Known isotretinoin effect — report; prescriber decides on continuation.",
+  mem: "'TG under 150.'", src: [["CV", "Metabolic syndrome goals", "Triglycerides < 150 mg/dL"]] });
+L({ id: "nh3", cat: "cardiac", n: "Ammonia", ab: "NH₃", u: "mcg/dL", lo: 15, hi: 45, rng: "~15–45 mcg/dL (lab-specific; handle on ice)", kind: "L",
+  what: "A protein waste the liver normally converts to urea.",
+  low: [], lowS: [],
+  high: ["Liver failure (hepatic encephalopathy), GI bleeding in cirrhosis", "Valproate (can raise ammonia even with normal liver tests)"], highS: ["Confusion, lethargy, asterixis (flapping tremor), coma"],
+  drugsUp: ["valproate"], drugsDown: ["lactulose"],
+  nurse: ["Lactulose goal is usually 2–3 soft stools a day — watch for dehydration and low K⁺", "Mental-status changes matter more than the number (ammonia levels correlate imperfectly)"],
+  scen: "On valproate, a client becomes lethargic and confused.", scenA: "Report — LFTs and an ammonia level are indicated per the course table.",
+  mem: "'Ammonia fogs the brain; lactulose flushes it.'", src: [["NEU", "Valproate monitoring", "Serum ammonia levels in clients with lethargy or change in mental status"], ["REF", "Hepatology references", "Levels correlate imperfectly with encephalopathy"]] });
+L({ id: "sosm", cat: "cardiac", n: "Serum osmolality", ab: "Sosm", u: "mOsm/kg", lo: 275, hi: 295, rng: "~275–295 mOsm/kg", kind: "T",
+  what: "How concentrated the blood is (sodium, glucose, BUN).",
+  low: ["SIADH, water intoxication"], lowS: ["Confusion, seizures (like low sodium)"],
+  high: ["Dehydration, hypernatremia, hyperglycemia (HHS), mannitol, toxic alcohols", "Diabetes insipidus"], highS: ["Thirst, confusion"],
+  drugsUp: ["mannitol"],
+  nurse: ["Mannitol: osmolality, I&O, electrolytes and kidney function are monitored; hold/clarify thresholds are set by protocol"],
+  scen: "On mannitol for increased ICP, serum osmolality is rising and urine output is falling.", scenA: "Report before the next dose — the protocol limit and kidney status guide whether it continues.",
+  mem: "'Osm = how salty-sugary the blood is.'", src: [["REF", "Standard chemistry", "~275–295 mOsm/kg"]] });
+L({ id: "uosm", cat: "cardiac", n: "Urine osmolality", ab: "Uosm", u: "mOsm/kg", lo: 50, hi: 1200, rng: "~50–1,200 (random; depends on hydration)", kind: "L",
+  what: "How concentrated the urine is — read it WITH serum osmolality.",
+  low: ["Diabetes insipidus (central or lithium-induced nephrogenic), overhydration"], lowS: ["Large dilute urine volumes"],
+  high: ["Dehydration, SIADH (urine too concentrated for a low serum osmolality)"], highS: [],
+  drugsDown: ["lithium"],
+  nurse: ["SIADH: low serum Na/osm + concentrated urine → fluid restriction per order", "DI: high serum Na/osm + dilute urine → replace water; desmopressin for central DI"],
+  scen: "Na⁺ 124, serum osm 258, urine osm 610.", scenA: "Pattern of SIADH — fluid restriction and seizure precautions per order; report.",
+  mem: "'SIADH Soaks up water; DI Drains it.'", src: [["MS", "SIADH diagnostics", "Serum sodium < 135, urine specific gravity > 1.032"], ["REF", "Standard interpretation", "Random urine osm ~50–1,200"]] });
+L({ id: "preg", cat: "cardiac", n: "Pregnancy-related labs", ab: "hCG · Hgb · PLT · Rh", u: "", lo: null, hi: null, rng: "hCG positive = pregnancy (not 'normal pregnancy') · values shift in pregnancy", kind: "L",
+  what: "Pregnancy changes many ranges: blood volume rises (lower Hgb from dilution), clotting factors rise, D-dimer rises.",
+  low: ["Hgb < 11 g/dL (1st/3rd trimester) suggests anemia", "Platelets < 100,000 with high BP, high AST/ALT and hemolysis → HELLP"], lowS: ["Fatigue (anemia); RUQ pain, nausea, headache (HELLP)"],
+  high: ["Protein in urine with high BP → preeclampsia", "Magnesium too high during magnesium sulfate"], highS: ["Headache, visual changes, RUQ pain; loss of reflexes with magnesium toxicity"],
+  drugsUp: ["magsulfate"], drugsDown: ["ferrous"],
+  nurse: ["Rh-negative clients: Rh immune globulin per protocol (antibody screen checked)", "Newborn ranges differ (course table: newborn Hgb 14–24 g/dL, glucose 40–60 mg/dL)"],
+  scen: "34 weeks: BP 162/104, platelets 88,000, AST 150, RUQ pain.", scenA: "Fits HELLP/severe preeclampsia — report immediately.",
+  mem: "'HELLP = Hemolysis, Elevated Liver enzymes, Low Platelets.'",
+  src: [["REP", "Pregnancy tests", "Based on hCG; tests do not indicate whether the pregnancy is normal"], ["MAT", "Newborn values table", "Hemoglobin 14–24 g/dL; glucose 40–60 mg/dL"], ["MAT", "Preeclampsia / magnesium sulfate", "Baseline serum magnesium; calcium gluconate for toxicity"], ["REF", "CDC; ACOG", "Anemia in pregnancy Hgb < 11 (1st/3rd trimester); HELLP platelets < 100,000"]] });
+
+/* ───────── THERAPEUTIC DRUG MONITORING ───────── */
+L({ id: "lith", cat: "tdm", n: "Lithium level", ab: "Li", u: "mEq/L", lo: 0.6, hi: 1.2, rng: "0.6–1.2 mEq/L (deck) · toxic > 1.5", kind: "D", top: true,
+  what: "Lithium has a narrow therapeutic window; the kidney clears it like sodium.",
+  why: "When the body is low on sodium or water, the kidney holds onto sodium — and lithium with it — so the level climbs.",
+  low: ["Missed doses, pregnancy (higher clearance)"], lowS: ["Return of mania symptoms"],
+  high: ["Dehydration, low-sodium diet, vomiting/diarrhea, heavy sweating", "NSAIDs (ibuprofen), thiazides, ACE inhibitors/ARBs raise levels", "Kidney impairment"],
+  highS: ["Early: nausea, vomiting, diarrhea, fine tremor becoming coarse, drowsiness, muscle weakness", "Later: ataxia, confusion, slurred speech, seizures, dysrhythmias"],
+  drugsUp: ["ibuprofen", "hctz", "lisinopril", "enalapril", "losartan"],
+  nurse: ["Draw the trough ~12 h after the last dose (before the morning dose)", "Teach: steady salt and 2–3 L fluid/day, avoid NSAIDs unless approved, report vomiting/diarrhea", "Monitor kidney and thyroid function, sodium, weight", "Signs of toxicity: hold the dose and report"],
+  scen: "On lithium with level 0.9 last month, a client has had diarrhea for 3 days and now a coarse tremor and confusion.", scenA: "Likely toxicity from fluid/sodium loss — hold lithium, report now; a stat level, electrolytes and kidney function are expected.",
+  mem: "'Lithium loves salt — lose salt, lithium soars.'",
+  src: [["DECK", "p. 55 — lithium", "Therapeutic range 0.6–1.2 mEq/L"], ["PSY", "Lithium patient education", "Therapeutic level narrow — 0.4 to 1.3 mEq/L; toxicity > 1.5 mEq/L; levels 1–2× weekly at start, monthly on maintenance"], ["REF", "Current psychiatry references", "Maintenance often 0.6–1.0 mEq/L; acute mania up to ~1.2"]],
+  diff: "Deck: 0.6–1.2 mEq/L. Psych packet: 0.4–1.3 mEq/L. Both agree toxicity starts above ~1.5. Targets depend on phase of illness and the prescriber." });
+L({ id: "dig", cat: "tdm", n: "Digoxin level", ab: "Dig", u: "ng/mL", lo: 0.5, hi: 2.0, rng: "Traditional 0.5–2.0 ng/mL · HF often 0.5–0.9 ng/mL", kind: "D", top: true,
+  what: "Digoxin has a narrow window; toxicity can occur even inside the 'range' if K⁺ or Mg²⁺ is low.",
+  low: [], lowS: [],
+  high: ["Kidney impairment (older adults)", "Amiodarone, verapamil, quinidine raise the level", "Low K⁺, low Mg²⁺ or high Ca²⁺ increase toxicity at the same level"],
+  highS: ["Anorexia, nausea, vomiting (often first)", "Blurred vision, yellow-green halos", "Bradycardia, new irregular rhythms, heart block"],
+  drugsUp: ["digoxin"], drugsDown: ["digifab"],
+  nurse: ["Apical pulse 1 full minute before each dose; hold per order/parameters (commonly < 60 adult) and report", "Draw the level before the dose or ≥ 6 h after", "Check K⁺ and Mg²⁺ — correct low values", "Digoxin immune Fab for life-threatening toxicity"],
+  scen: "Digoxin level 1.4 ng/mL (inside 0.5–2.0), K⁺ 2.9, client nauseated with HR 48.", scenA: "Toxicity is likely despite a 'therapeutic' level because K⁺ is low — hold digoxin, report now.",
+  mem: "'Dig toxicity — the 'see, eat, beat' trio: vision changes, no appetite, slow/irregular beats.'",
+  src: [["CV", "Digoxin interactions", "Amiodarone raises digoxin (reduce dose ~50%); signs of toxicity anorexia, nausea, fatigue, blurred or colored vision, bradycardia, dysrhythmias; monitor serum levels"], ["REF", "ACC/AHA HF; Lexicomp", "Traditional 0.5–2.0 ng/mL; HF target ~0.5–0.9 ng/mL"]],
+  diff: "Many nursing books teach 0.5–2.0 ng/mL; current HF practice aims lower (about 0.5–0.9). Low K⁺/Mg²⁺ make toxicity possible at either." });
+L({ id: "phen", cat: "tdm", n: "Phenytoin level", ab: "PHT", u: "mcg/mL", lo: 10, hi: 20, rng: "Total 10–20 mcg/mL (free ~1–2)", kind: "D",
+  what: "Highly protein-bound antiseizure drug; small dose changes can cause big level jumps.",
+  low: ["Missed doses, enzyme inducers, tube feedings (separate doses per policy)"], lowS: ["Breakthrough seizures"],
+  high: ["Low albumin (more free drug), interacting drugs, liver disease"], highS: ["Nystagmus (often first), ataxia, slurred speech, sedation, confusion"],
+  drugsUp: ["phenytoin"],
+  nurse: ["Low albumin: total level can look normal while free phenytoin is toxic", "Teach oral hygiene (gingival hyperplasia), report rash", "IV: saline only, slow rate, monitor ECG/BP"],
+  scen: "Phenytoin 22 mcg/mL, nystagmus and unsteady gait.", scenA: "Toxic — hold per order, fall precautions, report.",
+  mem: "'Phenytoin 10–20: like a teen's age range.'", src: [["NEU", "Antiepileptics table", "Serum level 10–20 mcg/mL; CBC, LFTs, glucose"]] });
+L({ id: "vpa", cat: "tdm", n: "Valproate level", ab: "VPA", u: "mcg/mL", lo: 50, hi: 100, rng: "~50–100 mcg/mL (seizures; indication-specific)", kind: "D",
+  what: "Antiseizure/mood stabilizer; levels help but liver, platelets and ammonia matter as much.",
+  low: ["Missed doses, enzyme inducers (carbamazepine, phenytoin)"], lowS: ["Seizures/mood symptoms"],
+  high: ["Overdose, interacting drugs; aspirin raises free valproate"], highS: ["Sedation, tremor, confusion; high ammonia; low platelets/bleeding"],
+  drugsUp: ["valproate", "aspirin"],
+  nurse: ["Monitor LFTs, platelets and (if mental-status change) ammonia", "Report abdominal pain/vomiting (pancreatitis) and jaundice", "Pregnancy: teratogen — counseling per prescriber"],
+  scen: "On valproate: platelets 92,000 and bruising.", scenA: "Report — dose-related thrombocytopenia; bleeding precautions.",
+  mem: "'Valproate watches the liver, platelets and pancreas — the 3 P's: Platelets, Pancreas, Poison-to-liver.'",
+  src: [["NEU", "Valproate monitoring", "LFTs; ammonia with lethargy/mental-status change; bleeding time; platelet count"], ["PAIN", "Salicylate/NSAID interactions", "Aspirin inhibits valproic acid metabolism → higher levels"], ["REF", "Lexicomp", "~50–100 mcg/mL for seizures"]] });
+L({ id: "theo", cat: "tdm", n: "Theophylline level", ab: "Theo", u: "mcg/mL", lo: 10, hi: 20, rng: "10–20 mcg/mL (course) · current practice often 5–15", kind: "D",
+  what: "Narrow-window bronchodilator, now rarely used.",
+  low: ["Smoking (induces metabolism), enzyme inducers"], lowS: ["Poor asthma/COPD control"],
+  high: ["Ciprofloxacin, cimetidine, erythromycin; stopping smoking; liver disease, HF"], highS: ["Tachycardia, nausea/vomiting, restlessness, dysrhythmias, seizures (> 20)"],
+  drugsUp: ["ciprofloxacin"],
+  nurse: ["Avoid caffeine; report palpitations, vomiting; check level when new interacting drugs start"],
+  scen: "On theophylline, a client starts ciprofloxacin and develops palpitations and vomiting.", scenA: "Possible toxicity from the interaction — hold and report; a level is likely.",
+  mem: "'Theophylline + caffeine = double jitters.'",
+  src: [["MS", "Methylxanthines", "Theophylline 10–20 mcg/mL; toxic above 20 — tachycardia, dysrhythmias, tonic-clonic seizures; avoid caffeine"], ["REF", "GINA/Lexicomp", "Many current references target 5–15 mcg/mL"]],
+  diff: "Course: 10–20 mcg/mL. Many current references use 5–15 mcg/mL to reduce toxicity." });
+L({ id: "gent", cat: "tdm", n: "Gentamicin levels", ab: "Gent", u: "mcg/mL", lo: null, hi: null, rng: "Course: peak 5–10, trough < 2 mcg/mL · protocol-specific", kind: "D", top: true,
+  what: "Aminoglycoside antibiotic — kidney- and ear-toxic; dosing is guided by levels and kidney function.",
+  low: ["Underdosing (treatment failure)"], lowS: [],
+  high: ["Kidney impairment, older age, dehydration, other nephrotoxins (vancomycin, NSAIDs, loop diuretics add ototoxicity)"], highS: ["Rising creatinine, falling urine output", "Tinnitus, hearing loss, vertigo/unsteady gait"],
+  drugsUp: ["gentamicin", "furosemide", "vancomycin"],
+  nurse: ["Draw levels exactly when ordered and record the dose time — a level drawn at the wrong time is misleading", "Traditional: trough just before a dose, peak ~30 min after a 30-min infusion; once-daily (extended-interval) dosing often uses one timed level and a nomogram", "Before each dose: creatinine/urine output and hearing/balance; report changes"],
+  scen: "Trough ordered before the 0900 dose returns 3.1 mcg/mL (course goal < 2).", scenA: "High trough = accumulation risk. Hold the dose and report — the prescriber/pharmacist adjusts the interval or dose.",
+  mem: "'Gentamicin: Gives you trouble with Kidneys and Ears.'",
+  src: [["DECK", "p. 51 — IM gentamicin", "Monitor peak and trough — peak 5–10 mcg/mL, trough < 2 mcg/mL; renal function; ototoxicity"], ["REF", "IDSA/Lexicomp", "Extended-interval dosing uses timed levels and nomograms; targets depend on regimen and infection"]],
+  diff: "The deck's peak/trough numbers fit traditional multiple-daily dosing. Many hospitals give gentamicin once daily and use a different level schedule. Follow the pharmacy protocol." });
+L({ id: "vanc", cat: "tdm", n: "Vancomycin monitoring", ab: "Vanc", u: "", lo: null, hi: null, rng: "AUC-guided per pharmacy protocol (older practice: trough 10–20 mcg/mL)", kind: "D", top: true,
+  what: "Antibiotic for MRSA and C. diff (oral). IV vancomycin is kidney-toxic; dosing is protocol-driven.",
+  low: ["Underdosing → treatment failure and resistance"], lowS: [],
+  high: ["Kidney impairment, other nephrotoxins (gentamicin, piperacillin-tazobactam, NSAIDs, contrast)"], highS: ["Rising creatinine, falling urine output, ototoxicity (rare)"],
+  drugsUp: ["vancomycin", "gentamicin"],
+  nurse: ["Infuse over at least 60 minutes — fast infusion causes vancomycin infusion reaction (flushing, itching, hypotension); slow/stop and report", "Draw levels at the exact ordered times", "Monitor creatinine and urine output"],
+  scen: "During a vancomycin infusion the client's face and neck turn red and itchy; BP stable.", scenA: "Infusion reaction from rate — stop/slow the infusion, report, then resume slower per order.",
+  mem: "'Vanc = Very slow (≥ 60 min), Very kidney-aware.'",
+  src: [["REF", "ASHP/IDSA/PIDS/SIDP 2020 consensus", "AUC/MIC 400–600 guided dosing preferred over trough-only for serious MRSA infections"]],
+  diff: "Many textbooks still teach troughs of 10–20 mcg/mL. Current consensus prefers AUC-guided dosing — the pharmacy protocol decides." });
+L({ id: "carb", cat: "tdm", n: "Carbamazepine level", ab: "CBZ", u: "mcg/mL", lo: 4, hi: 12, rng: "4–12 mcg/mL (deck)", kind: "D",
+  what: "Antiseizure and mood drug that speeds up its own metabolism over the first weeks.",
+  low: ["Auto-induction, missed doses"], lowS: ["Seizures"],
+  high: ["Interacting drugs (erythromycin, grapefruit)"], highS: ["Dizziness, ataxia, double vision, drowsiness"],
+  drugsUp: ["carbamazepine"],
+  nurse: ["CBC regularly — aplastic anemia/agranulocytosis risk", "Report rash/blistering (Stevens-Johnson)", "Low sodium (SIADH) can occur"],
+  scen: "On carbamazepine, a client has fever and sore throat.", scenA: "Possible agranulocytosis — report, CBC.",
+  mem: "'Carba-4-to-12.'", src: [["DECK", "p. 20 — carbamazepine", "Therapeutic drug levels 4–12 mcg/mL; CBC — bone marrow suppression; SJS; teratogenic"]] });
+const LAB = Object.fromEntries(LABS.map(l => [l.id, l]));
+const LAB_TOP20 = ["k", "na", "ca", "mg", "glu", "bun", "cr", "egfr", "uo", "hgb", "plt", "wbc", "anc", "inr", "aptt", "a1c", "tsh", "lith", "dig", "gent"].map(x => x === "glu" ? "fglu" : x);
+
+/* ================= LAB VALUES MASTER LAB — medication panels, questions, cases, flashcards (2.4) =================
+   Original practice items written for this app — NOT actual HESI items. Every item carries the reference interval it is judged against. */
+SRC.LB = "Lab Values Master Lab — original practice item";
+
+/* ---- Medication → lab monitoring panels (shown on medication cards). Only monitoring that is actually used; no invented routine tests. ---- */
+const DRUG_LABS = {
+  furosemide: { labs: ["k", "mg", "na", "cr", "bun", "uo"], req: "Baseline and periodic K⁺, Mg²⁺, Na⁺, BUN/creatinine; daily weight and I&O.", exp: "K⁺, Mg²⁺ and Na⁺ may fall; BUN can rise with over-diuresis.", dang: "K⁺ below range (especially with digoxin), rising creatinine with low output, hypotension, tinnitus with high IV doses.", teach: "Weigh daily; report > 1 kg (2 lb) in a day or > 2 kg (5 lb) in a week; eat K⁺-rich foods if ordered; rise slowly." },
+  hctz: { labs: ["k", "na", "ca", "fglu"], req: "K⁺, Na⁺, glucose, uric acid as indicated.", exp: "K⁺ and Na⁺ may fall; calcium and glucose may rise slightly.", dang: "Low K⁺ or Na⁺ with symptoms; gout flare.", teach: "Take in the morning; report muscle cramps or weakness." },
+  spironolactone: { labs: ["k", "cr"], req: "K⁺ and kidney function at baseline, early after starting/dose change, then periodically.", exp: "K⁺ rises slightly — that is how it 'spares' potassium.", dang: "K⁺ above range (especially with ACE inhibitors/ARBs, kidney impairment or K⁺ supplements).", teach: "Avoid salt substitutes (KCl) and extra K⁺ supplements unless prescribed." },
+  lisinopril: { labs: ["k", "cr", "bun"], req: "K⁺ and creatinine at baseline and after starting/dose changes.", exp: "A small creatinine rise and a small K⁺ rise can occur.", dang: "K⁺ above range; a large creatinine rise; angioedema (not a lab — emergency).", teach: "Avoid K⁺ salt substitutes; report swelling of lips/tongue, dizziness." },
+  enalapril: { labs: ["k", "cr", "bun"], req: "K⁺ and creatinine/BUN at baseline and after changes.", exp: "Small creatinine and K⁺ rises can occur.", dang: "K⁺ > 5.0 (deck p. 8), large creatinine rise, angioedema.", teach: "Same as other ACE inhibitors: no K⁺ salt substitutes; rise slowly." },
+  losartan: { labs: ["k", "cr"], req: "K⁺ and kidney function.", exp: "Small K⁺ and creatinine rises.", dang: "Hyperkalemia; large creatinine rise.", teach: "Avoid salt substitutes; not for use in pregnancy." },
+  kcl: { labs: ["k", "cr", "mg"], req: "K⁺ (and Mg²⁺) to guide replacement; kidney function.", exp: "K⁺ rises toward range.", dang: "K⁺ above range, especially with kidney impairment; IV infiltration.", teach: "Take with food and a full glass of water; don't crush ER tablets. Never IV push." },
+  heparin: { labs: ["aptt", "antixa", "plt", "hgb"], req: "IV infusion: aPTT or anti-Xa per protocol (≈ 4–6 h after start/change); baseline and periodic platelets; Hgb/Hct.", exp: "aPTT prolonged into the protocol range (intended effect).", dang: "Above protocol range or any bleeding; platelets falling > 50% (HIT); falling Hgb.", teach: "Report bleeding gums, dark stools, blood in urine; soft toothbrush, electric razor." },
+  enoxaparin: { labs: ["plt", "hgb", "cr", "antixa"], req: "CBC (platelets, Hgb) periodically; kidney function. Routine anti-Xa is NOT needed for most clients.", exp: "No routine lab change needed to show it's working.", dang: "Bleeding, platelet drop, CrCl < 30 (dose adjustment).", teach: "Don't expel the air bubble from the prefilled syringe; inject in the abdomen; don't rub the site." },
+  warfarin: { labs: ["inr", "pt", "hgb"], req: "PT/INR — frequently at start, then periodically; recheck when drugs or diet change.", exp: "INR rises into the client's target range (usually 2–3; 2.5–3.5 for mechanical valves).", dang: "INR above target or any bleeding; new interacting drug (antibiotics, amiodarone, azoles).", teach: "Consistent vitamin K intake; report bleeding; tell every provider; avoid NSAIDs/aspirin unless prescribed." },
+  apixaban: { labs: ["cr", "hgb"], req: "Kidney and liver function and CBC periodically per prescriber. PT/INR is NOT used to adjust the dose.", exp: "No routine coagulation test shows effect.", dang: "Bleeding; worsening kidney function.", teach: "Don't skip doses (short half-life → clot risk); report bleeding." },
+  dabigatran: { labs: ["cr", "hgb", "aptt"], req: "Kidney function before starting and periodically (mostly renally cleared); CBC. INR is not used.", exp: "aPTT may be prolonged but is not used to dose.", dang: "Bleeding, falling kidney function.", teach: "Keep capsules in the original bottle; don't open them; take with food if GI upset." },
+  protamine: { labs: ["aptt", "antixa"], req: "aPTT (or anti-Xa) after reversal per order.", exp: "aPTT returns toward normal.", dang: "Hypotension, bradycardia, anaphylaxis; rebound bleeding.", teach: "Given slowly IV by the RN/provider per protocol." },
+  vitk: { labs: ["inr"], req: "INR after administration per order.", exp: "INR falls over hours.", dang: "IV route: anaphylactoid reactions — slow infusion.", teach: "Explains why diet vitamin K should stay consistent on warfarin." },
+  lithium: { labs: ["lith", "na", "cr", "tsh", "egfr"], req: "Lithium level (12 h trough) often 1–2×/week at start then monthly on maintenance (psych packet); kidney and thyroid function; sodium.", exp: "Levels in the prescribed range; fine tremor, thirst and polyuria can occur.", dang: "Level > 1.5 mEq/L or toxicity signs; low Na⁺, dehydration, rising creatinine, new NSAID/thiazide/ACE inhibitor.", teach: "Steady salt and fluids (2–3 L/day), avoid NSAIDs unless approved, report vomiting/diarrhea/coarse tremor." },
+  digoxin: { labs: ["dig", "k", "mg", "cr", "ca"], req: "Digoxin level when toxicity is suspected, after dose/interacting-drug changes or kidney changes; K⁺, Mg²⁺, kidney function.", exp: "Slower heart rate, better HF symptoms.", dang: "Low K⁺/Mg²⁺ or high Ca²⁺; nausea, visual changes, HR below parameters, new dysrhythmia; rising creatinine.", teach: "Take pulse before each dose if taught; report nausea, vision changes, slow pulse." },
+  gentamicin: { labs: ["gent", "cr", "bun", "uo"], req: "Drug levels per pharmacy protocol (deck: peak 5–10, trough < 2 mcg/mL); creatinine/BUN; hearing and balance.", exp: "Infection improves (fever, WBC trend).", dang: "High trough/level, rising creatinine, falling urine output, tinnitus or vertigo.", teach: "Report ringing in ears, hearing change, dizziness; drink fluids unless restricted." },
+  vancomycin: { labs: ["vanc", "cr", "uo", "wbc"], req: "Levels per pharmacy protocol (AUC-guided or trough); creatinine and urine output.", exp: "Infection improves (fever, WBC trend).", dang: "Rising creatinine, infusion reaction (flushing, hypotension).", teach: "Report flushing, itching, decreased urine." },
+  levothyroxine: { labs: ["tsh", "ft4"], req: "TSH (± free T4) about 6–8 weeks after starting or changing the dose, then periodically.", exp: "TSH falls toward range; energy improves.", dang: "Low TSH with tachycardia, chest pain, insomnia, weight loss (over-replacement).", teach: "Empty stomach, same time daily; separate from calcium, iron and antacids by 4 h; lifelong therapy." },
+  methimazole: { labs: ["tsh", "ft4", "wbc", "anc", "alt"], req: "Free T4/T3 and TSH; CBC with differential if fever or sore throat; liver tests if symptoms.", exp: "Thyroid hormone levels fall over weeks.", dang: "Fever/sore throat (agranulocytosis); jaundice.", teach: "Report sore throat or fever immediately." },
+  ptu: { labs: ["tsh", "ft4", "wbc", "alt"], req: "Thyroid levels; CBC; liver tests (PTU carries a liver-injury warning).", exp: "Thyroid hormone falls.", dang: "Sore throat/fever; jaundice, dark urine.", teach: "Report sore throat, fever, yellow skin." },
+  regular: { labs: ["fglu", "rglu", "k", "a1c"], req: "Glucose before doses per order; K⁺ during IV insulin (DKA).", exp: "Glucose falls; K⁺ shifts into cells and falls.", dang: "Glucose < 70; K⁺ < 3.3 during DKA treatment.", teach: "Rule of 15 for lows; carry fast sugar." },
+  lispro: { labs: ["rglu", "a1c"], req: "Glucose before meals.", exp: "Post-meal glucose controlled.", dang: "Hypoglycemia if the meal is missed (give within 15 min of eating).", teach: "Eat within 15 minutes of injecting." },
+  nph: { labs: ["fglu", "rglu", "a1c"], req: "Glucose; know the peak (≈ 4–12 h).", exp: "Glucose control between meals.", dang: "Hypoglycemia at peak (afternoon/overnight).", teach: "Roll, don't shake; snack plan at peak." },
+  glargine: { labs: ["fglu", "a1c"], req: "Fasting glucose to titrate per order.", exp: "Steady basal control, fasting glucose in target.", dang: "Fasting lows.", teach: "Don't mix with other insulins." },
+  metformin: { labs: ["egfr", "cr", "a1c", "fglu"], req: "eGFR before starting and at least yearly (more often if impaired); A1c; B12 with long-term use.", exp: "A1c and fasting glucose fall; rarely causes hypoglycemia alone.", dang: "eGFR < 30 (contraindicated); lactic acidosis signs; iodinated contrast per protocol.", teach: "Take with meals; report muscle pain, unusual tiredness, fast breathing." },
+  glipizide: { labs: ["fglu", "a1c"], req: "Glucose and A1c.", exp: "Glucose falls.", dang: "Hypoglycemia (older adults, kidney impairment, skipped meals).", teach: "Don't skip meals; avoid alcohol." },
+  prednisone: { labs: ["fglu", "k", "wbc", "na"], req: "Glucose and K⁺ (especially high doses/diabetes); BP, weight.", exp: "Glucose and WBC rise; K⁺ may fall.", dang: "Very high glucose, low K⁺, infection signs (masked fever).", teach: "Take with food in the morning; never stop suddenly after long use." },
+  atorvastatin: { labs: ["ldl", "chol", "tg", "alt"], req: "Lipid panel at baseline and after starting; liver tests at baseline and as clinically indicated; CK only with muscle symptoms.", exp: "LDL falls.", dang: "Unexplained muscle pain/weakness, dark urine (rhabdomyolysis); jaundice.", teach: "Report muscle pain; avoid large amounts of grapefruit juice (some statins)." },
+  clozapine: { labs: ["anc", "wbc", "fglu", "tg"], req: "ANC on the required schedule (weekly early in therapy); metabolic monitoring (glucose, lipids).", exp: "ANC stays in an acceptable range.", dang: "ANC drop, fever, sore throat; myocarditis signs early.", teach: "Report fever, sore throat, flu-like illness right away." },
+  valproate: { labs: ["vpa", "alt", "plt", "nh3"], req: "LFTs and platelets before and during therapy; ammonia if lethargy/confusion; levels as indicated.", exp: "Seizure/mood control.", dang: "Jaundice, abdominal pain/vomiting (pancreatitis), bruising, confusion.", teach: "Report yellow skin, belly pain, bruising; pregnancy counseling." },
+  phenytoin: { labs: ["phen", "alb", "wbc", "alt"], req: "Phenytoin level (10–20 mcg/mL); CBC, LFTs; albumin when interpreting levels.", exp: "Seizure control.", dang: "Nystagmus, ataxia, slurred speech; rash.", teach: "Oral hygiene; don't switch brands without telling the prescriber." },
+  carbamazepine: { labs: ["carb", "wbc", "anc", "na", "alt"], req: "Level 4–12 mcg/mL (deck p. 20); CBC; sodium; LFTs.", exp: "Seizure/mood control.", dang: "Fever/sore throat, rash/blisters, low Na⁺.", teach: "Report sore throat, rash, confusion." },
+  theophylline: { labs: ["theo"], req: "Level (course 10–20 mcg/mL); recheck when interacting drugs or smoking change.", exp: "Better airflow.", dang: "Tachycardia, vomiting, seizures; new ciprofloxacin/cimetidine.", teach: "Limit caffeine; tell the prescriber if you start or stop smoking." },
+  acetaminophen: { labs: ["alt", "ast", "inr"], req: "No routine labs at usual doses; LFTs with heavy/long-term use or overdose.", exp: "—", dang: "Total > 4 g/day (≤ 2 g with chronic alcohol, per course); RUQ pain, nausea after overdose.", teach: "Count acetaminophen in every product (cold medicines, combination opioids)." },
+  isoniazid: { labs: ["alt", "ast"], req: "Baseline LFTs; repeat for symptoms or risk factors (older age, alcohol, liver disease).", exp: "—", dang: "Anorexia, nausea, dark urine, jaundice; numbness/tingling (B6 deficiency).", teach: "Avoid alcohol; take pyridoxine if ordered." },
+  rifampin: { labs: ["alt", "bili", "wbc"], req: "LFTs and CBC.", exp: "Orange-red body fluids (expected).", dang: "Jaundice; reduces effect of warfarin and oral contraceptives.", teach: "Orange urine/tears are expected; use backup contraception." },
+  allopurinol: { labs: ["cr"], req: "Uric acid and kidney function.", exp: "Uric acid falls.", dang: "Rash (stop and report — severe reactions).", teach: "Drink 2–3 L/day; report rash." },
+  epoetin: { labs: ["hgb", "hct"], req: "Hgb at least weekly when starting/adjusting; iron studies.", exp: "Hgb rises gradually.", dang: "Hgb rising too fast or above target; high BP; clots.", teach: "Monitor BP; report headache, chest pain, leg swelling." },
+  filgrastim: { labs: ["anc", "wbc", "plt"], req: "CBC before and during therapy (course: twice weekly).", exp: "ANC rises; bone pain common.", dang: "Severe left upper abdominal or shoulder pain (spleen); respiratory distress.", teach: "Refrigerate, don't shake; report LUQ pain." },
+  methotrexate: { labs: ["wbc", "plt", "hgb", "alt", "cr"], req: "CBC, LFTs, kidney function periodically.", exp: "—", dang: "Mouth sores, low counts, liver/kidney injury.", teach: "Weekly dosing (not daily) for RA; avoid alcohol; folic acid if ordered." },
+  magsulfate: { labs: ["mg", "uo", "ca"], req: "Serum magnesium per protocol; DTRs, RR, LOC and urine output on a schedule.", exp: "Seizure prevention; reflexes still present.", dang: "Absent reflexes, RR < 12, low urine output, falling LOC.", teach: "Explain flushing/warmth; calcium gluconate kept at bedside." },
+  amphob: { labs: ["k", "mg", "cr"], req: "Kidney function, K⁺, Mg²⁺ frequently.", exp: "Infusion reactions (fever, chills) are common.", dang: "Rising creatinine, low K⁺/Mg²⁺.", teach: "Premedication may be ordered for infusion reactions." },
+  sps: { labs: ["k", "na", "mg"], req: "K⁺ after doses; other electrolytes.", exp: "K⁺ falls over hours (slow).", dang: "Low K⁺ overcorrection; constipation/bowel injury.", teach: "Expect loose stools; report severe abdominal pain." },
+  mannitol: { labs: ["sosm", "na", "k", "cr", "uo"], req: "Serum osmolality, electrolytes, kidney function, I&O per protocol.", exp: "Diuresis; lower ICP.", dang: "Osmolality above protocol limit, falling urine output, fluid overload in HF.", teach: "Crystals: use a filter needle/in-line filter per policy." },
+  ferrous: { labs: ["hgb", "mcv"], req: "Hgb/Hct and iron studies to judge response.", exp: "Hct rises 5–15% and Hgb 2–5 g/dL in about 3 weeks (course); dark stools.", dang: "Accidental overdose in children.", teach: "Empty stomach with vitamin C if tolerated; straw for liquid; separate from antacids/tetracyclines by 2 h." },
+  lactulose: { labs: ["nh3", "k"], req: "Mental status and stool count; K⁺ with heavy use.", exp: "2–3 soft stools/day; clearer thinking.", dang: "Excess diarrhea, dehydration, low K⁺.", teach: "Explain the goal is soft stools, not constipation relief alone." },
+  smxtmp: { labs: ["k", "cr", "inr"], req: "K⁺ and kidney function in at-risk clients; INR if on warfarin.", exp: "—", dang: "K⁺ rise (trimethoprim), INR rise with warfarin, rash.", teach: "Drink fluids; report rash." }
+};
+
+/* ---- question builder ---- */
+const LAB_Q = [];
+const LQX = (id, o) => {
+  const q = Object.assign({ id: "lab-" + id, lab: true, d: 3, fmt: Array.isArray(o.key) && o.fmt !== "order" && o.fmt !== "matrix" ? "sata" : (o.fmt || "mc"), concept: "lab-" + id, tags: ["lab"], src: ["LB", o.srcNote || "lab card"], obj: o.obj || "Interpret a lab result and choose the safest nursing action" }, o);
+  q.rat = o.rx ? o.rx.best : o.rat; q.short = (q.rat || "").split(". ")[0] + "."; if (o.drug) q.drug = o.drug; LAB_Q.push(q); return q;
+};
+/* rx = { best, second, cue, lab, med, out } — every rationale names the cue, the lab that changes the priority, the drug link and the improvement outcome */
+
+/* ─── Electrolytes ─── */
+LQX("k1", { cat: "lytes", labId: "k", cj: "act", sys: ["cardio"], drug: "furosemide", srcNote: "K⁺ card · Renal master pp. 7–8",
+  stem: "Furosemide 40 mg PO is due. This morning's K⁺ is 3.1 mEq/L (reference 3.5–5.0). The client also takes digoxin and reports leg cramps. What should the nurse do first?",
+  opts: ["Give furosemide and offer a banana", "Hold furosemide and report the K⁺ and symptoms to the provider", "Give furosemide and recheck K⁺ tomorrow", "Give half the furosemide dose"], key: 1, close: 0,
+  rx: { best: "K⁺ 3.1 is below 3.5; furosemide will lower it further and low K⁺ makes digoxin more toxic. Hold and report so replacement and a plan can be ordered.", second: "Food potassium is too slow and too small to correct 3.1 safely before a potassium-wasting dose.", cue: "Leg cramps + digoxin.", lab: "K⁺ 3.1 (below the 3.5 lower limit).", med: "Loop diuretics waste K⁺; low K⁺ potentiates digoxin.", out: "K⁺ back in range, cramps resolved, no new dysrhythmia." },
+  why: { 0: "Food can't safely correct this before another dose.", 2: "Delays action while giving a drug that lowers K⁺ further.", 3: "Nurses don't change doses without an order." } });
+LQX("k2", { cat: "lytes", labId: "k", cj: "recognize", sys: ["cardio", "uri"], drug: "spironolactone", srcNote: "K⁺ card · CV packet (K-sparing diuretics)",
+  stem: "A client with heart failure takes lisinopril, spironolactone and a 'salt substitute'. K⁺ is 6.1 mEq/L (reference 3.5–5.0). Which finding is most concerning?",
+  opts: ["Ankle edema 1+", "Peaked T waves on the monitor", "Dry cough", "BP 108/64"], key: 1, close: 3,
+  rx: { best: "Peaked T waves show the high K⁺ is affecting cardiac conduction — this can progress to heart block or VF. Report immediately.", second: "BP 108/64 is acceptable for HF on these drugs and is not immediately dangerous.", cue: "Three K⁺-raising factors together (ACE inhibitor, K-sparing diuretic, KCl salt substitute).", lab: "K⁺ 6.1, above 5.0.", med: "Less aldosterone (ACE-I) + aldosterone block (spironolactone) + added KCl.", out: "K⁺ back below 5.0, normal T waves." },
+  why: { 0: "Mild edema is expected in HF.", 2: "ACE-inhibitor cough is a nuisance, not an emergency.", 3: "Low-normal BP isn't the most dangerous finding." } });
+LQX("k3", { cat: "lytes", labId: "k", cj: "act", sys: ["cardio"], drug: "kcl", srcNote: "K⁺ card",
+  stem: "Potassium chloride replacement is ordered for K⁺ 3.0 mEq/L. Which actions are appropriate? Select all that apply.",
+  opts: ["Give IV potassium diluted on an infusion pump per policy", "Give IV potassium by slow IV push over 5 minutes", "Assess urine output before giving potassium", "Tell the client to report burning at the IV site", "Crush the extended-release tablet to make it easier to swallow"], key: [0, 2, 3],
+  rx: { best: "IV KCl must be diluted and pumped, never pushed. Adequate urine output matters because K⁺ is cleared by the kidneys. Burning at the site can mean infiltration or phlebitis.", second: "IV push is a fatal error — a bolus of potassium can stop the heart.", cue: "Replacement order with IV access.", lab: "K⁺ 3.0, below 3.5.", med: "Potassium is cleared by the kidney; poor output → accumulation.", out: "Repeat K⁺ in range without hyperkalemia." },
+  why: { 1: "Never give potassium by IV push.", 4: "Crushing ER tablets causes GI injury and dose dumping." } });
+LQX("na1", { cat: "lytes", labId: "na", cj: "analyze", sys: ["psych"], drug: "sertraline", srcNote: "Na⁺ card",
+  stem: "A 78-year-old started sertraline 2 weeks ago and is now confused with a headache. Na⁺ is 124 mEq/L (reference 135–145). Which explanation is most likely?",
+  opts: ["Serotonin syndrome", "SSRI-associated SIADH causing dilutional hyponatremia", "Dehydration from poor intake", "Expected adjustment period to the antidepressant"], key: 1, close: 0,
+  rx: { best: "SSRIs can cause SIADH in older adults — water is retained, sodium is diluted, and the brain swells (confusion, headache).", second: "Serotonin syndrome causes agitation, hyperthermia, clonus and diarrhea — not isolated low sodium.", cue: "Older age + new SSRI + confusion.", lab: "Na⁺ 124, well below 135.", med: "SSRIs → increased ADH effect.", out: "Na⁺ rising slowly toward range, clearer mentation." },
+  why: { 0: "Doesn't explain hyponatremia.", 2: "Dehydration usually raises sodium.", 3: "New confusion with Na⁺ 124 is never 'expected'." } });
+LQX("ca1", { cat: "lytes", labId: "ca", cj: "act", sys: ["endo"], srcNote: "Ca²⁺ card · Renal master; MSK table",
+  stem: "The day after a total thyroidectomy, the client has tingling around the mouth and a positive Chvostek sign. Total calcium 7.6 mg/dL (reference 8.5–10.5). What is the priority?",
+  opts: ["Encourage dairy at the next meal", "Assess airway and breathing, then report immediately", "Apply a warm compress to the neck", "Recheck calcium tomorrow morning"], key: 1, close: 0,
+  rx: { best: "Hypocalcemia after thyroidectomy (parathyroid injury) can cause laryngospasm. Check the airway and get IV calcium gluconate ordered quickly.", second: "Dietary calcium is too slow for symptomatic hypocalcemia.", cue: "Perioral tingling + Chvostek sign after neck surgery.", lab: "Ca²⁺ 7.6, below 8.5.", med: "IV calcium gluconate is the usual treatment.", out: "Tingling resolves, Chvostek negative, calcium in range." },
+  why: { 0: "Too slow.", 2: "Doesn't treat the problem.", 3: "Delays treatment of a potential airway emergency." } });
+LQX("mg1", { cat: "lytes", labId: "mg", cj: "act", sys: ["mat"], drug: "magsulfate", srcNote: "Mg²⁺ card · Maternal packet",
+  stem: "A client with preeclampsia is on IV magnesium sulfate. RR 9/min, patellar reflexes absent, urine output 20 mL/h. What is the priority action?",
+  opts: ["Document and recheck in 1 hour", "Stop the magnesium infusion and call for help per protocol", "Increase the IV fluid rate", "Give the next scheduled dose of labetalol"], key: 1, close: 2,
+  rx: { best: "Absent reflexes, RR < 12 and low urine output are signs of magnesium toxicity. Stop the infusion, support breathing and have calcium gluconate ready.", second: "Fluids won't reverse magnesium toxicity and can worsen pulmonary edema in preeclampsia.", cue: "Absent DTRs + RR 9.", lab: "Low urine output means magnesium is not being cleared — the level is rising.", med: "Magnesium depresses neuromuscular transmission; calcium gluconate is the antidote.", out: "Reflexes return, RR ≥ 12, adequate urine output." },
+  why: { 0: "Respiratory arrest can follow.", 3: "BP medicine doesn't address toxicity." } });
+LQX("mg2", { cat: "lytes", labId: "mg", cj: "analyze", sys: ["cardio"], srcNote: "Mg²⁺ card · Renal master (low Mg hinders K⁺ repletion)",
+  stem: "After 2 days of KCl replacement, a client with alcohol use disorder still has K⁺ 3.2 mEq/L. Which lab result best explains why?",
+  opts: ["Mg²⁺ 1.1 mg/dL (reference 1.7–2.4)", "Na⁺ 138 mEq/L", "Glucose 104 mg/dL", "Albumin 3.6 g/dL"], key: 0, close: 3,
+  rx: { best: "Low magnesium makes the kidney keep wasting potassium, so K⁺ won't stay up until Mg²⁺ is replaced.", second: "Albumin 3.6 is normal and doesn't affect potassium.", cue: "Alcohol use + K⁺ that won't correct.", lab: "Mg²⁺ 1.1, below 1.7.", med: "Replace magnesium with potassium per order.", out: "K⁺ and Mg²⁺ both in range." },
+  why: { 1: "Normal.", 2: "Normal and unrelated." } });
+LQX("ca2", { cat: "lytes", labId: "ca", cj: "analyze", sys: ["cardio"], drug: "hctz", srcNote: "Ca²⁺ card",
+  stem: "Which medication is most likely to RAISE a client's serum calcium?",
+  opts: ["Furosemide", "Hydrochlorothiazide", "Magnesium sulfate (prolonged use)", "Alendronate"], key: 1, close: 0,
+  rx: { best: "Thiazides reduce calcium excretion, so serum calcium can rise.", second: "Loop diuretics do the opposite — they increase calcium loss ('loops lose calcium').", cue: "Diuretic class matters.", lab: "Calcium trend on a thiazide.", med: "Thiazide → less urinary calcium loss.", out: "Calcium stays within range on follow-up." },
+  why: { 0: "Loops lower calcium.", 2: "Prolonged use lowers calcium (course).", 3: "Bisphosphonates can lower calcium." } });
+
+/* ─── Kidney ─── */
+LQX("cr1", { cat: "renal", labId: "cr", cj: "act", sys: ["infect", "uri"], drug: "gentamicin", srcNote: "Creatinine card · Deck p. 51",
+  stem: "Day 5 of IV gentamicin: creatinine has risen from 0.9 to 1.6 mg/dL (reference 0.6–1.3), urine output fell to 25 mL/h, and the client reports ringing in the ears. The next dose is due now. What should the nurse do?",
+  opts: ["Give the dose and increase oral fluids", "Hold the dose and report the creatinine, output and tinnitus", "Give the dose and draw a trough afterward", "Give acetaminophen for the tinnitus and continue therapy"], key: 1, close: 2,
+  rx: { best: "Rising creatinine, low output and tinnitus point to nephro- and ototoxicity. Hold and report — the prescriber/pharmacist will check a level and adjust or change therapy.", second: "Troughs are drawn BEFORE a dose; giving the dose first adds drug to a failing kidney.", cue: "Tinnitus + falling urine output.", lab: "Creatinine up 0.7 mg/dL (≥ 0.3 in 48 h meets an AKI criterion).", med: "Aminoglycosides accumulate when kidney function falls.", out: "Creatinine back toward baseline, adequate urine output, no further hearing change." },
+  why: { 0: "Fluids don't make a toxic dose safe.", 3: "Masks a toxicity sign." } });
+LQX("cr2", { cat: "renal", labId: "egfr", cj: "act", sys: ["endo", "uri"], drug: "metformin", srcNote: "eGFR card",
+  stem: "A client taking metformin is scheduled for a CT scan with iodinated contrast. eGFR is 38 mL/min/1.73 m². What should the nurse do?",
+  opts: ["Give metformin as usual — contrast doesn't interact", "Clarify the metformin plan with the provider per the contrast protocol", "Double the metformin dose after the scan", "Switch the client to glipizide"], key: 1, close: 0,
+  rx: { best: "With reduced kidney function, metformin is commonly held around iodinated contrast per protocol because contrast can worsen kidney function and metformin then accumulates (lactic acidosis risk).", second: "Giving it as usual ignores the eGFR and the protocol.", cue: "Contrast + metformin + reduced kidney function.", lab: "eGFR 38 (between 30 and 60).", med: "Metformin is renally cleared.", out: "Kidney function rechecked and stable before metformin resumes." },
+  why: { 2: "Never adjust doses without an order.", 3: "Nurses don't switch drugs." } });
+LQX("bun1", { cat: "renal", labId: "bunratio", cj: "analyze", sys: ["gi", "blood"], srcNote: "BUN:Cr card",
+  stem: "A client on aspirin and ibuprofen has BUN 46 mg/dL (reference 7–20), creatinine 1.1 mg/dL (reference 0.6–1.3) and black stools. What is the most likely explanation?",
+  opts: ["Intrinsic kidney failure", "Upper GI bleeding with digested blood raising BUN", "High-protein diet only", "Lab error"], key: 1, close: 0,
+  rx: { best: "A high BUN with a normal creatinine plus melena suggests upper GI bleeding — digested blood is a protein load. NSAIDs and aspirin are risk factors.", second: "Kidney failure would raise creatinine too.", cue: "Black tarry stools on NSAIDs.", lab: "BUN:Cr ratio ≈ 42:1 with normal creatinine.", med: "NSAIDs/aspirin injure the gastric mucosa.", out: "Bleeding controlled, stable Hgb, BUN falling." },
+  why: { 2: "Doesn't explain melena.", 3: "Don't dismiss a result that fits the symptoms." } });
+LQX("uo1", { cat: "renal", labId: "uo", cj: "recognize", sys: ["uri"], fmt: "mc", srcNote: "Urine output card · Renal master p. 7", calc: true,
+  stem: "An 80-kg adult had 160 mL of urine over the last 6 hours. Using 0.5 mL/kg/h as the threshold, what is the hourly output per kilogram, and is it adequate?",
+  opts: ["0.33 mL/kg/h — below threshold", "0.5 mL/kg/h — adequate", "2 mL/kg/h — adequate", "26.7 mL/kg/h — adequate"], key: 0, close: 1,
+  rx: { best: "160 mL ÷ 6 h = 26.7 mL/h; 26.7 ÷ 80 kg = 0.33 mL/kg/h — below 0.5. Check the catheter/bladder, then report.", second: "0.5 would require 40 mL/h (80 × 0.5) — this client is making less.", cue: "Weight-based math, not the 30 mL/h shortcut.", lab: "Urine output trend.", med: "Low output means renally cleared drugs may accumulate.", out: "Output ≥ 0.5 mL/kg/h after the cause is treated." },
+  why: { 2: "Math error (divided wrong).", 3: "That's mL/h, not per kg." } });
+LQX("egfr2", { cat: "renal", labId: "egfr", cj: "act", sys: ["cardio", "uri"], drug: "enoxaparin", srcNote: "eGFR card",
+  stem: "Enoxaparin 1 mg/kg subcut every 12 hours is ordered for a client whose creatinine clearance is 22 mL/min. What should the nurse do?",
+  opts: ["Give the dose as ordered", "Clarify the dose with the prescriber or pharmacist before giving", "Give it IV instead", "Order an INR to monitor it"], key: 1, close: 3,
+  rx: { best: "Enoxaparin is renally cleared; with CrCl < 30 the dose is usually adjusted. Clarify before giving.", second: "INR doesn't monitor enoxaparin; anti-Xa is used only in selected situations.", cue: "Very low kidney clearance.", lab: "CrCl 22 mL/min.", med: "LMWH accumulates in kidney failure → bleeding.", out: "A renally adjusted order and no bleeding." },
+  why: { 0: "Risk of accumulation and bleeding.", 2: "Route changes need an order." } });
+
+/* ─── Liver ─── */
+LQX("lv1", { cat: "liver", labId: "alt", cj: "analyze", sys: ["pain"], drug: "acetaminophen", srcNote: "ALT card · Pain packet (acetaminophen)", calc: true,
+  stem: "A client took acetaminophen 1,000 mg every 6 hours AND a combination cold tablet containing 325 mg acetaminophen 4 times a day. What was the total daily acetaminophen, and how does it compare with the adult maximum taught in the course?",
+  opts: ["5,300 mg — above the 4 g maximum", "4,000 mg — at the maximum", "1,300 mg — well below", "5,300 mg — within limits for most adults"], key: 0, close: 1,
+  rx: { best: "1,000 × 4 = 4,000 mg + 325 × 4 = 1,300 mg → 5,300 mg/day, above the 4 g maximum. Hidden acetaminophen in combination products is a common cause of overdose.", second: "4,000 mg counts only the plain tablets and misses the cold medicine.", cue: "Two products with the same ingredient.", lab: "Watch ALT/AST and INR over the next 2–4 days.", med: "Acetaminophen hepatotoxicity; antidote acetylcysteine.", out: "Normal ALT/AST and INR on follow-up." },
+  why: { 2: "Counts only one product's single dose total.", 3: "5.3 g exceeds the maximum." } });
+LQX("lv2", { cat: "liver", labId: "ast", cj: "act", sys: ["infect"], drug: "isoniazid", srcNote: "AST card",
+  stem: "Six weeks into isoniazid therapy, a client reports anorexia, nausea and dark urine. AST 240 U/L (reference 10–40). What should the nurse do?",
+  opts: ["Encourage small frequent meals and continue", "Hold the next dose and report the symptoms and AST", "Give vitamin B6 and continue", "Tell the client dark urine is expected"], key: 1, close: 2,
+  rx: { best: "Symptoms plus a several-fold AST rise suggest drug-induced hepatitis. Hold per order and report promptly.", second: "Pyridoxine prevents neuropathy — it doesn't treat liver injury.", cue: "Dark urine + anorexia.", lab: "AST 240, six times the upper limit.", med: "Isoniazid hepatotoxicity (higher with alcohol, older age).", out: "Symptoms resolve and enzymes fall after the change." },
+  why: { 0: "Continuing risks liver failure.", 3: "Dark urine is expected with rifampin (orange), not this." } });
+LQX("lv3", { cat: "cardiac", labId: "ldl", cj: "recognize", sys: ["cardio"], drug: "atorvastatin", srcNote: "LDL card · Deck pp. 72–73",
+  stem: "A client on atorvastatin reports new diffuse muscle aching and tea-colored urine. Which action is best?",
+  opts: ["Reassure that statin aches are common", "Hold the statin and report; expect CK and kidney tests", "Give ibuprofen for the muscle pain", "Increase fluid intake and continue the statin"], key: 1, close: 0,
+  rx: { best: "Muscle pain with dark urine suggests rhabdomyolysis — a serious statin effect that can injure the kidneys. Hold and report.", second: "Mild aches can occur, but dark urine changes this to an urgent problem.", cue: "Tea-colored urine.", lab: "CK and creatinine are ordered when muscle symptoms appear (not routinely).", med: "Statin myopathy.", out: "CK falling, normal urine color, stable creatinine." },
+  why: { 2: "NSAIDs add kidney risk.", 3: "Continuing the statin is unsafe." } });
+
+/* ─── Coagulation ─── */
+LQX("inr1", { cat: "coag", labId: "inr", cj: "act", sys: ["cardio", "blood"], drug: "warfarin", srcNote: "INR card · CV packet (warfarin)",
+  stem: "A client on warfarin for atrial fibrillation (goal INR 2–3) started SMX-TMP 4 days ago. INR today is 4.8. No bleeding is seen. What should the nurse do?",
+  opts: ["Give warfarin — no bleeding means it's safe", "Hold warfarin and report the INR and the new antibiotic", "Give vitamin K 10 mg IV now", "Give half the warfarin dose"], key: 1, close: 2,
+  rx: { best: "INR 4.8 is above the 2–3 goal; SMX-TMP strongly increases warfarin's effect. Hold and report; the prescriber decides on vitamin K and the plan.", second: "Vitamin K needs an order, and a high IV dose isn't routine without bleeding.", cue: "New antibiotic 4 days ago.", lab: "INR 4.8 against a goal of 2–3.", med: "SMX-TMP inhibits warfarin metabolism.", out: "INR back in 2–3 without bleeding." },
+  why: { 0: "High bleeding risk even without visible bleeding.", 3: "Dose changes require an order." } });
+LQX("inr2", { cat: "coag", labId: "inr", cj: "evaluate", sys: ["cardio"], drug: "warfarin", srcNote: "INR card",
+  stem: "A client with a mechanical mitral valve on warfarin has INR 2.6. The client's target is 2.5–3.5. How should the nurse interpret this?",
+  opts: ["Too high — hold the dose", "Within the client's target", "Too low — expect a dose increase", "Not meaningful without a PT"], key: 1, close: 0,
+  rx: { best: "Mechanical valves usually need a higher target (2.5–3.5 in the course packet). 2.6 is inside it.", second: "2.6 would be 'in range' even for 2–3; it isn't high for this client.", cue: "Mechanical valve indication.", lab: "INR judged against the client's own target, not the ~1.0 'normal'.", med: "Warfarin goal depends on indication.", out: "INR stays in target, no clots or bleeding." },
+  why: { 2: "It's inside the target.", 3: "INR is the standardized way to read PT." } });
+LQX("pt3", { cat: "coag", labId: "aptt", cj: "act", sys: ["cardio", "blood"], drug: "heparin", srcNote: "aPTT card · CV packet (heparin)",
+  stem: "A heparin infusion protocol targets aPTT 60–85 seconds. Six hours after a rate increase the aPTT is 118 seconds; no bleeding. Which action is correct?",
+  opts: ["Continue the current rate", "Follow the protocol for a high aPTT (typically hold, then reduce the rate) and report", "Give protamine immediately", "Increase the rate"], key: 1, close: 2,
+  rx: { best: "118 s is above the protocol range. The protocol directs the hold time and rate reduction; assess for bleeding and report.", second: "Protamine is for significant bleeding or urgent reversal, not a high aPTT alone.", cue: "Timed draw after a rate change.", lab: "aPTT 118 vs target 60–85.", med: "Heparin effect is dose-dependent.", out: "Next aPTT in range, no bleeding." },
+  why: { 0: "Leaves the client over-anticoagulated.", 3: "Wrong direction." } });
+LQX("pt4", { cat: "coag", labId: "plt", cj: "recognize", sys: ["blood", "cardio"], drug: "heparin", srcNote: "Platelet card",
+  stem: "Day 8 of heparin: platelets 84,000/mm³ (baseline 260,000; reference 150,000–400,000) and a new cool, pale foot. What does the nurse suspect?",
+  opts: ["Expected heparin effect", "Heparin-induced thrombocytopenia with arterial clot", "Iron-deficiency anemia", "Over-anticoagulation that needs protamine"], key: 1, close: 3,
+  rx: { best: "A platelet fall > 50% 5–10 days into heparin with a new clot is classic HIT — paradoxically clot-forming. Stop heparin per order and report emergently.", second: "Protamine reverses heparin's anticoagulant effect; HIT needs heparin stopped and a non-heparin anticoagulant.", cue: "Timing (day 8) + new limb ischemia.", lab: "Platelets down ~68% from baseline.", med: "Heparin-antibody complexes activate platelets.", out: "Platelets recovering, limb perfusion restored." },
+  why: { 0: "Low platelets are not an intended effect.", 2: "Unrelated." } });
+LQX("pt5", { cat: "coag", labId: "antixa", cj: "analyze", sys: ["cardio"], srcNote: "Anti-Xa card", fmt: "sata",
+  stem: "Which statements about anticoagulant monitoring are accurate? Select all that apply.",
+  opts: ["IV unfractionated heparin is adjusted using aPTT or anti-Xa per protocol", "Warfarin is monitored with PT/INR", "Most clients on enoxaparin need routine anti-Xa levels", "Apixaban doses are adjusted to reach an INR of 2–3", "Anti-Xa may be ordered for enoxaparin in kidney impairment, obesity or pregnancy"], key: [0, 1, 4],
+  rx: { best: "UFH → aPTT/anti-Xa; warfarin → INR; LMWH → anti-Xa only in selected situations; DOACs are not dosed by INR.", second: "Routine LMWH monitoring isn't needed for most clients.", cue: "Match each drug to its test.", lab: "Use the test that actually reflects the drug.", med: "Different mechanisms, different tests.", out: "No bleeding or clotting events." },
+  why: { 2: "Only selected situations.", 3: "INR doesn't guide DOACs." } });
+LQX("pt6", { cat: "coag", labId: "aptt", cj: "act", sys: ["cardio"], drug: "heparin", srcNote: "aPTT card",
+  stem: "Where should blood for an aPTT be drawn in a client with heparin infusing in the left forearm?",
+  opts: ["From the left-arm IV after pausing heparin 1 minute", "From the right arm", "From the heparin line's flush port", "Anywhere — the site doesn't matter"], key: 1, close: 0,
+  rx: { best: "Draw from the opposite arm so heparin in the line doesn't contaminate the sample and falsely prolong the aPTT.", second: "A 1-minute pause doesn't clear heparin from the line.", cue: "Infusion site.", lab: "A contaminated sample would falsely show a high aPTT.", med: "Heparin in the line.", out: "Accurate aPTT that matches the client's status." },
+  why: { 2: "Contaminated sample.", 3: "Site matters." } });
+LQX("dd1", { cat: "coag", labId: "fib", cj: "prioritize", sys: ["blood"], srcNote: "Fibrinogen card · Blood packet (DIC)",
+  stem: "A septic client is oozing from IV sites. Platelets 38,000/mm³, fibrinogen 90 mg/dL (reference 200–400), D-dimer markedly elevated, PT prolonged. Which condition do these results suggest?",
+  opts: ["Heparin-induced thrombocytopenia", "Disseminated intravascular coagulation", "Vitamin K deficiency only", "Iron-deficiency anemia"], key: 1, close: 0,
+  rx: { best: "Consumption of platelets and fibrinogen with high D-dimer and prolonged PT in a septic client fits DIC. Bleeding precautions; report urgently.", second: "HIT causes low platelets with CLOTS, usually without low fibrinogen or prolonged PT.", cue: "Sepsis + oozing everywhere.", lab: "Low fibrinogen is the key differentiator.", med: "Blood products and treating the cause; heparin only in selected cases.", out: "Rising fibrinogen and platelets, less bleeding." },
+  why: { 2: "Wouldn't drop fibrinogen and platelets.", 3: "Unrelated pattern." } });
+
+/* ─── CBC ─── */
+LQX("anc1", { cat: "cbc", labId: "anc", cj: "recognize", sys: ["blood"], calc: true, srcNote: "ANC card · Blood packet",
+  stem: "WBC 2,400/mm³ with 15% segmented neutrophils and 5% bands. What is the ANC?",
+  opts: ["480/mm³", "360/mm³", "1,200/mm³", "2,040/mm³"], key: 0, close: 1,
+  rx: { best: "ANC = 2,400 × (0.15 + 0.05) = 480/mm³ — severe neutropenia (< 500).", second: "360 uses segs only and forgets bands.", cue: "Include both segs and bands.", lab: "ANC < 500 = highest infection risk.", med: "Chemotherapy, clozapine and others lower ANC.", out: "ANC recovering above 1,500; no fever." },
+  why: { 2: "Wrong multiplication.", 3: "Uses lymphocytes/remaining cells." } });
+LQX("anc2", { cat: "cbc", labId: "anc", cj: "act", sys: ["psych", "blood"], drug: "clozapine", srcNote: "ANC card · Psych packet",
+  stem: "A client on clozapine has a sore throat and temperature 38.3 °C (100.9 °F). What should the nurse do first?",
+  opts: ["Give acetaminophen and recheck temperature in 4 hours", "Hold the clozapine and report; anticipate a stat CBC with ANC", "Encourage warm salt-water gargles", "Give the dose — fever isn't related to clozapine"], key: 1, close: 0,
+  rx: { best: "Fever and sore throat on clozapine can be agranulocytosis — a medical emergency. Hold and report for a stat ANC.", second: "Treating the fever hides the most important sign.", cue: "Infection signs on a drug known to lower ANC.", lab: "ANC decides whether clozapine can continue.", med: "Clozapine-induced neutropenia/agranulocytosis.", out: "ANC acceptable or infection treated with the drug stopped." },
+  why: { 2: "Comfort measure only.", 3: "Clozapine can cause life-threatening neutropenia." } });
+LQX("hgb1", { cat: "cbc", labId: "hgb", cj: "prioritize", sys: ["blood", "cardio"], drug: "enoxaparin", fmt: "order", srcNote: "Hgb card",
+  stem: "Post-op day 2 on enoxaparin: Hgb 7.4 g/dL (yesterday 9.0; reference 12–16), HR 118, dizzy when standing. Put the nurse's actions in priority order.",
+  opts: ["Keep the client in bed with the call light and fall precautions", "Check vitals and assess the wound, stool and urine for bleeding", "Report the Hgb trend and findings to the provider", "Hold the next enoxaparin dose per the provider's direction", "Reassess vitals and Hgb after the ordered interventions"],
+  rx: { best: "Safety first (dizzy + anticoagulated), then a quick focused assessment, then report with data; the anticoagulant decision follows the report; then evaluate.", second: "Reporting before you have vitals and bleeding findings gives the provider less to act on, but safety comes even before that.", cue: "Dizziness + tachycardia.", lab: "Hgb fell 1.6 g/dL in a day.", med: "LMWH bleeding risk.", out: "Stable vitals and Hgb, bleeding source controlled." } });
+LQX("plt2", { cat: "cbc", labId: "plt", cj: "act", sys: ["blood"], fmt: "sata", srcNote: "Platelet card · Blood packet",
+  stem: "Platelets are 32,000/mm³ (reference 150,000–400,000). Which nursing actions are appropriate? Select all that apply.",
+  opts: ["Use a soft toothbrush", "Take rectal temperatures for accuracy", "Apply pressure to venipuncture sites for 5 minutes or longer", "Avoid IM injections when possible", "Offer ibuprofen for headache"], key: [0, 2, 3],
+  rx: { best: "Bleeding precautions: gentle oral care, prolonged pressure, avoid IM injections and rectal procedures, avoid NSAIDs/aspirin.", second: "Rectal temperatures can injure the mucosa and cause bleeding.", cue: "Platelets < 50,000.", lab: "Below 50,000, minor trauma causes bleeding (course).", med: "NSAIDs impair platelet function.", out: "No new bleeding; platelets recovering." },
+  why: { 1: "Mucosal trauma.", 4: "Antiplatelet effect." } });
+
+/* ─── Endocrine ─── */
+LQX("g1", { cat: "endo", labId: "fglu", cj: "act", sys: ["endo"], drug: "regular", srcNote: "Glucose card",
+  stem: "At 0830 a client who received regular insulin at 0730 is shaky and sweaty; the breakfast tray hasn't arrived. Fingerstick 58 mg/dL (reference 70–99). The client is alert and can swallow. What should the nurse do first?",
+  opts: ["Give 15 g of fast-acting carbohydrate, such as 4 oz of juice", "Give glucagon 1 mg IM", "Call the provider and wait for orders", "Recheck the glucose in 1 hour"], key: 0, close: 1,
+  rx: { best: "Alert and able to swallow → 15 g fast carbohydrate now, recheck in 15 minutes, repeat until ≥ 70, then a meal.", second: "Glucagon is for clients who can't safely swallow or are unconscious.", cue: "Alert, can swallow.", lab: "Glucose 58, below 70.", med: "Regular insulin peaks ~2–4 h; no meal → low.", out: "Glucose ≥ 70 at the 15-minute recheck, symptoms gone." },
+  why: { 2: "Treat first; hypoglycemia worsens quickly.", 3: "Far too long to wait." } });
+LQX("g2", { cat: "endo", labId: "rglu", cj: "act", sys: ["endo"], drug: "lispro", srcNote: "Random glucose card",
+  stem: "A client is NPO for surgery. Fingerstick 128 mg/dL. Lispro 6 units with breakfast is scheduled. What should the nurse do?",
+  opts: ["Give the lispro as scheduled", "Hold the mealtime lispro and clarify the insulin plan with the provider", "Give half the lispro", "Give the lispro with an IV dextrose bolus"], key: 1, close: 2,
+  rx: { best: "Mealtime (rapid-acting) insulin covers food. With no meal coming, giving it risks hypoglycemia — hold and clarify.", second: "Dose changes need an order; half a dose without food can still cause a low.", cue: "NPO.", lab: "Glucose 128 — not high enough to need correction by itself.", med: "Rapid-acting insulin onset ~15 min.", out: "Glucose stays in target peri-op." },
+  why: { 0: "No meal → hypoglycemia risk.", 3: "Not an order." } });
+LQX("g3", { cat: "endo", labId: "fglu", cj: "analyze", sys: ["endo", "cardio"], drug: "metoprolol", srcNote: "Glucose card",
+  stem: "A client with diabetes takes insulin and metoprolol. Glucose is 52 mg/dL but the client denies shakiness and HR is 64. Which explanation fits best?",
+  opts: ["The meter is wrong because there are no symptoms", "Beta blockers can mask the adrenergic warning signs of hypoglycemia", "Metoprolol causes high blood sugar", "Glucose of 52 is acceptable for this client"], key: 1, close: 0,
+  rx: { best: "Beta blockers blunt tremor and tachycardia — the early warning signs — so lows can go unnoticed. Treat the low and teach the client to rely on meter checks and sweating.", second: "Assuming a meter error delays treatment; recheck only while treating.", cue: "Low glucose without symptoms on a beta blocker.", lab: "Glucose 52 (< 54 is clinically significant).", med: "Beta-adrenergic blockade.", out: "Glucose ≥ 70 after treatment." },
+  why: { 2: "Not the main issue here.", 3: "Never acceptable." } });
+LQX("t1", { cat: "endo", labId: "tsh", cj: "recognize", sys: ["endo"], drug: "levothyroxine", srcNote: "TSH card · Deck p. 58",
+  stem: "An 82-year-old on levothyroxine has HR 122, insomnia and 4-kg weight loss. TSH 0.04 mIU/L (reference 0.4–4.0). How should the nurse interpret this?",
+  opts: ["Under-replacement — dose too low", "Over-replacement — dose likely too high", "Normal response to therapy", "Primary hypothyroidism worsening"], key: 1, close: 0,
+  rx: { best: "Very low TSH with hyperthyroid symptoms means too much thyroid hormone. Report before the next dose — older adults are at high risk of dysrhythmias and angina.", second: "Under-replacement gives a HIGH TSH with fatigue, cold intolerance and bradycardia.", cue: "Tachycardia + weight loss.", lab: "TSH far below 0.4 — the pituitary is 'quiet' because hormone is high.", med: "Levothyroxine excess.", out: "TSH back in range ~6–8 weeks after a dose reduction; HR normal." },
+  why: { 2: "Symptoms aren't normal.", 3: "Hypothyroid would raise TSH." } });
+LQX("t2", { cat: "endo", labId: "wbc", cj: "act", sys: ["endo", "blood"], drug: "methimazole", srcNote: "WBC card",
+  stem: "A client on methimazole calls with a sore throat and fever. What should the nurse advise?",
+  opts: ["Gargle and rest; call if it lasts a week", "Stop methimazole and come in today for a CBC — call the prescriber now", "Double the next dose", "Take an antibiotic left over from last year"], key: 1, close: 0,
+  rx: { best: "Sore throat with fever can be agranulocytosis from antithyroid drugs — needs same-day evaluation and a CBC.", second: "Waiting a week can be fatal if the ANC is very low.", cue: "Sore throat + fever.", lab: "CBC with differential/ANC.", med: "Methimazole/PTU agranulocytosis.", out: "Normal ANC or prompt treatment." },
+  why: { 2: "Never.", 3: "Unsafe." } });
+LQX("g4", { cat: "endo", labId: "a1c", cj: "evaluate", sys: ["endo"], drug: "metformin", srcNote: "A1c card",
+  stem: "Which result best shows that a client's diabetes treatment plan has worked over the past 3 months?",
+  opts: ["Fasting glucose 96 mg/dL this morning", "A1c fell from 9.2% to 7.0%", "No hypoglycemia this week", "Weight down 1 kg"], key: 1, close: 0,
+  rx: { best: "A1c reflects average glucose over ~3 months — the right measure for a 3-month outcome.", second: "One fasting value shows today only.", cue: "'Over the past 3 months'.", lab: "A1c trend.", med: "Metformin lowers A1c ~1–1.5%.", out: "A1c near the individualized goal (often < 7%)." },
+  why: { 2: "Safety, not effectiveness.", 3: "Helpful, but not glycemic control." } });
+LQX("g5", { cat: "endo", labId: "fglu", cj: "analyze", sys: ["endo", "resp"], drug: "prednisone", srcNote: "Glucose card",
+  stem: "A client with type 2 diabetes starts prednisone 40 mg daily for COPD. Which change should the nurse anticipate?",
+  opts: ["Lower blood glucose", "Higher blood glucose, especially in the afternoon and evening", "Higher potassium", "Lower white blood cell count"], key: 1, close: 3,
+  rx: { best: "Corticosteroids raise glucose (insulin resistance, more glucose from the liver) — often peaking in the afternoon after a morning dose. Monitor and use ordered insulin.", second: "Steroids RAISE WBC (demargination), not lower it.", cue: "High-dose steroid + diabetes.", lab: "Fingerstick glucose trend.", med: "Steroid-induced hyperglycemia.", out: "Glucose in target with the adjusted plan." },
+  why: { 0: "Opposite.", 2: "Steroids tend to lower K⁺." } });
+
+/* ─── ABG ─── */
+LQX("abg1", { cat: "abg", labId: "ph", cj: "analyze", sys: ["resp", "pain"], drug: "morphine", srcNote: "pH card · ROME",
+  stem: "After IV morphine, a client's RR is 8/min. ABG: pH 7.28, PaCO₂ 58 mmHg, HCO₃ 25 mEq/L (references 7.35–7.45, 35–45, 22–26). Interpret the ABG.",
+  opts: ["Respiratory acidosis, uncompensated", "Metabolic acidosis, compensated", "Respiratory alkalosis, partially compensated", "Metabolic alkalosis, uncompensated"], key: 0, close: 1,
+  rx: { best: "pH low (acidosis), PaCO₂ high (respiratory cause, moves opposite to pH), HCO₃ normal (no compensation yet).", second: "Metabolic acidosis would show a low HCO₃.", cue: "Slow breathing after an opioid.", lab: "PaCO₂ 58 is the abnormal value matching the pH.", med: "Opioids depress the respiratory drive; naloxone reverses.", out: "RR ≥ 12, PaCO₂ falling, pH normalizing." },
+  why: { 2: "pH isn't alkalotic.", 3: "pH isn't alkalotic." } });
+LQX("abg2", { cat: "abg", labId: "hco3", cj: "analyze", sys: ["gi"], srcNote: "HCO₃ card",
+  stem: "After 3 days of vomiting: pH 7.52, PaCO₂ 47 mmHg, HCO₃ 35 mEq/L (references 7.35–7.45, 35–45, 22–26). Interpret.",
+  opts: ["Metabolic alkalosis, partially compensated", "Respiratory alkalosis, uncompensated", "Metabolic acidosis, fully compensated", "Respiratory acidosis, partially compensated"], key: 0, close: 1,
+  rx: { best: "pH high (alkalosis) and HCO₃ high in the same direction = metabolic. PaCO₂ rising (retaining acid) is partial compensation because pH is still abnormal.", second: "Respiratory alkalosis would show a LOW PaCO₂.", cue: "Loss of stomach acid.", lab: "HCO₃ 35 matches the pH direction.", med: "Antacids or loop diuretics can add to metabolic alkalosis.", out: "pH and HCO₃ normalize with fluids/electrolytes; K⁺ in range." },
+  why: { 2: "pH is high.", 3: "pH is high." } });
+LQX("abg3", { cat: "abg", labId: "ph", cj: "analyze", sys: ["endo", "resp"], fmt: "matrix", srcNote: "ABG cards · ROME",
+  stem: "Classify each ABG (references pH 7.35–7.45, PaCO₂ 35–45 mmHg, HCO₃ 22–26 mEq/L).",
+  rows: ["pH 7.25 · PaCO₂ 30 · HCO₃ 13 (DKA)", "pH 7.50 · PaCO₂ 28 · HCO₃ 23 (panic attack)", "pH 7.36 · PaCO₂ 60 · HCO₃ 33 (chronic COPD)", "pH 7.31 · PaCO₂ 40 · HCO₃ 18 (severe diarrhea)"],
+  cols: ["Respiratory acidosis", "Respiratory alkalosis", "Metabolic acidosis", "Metabolic alkalosis"], key: [2, 1, 0, 2],
+  rx: { best: "DKA: low pH + low HCO₃ (metabolic acidosis, lungs compensating with low PaCO₂). Panic: high pH + low PaCO₂ (respiratory alkalosis). COPD: high PaCO₂ with high HCO₃ and pH just inside range (respiratory acidosis, fully compensated — pH on the acid side). Diarrhea: low pH + low HCO₃ with normal PaCO₂ (metabolic acidosis, uncompensated).", second: "For the COPD client the HCO₃ is high, but it's the kidneys compensating for the CO₂ — pH 7.36 sits on the acid side of 7.40.", cue: "Match the abnormal value that moves with the pH.", lab: "Always start with pH.", med: "Opioids/sedatives push PaCO₂ up; diuretics/antacids push HCO₃ up.", out: "pH 7.35–7.45 after treating the cause." } });
+LQX("abg4", { cat: "abg", labId: "sao2", cj: "recognize", sys: ["resp"], srcNote: "SaO₂ card · Integumentary (CO poisoning)",
+  stem: "A client rescued from a house fire has SpO₂ 99%, a headache, nausea and confusion. Which statement is correct?",
+  opts: ["SpO₂ 99% rules out hypoxia", "Pulse oximetry can't detect carbon monoxide; give 100% oxygen per order and expect a carboxyhemoglobin level", "The confusion is from anxiety", "Give a sedative and recheck"], key: 1, close: 0,
+  rx: { best: "Pulse oximeters read carboxyhemoglobin as oxygenated hemoglobin. Treat suspected CO poisoning with 100% oxygen.", second: "A normal SpO₂ is falsely reassuring here.", cue: "Enclosed-space fire + headache/confusion.", lab: "Carboxyhemoglobin level (blood) — not SpO₂.", med: "100% O₂ shortens CO half-life.", out: "Headache and confusion resolve; COHb falls." },
+  why: { 2: "Dangerous assumption.", 3: "Sedation hides worsening hypoxia." } });
+
+/* ─── Cardiac & high-yield ─── */
+LQX("c1", { cat: "cardiac", labId: "trop", cj: "analyze", sys: ["cardio"], srcNote: "Troponin card · CV packet",
+  stem: "A client had chest pressure 1 hour ago. The first troponin is within the lab's reference limit. What is the best interpretation?",
+  opts: ["MI is ruled out", "It's too early to rule out MI — repeat troponin as scheduled and keep monitoring", "The client can be discharged", "Troponin isn't used for MI"], key: 1, close: 0,
+  rx: { best: "Troponin rises within ~3 h (course) and needs serial measurement — one early normal value doesn't exclude MI.", second: "Ruling out MI on one early value misses evolving infarctions.", cue: "Symptom onset 1 h ago.", lab: "Rise-and-fall pattern on serial draws.", med: "Aspirin/anticoagulants per protocol while evaluating.", out: "Serial troponins stay normal (or MI identified early)." },
+  why: { 2: "Unsafe.", 3: "It's the best marker per course." } });
+LQX("c2", { cat: "cardiac", labId: "bnp", cj: "evaluate", sys: ["cardio"], drug: "furosemide", srcNote: "BNP card",
+  stem: "Which set of findings best shows IV furosemide is working for acute heart failure?",
+  opts: ["K⁺ 3.6 mEq/L, Na⁺ 138 mEq/L", "Weight down 1.8 kg, fewer crackles, BNP 1,320 → 640 pg/mL", "BP 98/60, HR 104", "Urine output 30 mL/h"], key: 1, close: 0,
+  rx: { best: "Effectiveness = less fluid: weight down, lungs clearer, BNP falling.", second: "Electrolytes are SAFETY checks, not proof the diuretic is working.", cue: "'Working' = outcome question.", lab: "BNP trend with weight and lung sounds.", med: "Loop diuretic removes volume.", out: "Continued weight loss toward dry weight without low K⁺." },
+  why: { 2: "Could be over-diuresis.", 3: "Minimal output." } });
+LQX("c3", { cat: "cardiac", labId: "lact", cj: "evaluate", sys: ["infect"], srcNote: "Lactate card",
+  stem: "A septic client received 30 mL/kg of IV fluid. Which result best indicates improved tissue perfusion?",
+  opts: ["WBC 18,000 → 17,500/mm³", "Lactate 4.8 → 1.9 mmol/L", "Temperature 38.9 → 38.6 °C", "Blood cultures pending"], key: 1, close: 0,
+  rx: { best: "A falling lactate (< 2) shows tissues are getting oxygen again.", second: "WBC changes slowly and reflects infection, not perfusion.", cue: "Perfusion question.", lab: "Lactate trend.", med: "Fluids and vasopressors restore perfusion; antibiotics treat the source.", out: "Lactate < 2, MAP ≥ 65, urine output adequate." },
+  why: { 2: "Small temp change isn't perfusion.", 3: "Not a result." } });
+LQX("c4", { cat: "cardiac", labId: "nh3", cj: "act", sys: ["gi"], drug: "lactulose", srcNote: "Ammonia card",
+  stem: "A client with cirrhosis receives lactulose for high ammonia. Which outcome shows the therapy is effective?",
+  opts: ["One hard stool every 2 days", "2–3 soft stools per day with improved orientation", "Ammonia unchanged but less abdominal pain", "Watery stools 10 times a day"], key: 1, close: 3,
+  rx: { best: "Lactulose traps ammonia in the bowel; the goal is 2–3 soft stools daily and clearer thinking.", second: "Ten watery stools mean too much — dehydration and low K⁺ risk; report.", cue: "Mental status + stool count.", lab: "Ammonia trend helps, but mental status matters most.", med: "Lactulose acidifies the colon → NH₃ to NH₄⁺, excreted.", out: "Alert and oriented, 2–3 soft stools/day." },
+  why: { 0: "Not enough effect.", 2: "Doesn't show improvement in encephalopathy." } });
+
+/* ─── TDM ─── */
+LQX("li1", { cat: "tdm", labId: "lith", cj: "prioritize", sys: ["psych"], drug: "lithium", srcNote: "Lithium card · Deck p. 55; Psych packet",
+  stem: "A client on lithium (last level 0.9 mEq/L) has had diarrhea for 3 days and now has a coarse tremor and confusion. What is the priority?",
+  opts: ["Give the next dose with extra fluids", "Hold lithium, report the findings and anticipate a stat lithium level and electrolytes", "Give an antidiarrheal and continue lithium", "Encourage a low-sodium diet"], key: 1, close: 0,
+  rx: { best: "Fluid and sodium loss raise lithium levels; coarse tremor and confusion suggest toxicity. Hold and report.", second: "Fluids help, but another dose before a level risks worse toxicity.", cue: "Diarrhea + coarse tremor + confusion.", lab: "Expect a level > 1.5 mEq/L; check Na⁺ and creatinine.", med: "Lithium is handled like sodium by the kidney.", out: "Level back in range, neuro signs resolve." },
+  why: { 2: "Continuing lithium is unsafe.", 3: "Low sodium RAISES lithium." } });
+LQX("li2", { cat: "tdm", labId: "lith", cj: "analyze", sys: ["psych"], drug: "lithium", fmt: "sata", srcNote: "Lithium card",
+  stem: "Which factors can RAISE a client's lithium level? Select all that apply.",
+  opts: ["Starting ibuprofen for back pain", "Starting hydrochlorothiazide", "Heavy sweating during a heat wave", "Increasing dietary sodium", "Starting lisinopril"], key: [0, 1, 2, 4],
+  rx: { best: "NSAIDs, thiazides, ACE inhibitors and sodium/fluid loss all reduce lithium clearance.", second: "MORE sodium usually lowers lithium (the kidney excretes both).", cue: "Anything that dehydrates or makes the kidney hold sodium.", lab: "Lithium trough 12 h post-dose.", med: "Renal handling like sodium.", out: "Level stays in the prescribed range." },
+  why: { 3: "Higher sodium tends to lower lithium." } });
+LQX("dg1", { cat: "tdm", labId: "dig", cj: "analyze", sys: ["cardio"], drug: "digoxin", srcNote: "Digoxin card · CV packet",
+  stem: "A client's digoxin level is 1.3 ng/mL (reference 0.5–2.0). K⁺ is 2.9 mEq/L (reference 3.5–5.0). The client reports nausea and yellow-tinged vision; HR 50. What should the nurse conclude?",
+  opts: ["No toxicity because the level is in range", "Digoxin toxicity is likely — low potassium increases toxicity even at an in-range level", "The symptoms are from the hypokalemia only, not digoxin", "Give digoxin and potassium together"], key: 1, close: 0,
+  rx: { best: "Hypokalemia lets digoxin bind more strongly to heart cells; classic toxicity signs at an in-range level still mean toxicity. Hold and report.", second: "The level alone doesn't rule out toxicity — the symptoms and K⁺ matter.", cue: "Visual change + nausea + bradycardia.", lab: "K⁺ 2.9 changes the interpretation of the digoxin level.", med: "Loop diuretics often cause the low K⁺.", out: "K⁺ corrected, HR and symptoms back to baseline." },
+  why: { 2: "Visual changes point to digoxin.", 3: "Don't give digoxin with toxicity signs." } });
+LQX("dg2", { cat: "tdm", labId: "dig", cj: "act", sys: ["cardio"], drug: "digoxin", srcNote: "Digoxin card",
+  stem: "When should blood for a digoxin level be drawn relative to the dose?",
+  opts: ["1 hour after the dose", "Immediately before the dose or at least 6 hours after", "Any time — timing doesn't matter", "30 minutes after an IV dose"], key: 1, close: 0,
+  rx: { best: "Digoxin distributes slowly into tissue; levels drawn too soon after a dose are falsely high.", second: "A 1-hour level would overestimate the steady level.", cue: "Timing.", lab: "Accurate trough-like level.", med: "Slow distribution phase.", out: "A level that reflects the true tissue effect." },
+  why: { 2: "Timing matters.", 3: "Too early." } });
+LQX("ph1", { cat: "tdm", labId: "phen", cj: "analyze", sys: ["neuro"], drug: "phenytoin", srcNote: "Phenytoin card · Albumin card",
+  stem: "A malnourished client on phenytoin has albumin 2.0 g/dL (reference 3.5–5.0) and a total phenytoin level of 14 mcg/mL (reference 10–20). The client has nystagmus and ataxia. What is the best explanation?",
+  opts: ["The level is in range so the signs must be from something else", "Low albumin means more free phenytoin — toxicity is possible despite a 'normal' total level", "The client needs a higher dose", "Nystagmus is an expected therapeutic effect"], key: 1, close: 0,
+  rx: { best: "Phenytoin is protein-bound; with low albumin more drug is free and active. Report; a free level may be ordered.", second: "Dismissing classic toxicity signs because of the total level misses the albumin effect.", cue: "Nystagmus + ataxia.", lab: "Albumin 2.0 changes how to read the total level.", med: "Protein binding.", out: "Signs resolve after dose adjustment." },
+  why: { 2: "Would worsen toxicity.", 3: "It's a toxicity sign." } });
+LQX("gt1", { cat: "tdm", labId: "gent", cj: "act", sys: ["infect"], drug: "gentamicin", srcNote: "Gentamicin card · Deck p. 51",
+  stem: "Using the course targets (peak 5–10 mcg/mL, trough < 2 mcg/mL), a pre-dose gentamicin level returns 3.4 mcg/mL. What should the nurse do?",
+  opts: ["Give the dose — the peak will be fine", "Hold the dose and report the level", "Give the dose over a longer time", "Draw a peak and give the dose"], key: 1, close: 2,
+  rx: { best: "A pre-dose (trough) level above target means the drug isn't clearing — another dose risks kidney and ear toxicity. Hold and report.", second: "Slowing the infusion doesn't fix accumulation.", cue: "Pre-dose timing = trough.", lab: "Trough 3.4 vs goal < 2.", med: "Renal clearance of aminoglycosides.", out: "Trough below target after the interval/dose change; stable creatinine." },
+  why: { 0: "The trough is what's high.", 3: "Peak isn't the problem." } });
+LQX("vc1", { cat: "tdm", labId: "vanc", cj: "act", sys: ["infect"], drug: "vancomycin", srcNote: "Vancomycin card",
+  stem: "Fifteen minutes into an IV vancomycin infusion, the client's face, neck and chest turn red and itchy. BP 124/78, no wheezing. What should the nurse do first?",
+  opts: ["Stop or slow the infusion and report", "Give epinephrine IM", "Continue — it's expected", "Increase the rate to finish sooner"], key: 0, close: 1,
+  rx: { best: "This is a vancomycin infusion reaction from too-rapid infusion (not usually allergy). Stop/slow, report; it can be resumed over a longer time with premedication per order.", second: "Epinephrine is for anaphylaxis (hypotension, wheezing, airway swelling) — not present here.", cue: "Flushing early in the infusion with stable BP and no airway signs.", lab: "Creatinine and drug levels still guide dosing.", med: "Rate-related histamine release.", out: "Flushing resolves; infusion completed over ≥ 60 min." },
+  why: { 2: "Not acceptable to ignore.", 3: "Worsens the reaction." } });
+LQX("th1", { cat: "tdm", labId: "theo", cj: "analyze", sys: ["resp"], drug: "theophylline", srcNote: "Theophylline card · Med-surg (methylxanthines)",
+  stem: "A client on theophylline starts ciprofloxacin. Two days later: HR 128, vomiting and restlessness. What is the most likely cause?",
+  opts: ["Anxiety about the infection", "Theophylline toxicity from the interaction", "Ciprofloxacin allergy", "Expected bronchodilator effect"], key: 1, close: 3,
+  rx: { best: "Ciprofloxacin slows theophylline metabolism, raising the level; tachycardia, vomiting and restlessness are toxicity signs (course: toxic > 20 mcg/mL).", second: "Mild tachycardia can occur at therapeutic levels, but vomiting and restlessness after a new interacting drug point to toxicity.", cue: "New interacting drug + timing.", lab: "Theophylline level.", med: "CYP1A2 inhibition.", out: "Level back in range; HR normal." },
+  why: { 0: "Doesn't explain the pattern.", 2: "Allergy presents with rash/hives." } });
+
+/* ─── NGN-style bow-ties ─── */
+LQX("bt1", { cat: "lytes", labId: "k", cj: "prioritize", sys: ["cardio"], fmt: "bowtie", srcNote: "K⁺, digoxin cards",
+  stem: "A 74-year-old with HF on furosemide 40 mg twice daily and digoxin 0.25 mg daily reports nausea, poor appetite and 'halos around lights'. Apical HR 52 and irregular. Labs: K⁺ 2.9 mEq/L (3.5–5.0), Mg²⁺ 1.4 mg/dL (1.7–2.4), creatinine 1.8 mg/dL (0.6–1.3; baseline 1.1).",
+  cond: ["Digoxin toxicity worsened by hypokalemia", "Viral gastroenteritis", "Hyperkalemia", "Thyroid storm"], condKey: 0,
+  act: ["Hold digoxin and furosemide and report", "Give digoxin with the potassium dose", "Place on continuous cardiac monitoring per order", "Encourage a low-potassium diet", "Increase the furosemide dose"], actKey: [0, 2],
+  mon: ["Heart rate and rhythm", "Serum K⁺ and digoxin level", "Hair loss", "Hearing", "Skin turgor only"], monKey: [0, 1],
+  rx: { best: "Visual halos, nausea and bradycardia with low K⁺/Mg²⁺ and a rising creatinine (less digoxin clearance) = digoxin toxicity. Hold both drugs, monitor rhythm, follow K⁺ and the digoxin level.", second: "Gastroenteritis wouldn't explain visual changes and the slow irregular rhythm.", cue: "Halos + bradycardia.", lab: "Low K⁺/Mg²⁺ and rising creatinine all increase digoxin toxicity.", med: "Furosemide wastes K⁺/Mg²⁺; kidney decline raises digoxin levels.", out: "HR back to baseline, K⁺ and Mg²⁺ in range, symptoms gone." } });
+LQX("bt2", { cat: "renal", labId: "cr", cj: "prioritize", sys: ["infect", "uri"], fmt: "bowtie", srcNote: "Creatinine, vancomycin, gentamicin cards",
+  stem: "A client with osteomyelitis receives IV vancomycin and gentamicin. Day 6: creatinine 2.1 mg/dL (0.6–1.3; baseline 0.9), urine output 0.3 mL/kg/h for 6 h, new tinnitus, K⁺ 5.4 mEq/L (3.5–5.0).",
+  cond: ["Drug-induced acute kidney injury with ototoxicity", "Dehydration only", "Urinary tract infection", "Expected antibiotic effect"], condKey: 0,
+  act: ["Hold the next antibiotic doses and report the findings", "Encourage a potassium-rich diet", "Request pharmacy review of dosing and levels", "Give ibuprofen for discomfort", "Insert a second IV for fluids without an order"], actKey: [0, 2],
+  mon: ["Creatinine and urine output", "Hearing and balance", "Hair growth", "Blood glucose only", "Oxygen saturation only"], monKey: [0, 1],
+  rx: { best: "Two nephrotoxic antibiotics + rising creatinine + low output + tinnitus = drug-induced AKI and ototoxicity. Hold and report; pharmacy adjusts the regimen using levels.", second: "Dehydration may contribute, but tinnitus and the drug combination point to toxicity.", cue: "Tinnitus + oliguria.", lab: "Creatinine up 1.2 mg/dL and urine < 0.5 mL/kg/h for 6 h (AKI criteria).", med: "Additive nephrotoxicity of vancomycin and aminoglycosides.", out: "Creatinine back toward baseline, output ≥ 0.5 mL/kg/h, hearing stable." } });
+
+/* ─── Unfolding cases (6 steps: abnormal → explain → drug → assess → act → evaluate) ─── */
+const LAB_CASES = [];
+const LCASE = (c, steps) => { LAB_CASES.push(c); steps.forEach((s, i) => LQX(c.id + "-" + (i + 1), Object.assign({ caseId: c.id, step: i + 1, cat: c.cat, sys: c.sys, scen: c.scen, level: c.level, srcNote: c.src }, s))); };
+LCASE({ id: "cs1", title: "Heart failure, furosemide and digoxin", level: "Beginner", cat: "lytes", sys: ["cardio"], src: "K⁺ and digoxin cards",
+  scen: { order: "Furosemide 40 mg PO BID · Digoxin 0.125 mg PO daily · KCl 20 mEq PO daily", pt: "72-year-old, heart failure, CKD stage 2", vit: "BP 112/68 · HR 56 irregular · RR 18 · SpO₂ 95%", labs: "K⁺ 4.1 → 3.6 → 3.0 mEq/L over 3 days (ref 3.5–5.0) · Mg²⁺ 1.6 mg/dL (ref 1.7–2.4) · Creatinine 1.2 mg/dL (ref 0.6–1.3)", allergy: "NKDA", meds: "Furosemide, digoxin, KCl, metoprolol", note: "Reports leg cramps and nausea this morning. Digoxin and furosemide due at 0900." } }, [
+  { cj: "recognize", stem: "Which lab result is abnormal and most important right now?", opts: ["K⁺ 3.0 mEq/L, falling over 3 days", "Creatinine 1.2 mg/dL", "SpO₂ 95%", "Mg²⁺ trend is unknown"], key: 0, close: 1,
+    rx: { best: "K⁺ 3.0 is below 3.5 and trending down — the most dangerous result with digoxin due.", second: "Creatinine 1.2 is inside 0.6–1.3.", cue: "Falling trend.", lab: "K⁺ 3.0.", med: "Furosemide.", out: "K⁺ ≥ 3.5." } },
+  { cj: "analyze", stem: "What best explains the falling potassium?", opts: ["Loop diuretic potassium loss exceeding the 20 mEq supplement", "Metoprolol shifting potassium out of cells", "Digoxin causing potassium loss in urine", "Kidney failure"], key: 0, close: 3,
+    rx: { best: "Furosemide twice daily wastes K⁺ faster than 20 mEq replaces it; low Mg²⁺ adds to the loss.", second: "Kidney failure usually RAISES K⁺.", cue: "BID loop diuretic.", lab: "K⁺ trend + low-normal Mg²⁺.", med: "Loop diuretic.", out: "Balanced replacement." } },
+  { cj: "analyze", stem: "Which scheduled medication becomes MORE dangerous because of this potassium?", opts: ["Digoxin", "KCl", "Metoprolol", "None of them"], key: 0, close: 2,
+    rx: { best: "Hypokalemia increases digoxin binding and toxicity risk.", second: "Metoprolol slows HR too, but K⁺ doesn't make it more toxic the way it does digoxin.", cue: "HR 56 + nausea.", lab: "K⁺ 3.0.", med: "Digoxin.", out: "No toxicity signs." } },
+  { cj: "prioritize", stem: "Which assessment matters most before the 0900 medications?", opts: ["Apical pulse for 1 full minute and rhythm, plus asking about vision changes", "Daily weight", "Lung sounds only", "Pain score"], key: 0, close: 1,
+    rx: { best: "Rate, rhythm and visual symptoms screen for digoxin toxicity and dangerous dysrhythmias from low K⁺.", second: "Weight matters for HF but doesn't address the immediate risk.", cue: "Nausea + HR 56.", lab: "K⁺ 3.0.", med: "Digoxin.", out: "Safe decision about the doses." } },
+  { cj: "act", stem: "Apical pulse is 54 and irregular; the client denies vision changes. What is the priority action?", opts: ["Hold digoxin and furosemide and report the K⁺, Mg²⁺, HR and symptoms", "Give all medications and recheck K⁺ tomorrow", "Give digoxin only", "Give an extra KCl tablet from stock"], key: 0, close: 2,
+    rx: { best: "Hold the two drugs that worsen the risk and report so K⁺/Mg²⁺ replacement and a digoxin level can be ordered.", second: "Giving digoxin alone still exposes the client to toxicity with K⁺ 3.0.", cue: "HR 54.", lab: "K⁺ 3.0, Mg²⁺ 1.6.", med: "Digoxin + loop diuretic.", out: "Orders for replacement and monitoring." } },
+  { cj: "evaluate", stem: "Which finding the next day shows the plan worked?", opts: ["K⁺ 3.9 mEq/L, Mg²⁺ 1.9 mg/dL, HR 66, no nausea or cramps", "Weight up 1.5 kg", "K⁺ 3.4 mEq/L", "HR 48"], key: 0, close: 2,
+    rx: { best: "Electrolytes back in range with resolved symptoms and a safer HR.", second: "3.4 is still below 3.5.", cue: "Symptoms resolved.", lab: "K⁺ and Mg²⁺ in range.", med: "Replacement worked.", out: "This is the outcome." } }]);
+LCASE({ id: "cs2", title: "Lithium and a new prescription", level: "Intermediate", cat: "tdm", sys: ["psych"], src: "Lithium and sodium cards",
+  scen: { order: "Lithium carbonate 300 mg PO TID · Hydrochlorothiazide 25 mg PO daily (started 10 days ago)", pt: "45-year-old, bipolar I disorder, new hypertension", vit: "BP 132/84 · HR 92 · T 37.0 °C", labs: "Lithium 1.8 mEq/L (deck ref 0.6–1.2; toxic > 1.5) · Na⁺ 132 mEq/L (ref 135–145) · Creatinine 1.4 mg/dL (ref 0.6–1.3; baseline 0.9)", allergy: "Penicillin", meds: "Lithium, HCTZ, ibuprofen PRN for headaches", note: "Coarse hand tremor, vomited twice, unsteady walking to the bathroom." } }, [
+  { cj: "recognize", stem: "Which result is most concerning?", opts: ["Lithium 1.8 mEq/L", "BP 132/84", "HR 92", "Temperature 37.0 °C"], key: 0, close: 1,
+    rx: { best: "1.8 is above the toxic threshold (> 1.5) and the client has toxicity signs.", second: "BP is mildly elevated, not urgent.", cue: "Coarse tremor, vomiting, ataxia.", lab: "Lithium 1.8.", med: "Lithium.", out: "Level < 1.2." } },
+  { cj: "analyze", stem: "What most likely raised the lithium level?", opts: ["HCTZ and ibuprofen reducing lithium clearance, plus vomiting", "Taking lithium with food", "Penicillin allergy", "Normal fluctuation"], key: 0, close: 3,
+    rx: { best: "Thiazides and NSAIDs reduce renal lithium excretion; vomiting adds fluid/sodium loss.", second: "A jump from therapeutic to toxic after a new thiazide is not normal fluctuation.", cue: "HCTZ started 10 days ago.", lab: "Low Na⁺ and rising creatinine.", med: "HCTZ + NSAID.", out: "—" } },
+  { cj: "analyze", stem: "How does the sodium of 132 relate to the lithium?", opts: ["Low sodium makes the kidney retain lithium, raising the level", "Low sodium lowers the lithium level", "Sodium and lithium are unrelated", "Low sodium is caused by lithium excess only"], key: 0, close: 3,
+    rx: { best: "The kidney treats lithium like sodium — when sodium is low, it holds both.", second: "Lithium can affect water balance, but here the thiazide and vomiting explain the low sodium.", cue: "Thiazide + vomiting.", lab: "Na⁺ 132.", med: "HCTZ.", out: "Na⁺ ≥ 135." } },
+  { cj: "prioritize", stem: "Which assessment is the priority?", opts: ["Neurologic status and fall risk (gait, LOC, tremor) plus hydration", "Mood rating", "Weight", "Dietary preferences"], key: 0, close: 1,
+    rx: { best: "Toxicity progresses neurologically (ataxia → confusion → seizures); the client is already unsteady.", second: "Mood matters for bipolar disorder but is not the immediate safety risk.", cue: "Unsteady gait.", lab: "Lithium 1.8.", med: "Lithium.", out: "Safe, stable neuro status." } },
+  { cj: "act", stem: "What should the nurse do?", opts: ["Hold lithium, HCTZ and ibuprofen, keep the client safe in bed, and report immediately", "Give lithium with 1 L of water", "Hold only the ibuprofen", "Encourage a low-salt diet"], key: 0, close: 2,
+    rx: { best: "Stop all three contributors pending orders and report the toxic level and symptoms; fluids/electrolytes and monitoring will be ordered.", second: "Holding only ibuprofen leaves lithium and the thiazide in place.", cue: "Toxic level with symptoms.", lab: "Lithium 1.8.", med: "All three.", out: "Falling level." } },
+  { cj: "evaluate", stem: "Which finding shows improvement?", opts: ["Lithium 1.0 mEq/L, tremor fine and steady gait, Na⁺ 137", "Lithium 1.6 mEq/L", "Sleeping more than usual", "Creatinine 1.6 mg/dL"], key: 0, close: 1,
+    rx: { best: "Level back in range, neuro signs resolved and sodium normal.", second: "1.6 is still toxic.", cue: "Neuro signs.", lab: "Lithium in range.", med: "Lithium plan revised (e.g., different antihypertensive).", out: "This is the outcome." } }]);
+LCASE({ id: "cs3", title: "Heparin infusion and a falling platelet count", level: "Advanced", cat: "coag", sys: ["cardio", "blood"], src: "Platelet and aPTT cards",
+  scen: { order: "Heparin 25,000 units/250 mL IV per weight-based protocol (aPTT goal 60–85 s)", pt: "66-year-old, post-op day 8 after knee replacement, treated for PE", vit: "BP 128/76 · HR 96 · RR 20 · SpO₂ 94%", labs: "Platelets 240,000 (day 1) → 180,000 (day 5) → 96,000/mm³ (day 8) (ref 150,000–400,000) · aPTT 72 s · Hgb 11.8 g/dL (stable)", allergy: "NKDA", meds: "Heparin infusion, acetaminophen PRN", note: "New pain and swelling in the right calf; right foot warm, pulses present." } }, [
+  { cj: "recognize", stem: "Which finding is most significant?", opts: ["Platelets fell 60% from baseline, with a new swollen calf", "aPTT 72 s", "Hgb 11.8 g/dL", "HR 96"], key: 0, close: 1,
+    rx: { best: "A > 50% platelet drop 5–10 days into heparin plus a new clot is the HIT pattern.", second: "aPTT 72 is inside the goal — the heparin dose is 'right', the problem is the immune reaction.", cue: "Day 8 + new calf swelling.", lab: "Platelets 96,000 from 240,000.", med: "Heparin.", out: "—" } },
+  { cj: "analyze", stem: "What is the most likely explanation?", opts: ["Heparin-induced thrombocytopenia (immune, clot-forming)", "Over-anticoagulation", "Dilution from IV fluids", "Normal post-op change"], key: 0, close: 1,
+    rx: { best: "HIT is an antibody reaction that activates platelets — causing clots despite low platelets.", second: "Over-anticoagulation would show a high aPTT and bleeding, not a new clot.", cue: "Clot, not bleeding.", lab: "Platelet drop with in-range aPTT.", med: "Heparin.", out: "—" } },
+  { cj: "analyze", stem: "Which statement about anticoagulation in HIT is accurate?", opts: ["All heparin, including flushes and LMWH, is stopped and a non-heparin anticoagulant is chosen by the prescriber", "Switching to enoxaparin is safe", "Anticoagulation should stop completely", "Protamine treats HIT"], key: 0, close: 1,
+    rx: { best: "HIT needs ALL heparin stopped (cross-reacts with LMWH) and a non-heparin anticoagulant because clot risk is high.", second: "LMWH cross-reacts with HIT antibodies.", cue: "High clot risk.", lab: "HIT antibody testing per provider.", med: "Heparin and LMWH.", out: "—" } },
+  { cj: "prioritize", stem: "Which assessment is the priority now?", opts: ["Signs of new clots: limbs (color, pulses, pain), chest pain/dyspnea, neuro checks", "Pain score in the knee only", "Bowel sounds", "Incision appearance only"], key: 0, close: 1,
+    rx: { best: "HIT clots can be venous or arterial — limb ischemia, PE or stroke.", second: "Knee pain is expected post-op and isn't the main danger.", cue: "New calf swelling.", lab: "Platelets 96,000.", med: "Heparin.", out: "Early detection of clots." } },
+  { cj: "act", stem: "What should the nurse do first?", opts: ["Stop the heparin infusion per HIT protocol/provider and report immediately", "Decrease the heparin rate by half", "Apply a warm compress to the calf", "Give the next heparin flush to keep the line open"], key: 0, close: 1,
+    rx: { best: "Heparin exposure must stop — report urgently so a non-heparin anticoagulant is started; label the heparin allergy per policy.", second: "Reducing the rate continues the antigen exposure.", cue: "HIT suspected.", lab: "Platelet drop > 50%.", med: "Heparin.", out: "—" } },
+  { cj: "evaluate", stem: "Which finding over the next days shows recovery?", opts: ["Platelets rising toward 150,000/mm³ with no new clot signs", "aPTT 40 s", "Platelets 90,000/mm³ and a new cool foot", "Hgb 10.9 g/dL"], key: 0, close: 1,
+    rx: { best: "Platelet recovery after stopping heparin and no new thrombosis show the plan is working.", second: "A normal aPTT just reflects heparin being off — not recovery from HIT.", cue: "No new clots.", lab: "Rising platelets.", med: "Non-heparin anticoagulant.", out: "This is the outcome." } }]);
+LCASE({ id: "cs4", title: "DKA — insulin, potassium and acid–base", level: "HESI Expert", cat: "endo", sys: ["endo"], src: "Glucose, K⁺, CO₂, ABG cards",
+  scen: { order: "Regular insulin IV infusion per DKA protocol · 0.9% NaCl bolus then maintenance · Potassium replacement per protocol", pt: "19-year-old, type 1 diabetes, missed insulin 2 days with flu", vit: "BP 98/58 · HR 124 · RR 30 deep · T 37.9 °C", labs: "Glucose 540 mg/dL · K⁺ 5.6 mEq/L (ref 3.5–5.0) · CO₂ 11 mEq/L (ref 22–29) · ABG pH 7.18, PaCO₂ 24, HCO₃ 10 · Creatinine 1.4 (baseline 0.8)", allergy: "NKDA", meds: "Home insulin glargine + lispro", note: "Fruity breath, vomiting, drowsy but answers questions. Four hours later: glucose 310, K⁺ 3.1 mEq/L." } }, [
+  { cj: "recognize", stem: "Interpret the initial ABG (ref pH 7.35–7.45, PaCO₂ 35–45, HCO₃ 22–26).", opts: ["Metabolic acidosis with respiratory compensation", "Respiratory acidosis", "Metabolic alkalosis", "Respiratory alkalosis"], key: 0, close: 3,
+    rx: { best: "Low pH + low HCO₃ = metabolic acidosis; low PaCO₂ is the lungs compensating (Kussmaul breathing).", second: "The low PaCO₂ is compensation, not the primary problem — pH is acidic.", cue: "Deep rapid breathing.", lab: "HCO₃ 10.", med: "Insulin deficiency → ketones.", out: "pH and CO₂ normalize." } },
+  { cj: "analyze", stem: "Why is the initial K⁺ high (5.6) even though total body potassium is low?", opts: ["Acidosis and insulin deficiency shift K⁺ out of cells into the blood", "The client ate too many bananas", "Kidneys are retaining potassium only", "Lab error"], key: 0, close: 2,
+    rx: { best: "Without insulin and with acidosis, K⁺ moves out of cells; urine losses mean total body K⁺ is actually depleted.", second: "Mild kidney impairment contributes but isn't the main reason.", cue: "DKA physiology.", lab: "K⁺ 5.6 initially.", med: "Insulin will push K⁺ back into cells.", out: "—" } },
+  { cj: "analyze", stem: "Four hours into the insulin drip, K⁺ is 3.1 mEq/L. Which medication effect explains the drop?", opts: ["IV insulin moving potassium into cells", "Normal saline adding potassium", "Glargine at home", "Vomiting stopped"], key: 0, close: 3,
+    rx: { best: "Insulin drives K⁺ into cells — that's why DKA protocols require frequent K⁺ checks and replacement.", second: "Stopping vomiting would reduce losses, not lower K⁺.", cue: "Timing after insulin start.", lab: "K⁺ 5.6 → 3.1.", med: "Regular insulin.", out: "—" } },
+  { cj: "prioritize", stem: "With K⁺ 3.1, which assessment is the priority?", opts: ["Continuous cardiac rhythm and muscle strength (including breathing)", "Fingerstick technique", "Diet preferences", "Skin turgor only"], key: 0, close: 1,
+    rx: { best: "Low K⁺ threatens rhythm and respiratory muscles — the most dangerous complications now.", second: "Glucose checks matter but the immediate danger is K⁺.", cue: "K⁺ fell fast.", lab: "K⁺ 3.1.", med: "Insulin.", out: "Stable rhythm." } },
+  { cj: "act", stem: "Per typical DKA protocols, what does K⁺ below 3.3 mEq/L require?", opts: ["Report immediately; the protocol typically holds insulin until K⁺ is replaced to ≥ 3.3", "Increase the insulin rate", "Stop IV fluids", "Give a sodium bicarbonate push"], key: 0, close: 1,
+    rx: { best: "ADA-based protocols hold insulin when K⁺ < 3.3 and give potassium first, because insulin would push K⁺ lower and risk fatal dysrhythmias. Follow your facility protocol and report.", second: "More insulin would lower K⁺ further.", cue: "K⁺ threshold in the protocol.", lab: "K⁺ 3.1.", med: "Insulin + potassium.", out: "K⁺ ≥ 3.3, then insulin resumes." } },
+  { cj: "evaluate", stem: "Which set of results shows DKA is resolving?", opts: ["Glucose 210, CO₂ 19 and rising, pH 7.32, client alert", "Glucose 180 with CO₂ still 11", "K⁺ 3.0", "Glucose 90 within 2 hours"], key: 0, close: 1,
+    rx: { best: "DKA resolution is about closing the acidosis (rising CO₂/HCO₃, pH improving) and mental status — not glucose alone.", second: "Glucose can fall before the acidosis clears — CO₂ 11 means ketoacidosis persists.", cue: "Look at the acid–base values.", lab: "CO₂/HCO₃ and pH.", med: "Insulin drip continues (with dextrose) until the acidosis closes.", out: "This is the outcome." } }]);
+LCASE({ id: "cs5", title: "Pneumonia, AKI and competing priorities", level: "HESI Expert", cat: "renal", sys: ["infect", "uri", "cardio"], src: "Creatinine, K⁺, vancomycin, ACE inhibitor cards",
+  scen: { order: "Vancomycin IV per pharmacy · Lisinopril 20 mg PO daily · Furosemide 40 mg IV daily · Enoxaparin 40 mg subcut daily", pt: "81-year-old, pneumonia, HF, type 2 diabetes", vit: "BP 102/60 · HR 104 · RR 22 · SpO₂ 92% on 2 L", labs: "Creatinine 0.9 → 1.3 → 2.0 mg/dL over 3 days (ref 0.6–1.3) · K⁺ 5.9 mEq/L (ref 3.5–5.0) · BUN 48 mg/dL · Urine 150 mL in 8 h (weight 60 kg) · WBC 15,800 (falling from 19,000)", allergy: "Sulfa", meds: "As ordered + metformin at home", note: "Drowsier today; ECG pending; 0900 meds due." } }, [
+  { cj: "recognize", stem: "Which finding needs action FIRST?", opts: ["K⁺ 5.9 mEq/L", "WBC 15,800/mm³", "BUN 48 mg/dL", "RR 22"], key: 0, close: 2,
+    rx: { best: "K⁺ 5.9 can cause fatal dysrhythmias — airway/breathing are stable, so this is the most immediate threat.", second: "BUN 48 reflects the AKI but isn't itself immediately lethal.", cue: "Drowsy, ECG pending.", lab: "K⁺ 5.9.", med: "Lisinopril + AKI.", out: "K⁺ < 5.0." } },
+  { cj: "analyze", stem: "Calculate the urine output (60 kg, 150 mL in 8 h). Is it adequate?", opts: ["0.31 mL/kg/h — inadequate", "18.75 mL/kg/h — adequate", "0.5 mL/kg/h — adequate", "2.5 mL/kg/h — adequate"], key: 0, close: 2, calc: true,
+    rx: { best: "150 ÷ 8 = 18.75 mL/h; 18.75 ÷ 60 = 0.31 mL/kg/h — below 0.5.", second: "0.5 would require 30 mL/h for 60 kg.", cue: "Weight-based.", lab: "Output plus rising creatinine = AKI.", med: "Renally cleared drugs accumulate.", out: "≥ 0.5 mL/kg/h." } },
+  { cj: "analyze", stem: "Which drugs are most likely contributing to the kidney injury and high potassium? ", opts: ["Vancomycin (nephrotoxic) and lisinopril (raises K⁺, lowers glomerular pressure)", "Enoxaparin and furosemide", "Furosemide only", "None — it's the pneumonia"], key: 0, close: 1,
+    rx: { best: "Vancomycin injures tubules; ACE inhibitors raise K⁺ and can worsen AKI in low-perfusion states.", second: "Furosemide lowers K⁺ and enoxaparin doesn't cause AKI — but enoxaparin will accumulate.", cue: "Drug list review.", lab: "Creatinine trend + K⁺.", med: "Vancomycin + ACE inhibitor.", out: "—" } },
+  { cj: "prioritize", stem: "Which 0900 medications should the nurse hold and clarify? ", opts: ["Lisinopril and the vancomycin dose (pending pharmacy review); clarify enoxaparin with the falling kidney function", "All medications including oxygen", "Only furosemide", "None — give all as ordered"], key: 0, close: 2,
+    rx: { best: "Hold the drugs worsening K⁺/kidney injury, ask pharmacy to re-dose vancomycin by level, and clarify enoxaparin because it's renally cleared. Metformin (home) should not be resumed with this kidney function.", second: "Furosemide may still be wanted for HF — the prescriber decides; it isn't causing the high K⁺.", cue: "Renal function falling.", lab: "Creatinine 2.0, K⁺ 5.9.", med: "Renal dosing.", out: "Revised orders." } },
+  { cj: "act", stem: "What should the nurse report FIRST when calling the provider (SBAR)?", opts: ["K⁺ 5.9 with drowsiness and pending ECG, creatinine 2.0 and low urine output, and the held medications", "WBC is improving", "The client wants to go home", "BP 102/60"], key: 0, close: 1,
+    rx: { best: "Lead with the most dangerous data and what you held, so treatment (e.g., ECG, insulin/glucose, binder, calcium) can be ordered.", second: "Improving WBC is good news but not the urgent message.", cue: "SBAR — situation first.", lab: "K⁺ and creatinine.", med: "Held drugs.", out: "Timely orders." } },
+  { cj: "evaluate", stem: "Which finding shows the interventions were effective?", opts: ["K⁺ 4.6 mEq/L, normal ECG, urine 0.6 mL/kg/h, creatinine 1.6 and falling", "K⁺ 5.4 mEq/L", "WBC 15,000", "Weight up 2 kg"], key: 0, close: 1,
+    rx: { best: "Safe K⁺, normal rhythm, recovering output and creatinine.", second: "5.4 is still above range.", cue: "All three systems improving.", lab: "K⁺, output, creatinine.", med: "Re-dosed vancomycin, ACE inhibitor held.", out: "This is the outcome." } }]);
+LCASE({ id: "cs6", title: "Chemotherapy and a fever", level: "Beginner", cat: "cbc", sys: ["blood", "infect"], src: "WBC and ANC cards · Blood packet",
+  scen: { order: "Filgrastim 300 mcg subcut daily · Acetaminophen 650 mg PO q6h PRN (ask before giving for fever)", pt: "54-year-old, day 11 after chemotherapy for lymphoma", vit: "T 38.4 °C (101.1 °F) · HR 108 · BP 118/70 · RR 20", labs: "WBC 1,600/mm³ (ref 5,000–10,000) · Neutrophils 20%, bands 5% · Platelets 88,000/mm³ (ref 150,000–400,000) · Hgb 10.2 g/dL", allergy: "NKDA", meds: "Filgrastim, ondansetron PRN", note: "Feels 'chilled'. No cough, no wound." } }, [
+  { cj: "recognize", stem: "Which finding is most urgent?", opts: ["Fever of 38.4 °C with WBC 1,600", "Hgb 10.2 g/dL", "Platelets 88,000/mm³", "HR 108"], key: 0, close: 2,
+    rx: { best: "Fever in a neutropenic client is an emergency — infection can become sepsis quickly with few other signs.", second: "Platelets 88,000 need precautions but aren't the immediate threat.", cue: "Fever + chills.", lab: "WBC 1,600.", med: "Chemotherapy nadir.", out: "—" } },
+  { cj: "analyze", stem: "Calculate the ANC (WBC 1,600; neutrophils 20%; bands 5%).", opts: ["400/mm³", "320/mm³", "1,200/mm³", "80/mm³"], key: 0, close: 1, calc: true,
+    rx: { best: "1,600 × 0.25 = 400 — severe neutropenia (< 500).", second: "320 leaves out the bands.", cue: "Segs + bands.", lab: "ANC 400.", med: "Chemo nadir ~day 7–14.", out: "ANC > 1,500." } },
+  { cj: "analyze", stem: "Why is the fever the main sign of infection here?", opts: ["Too few neutrophils to make pus or redness, so fever may be the only sign", "Filgrastim causes fever", "Acetaminophen masks other signs", "Low platelets cause fever"], key: 0, close: 1,
+    rx: { best: "Neutrophils create the classic inflammatory signs; without them, fever may be the only clue.", second: "Filgrastim's common effect is bone pain, not fever as the main concern.", cue: "No cough, no wound.", lab: "ANC 400.", med: "—", out: "—" } },
+  { cj: "prioritize", stem: "What should the nurse do first?", opts: ["Report the fever immediately and anticipate cultures and IV antibiotics within the facility's time goal", "Give acetaminophen and recheck in 1 hour", "Encourage fluids and rest", "Wait for the next CBC"], key: 0, close: 1,
+    rx: { best: "Neutropenic fever needs rapid cultures and antibiotics (commonly within about 1 hour per protocol). Report first.", second: "Giving acetaminophen first hides the fever and delays treatment — the order says to ask first.", cue: "Order says 'ask before giving for fever'.", lab: "ANC 400.", med: "Antibiotics per protocol.", out: "Antibiotics started promptly." } },
+  { cj: "act", stem: "Which precaution is appropriate for this ANC?", opts: ["Protective (neutropenic) precautions — no fresh flowers, strict hand hygiene, avoid sick visitors", "Airborne isolation", "No precautions needed", "Contact precautions only"], key: 0, close: 3,
+    rx: { best: "Protective measures reduce exposure for a severely neutropenic client.", second: "Contact precautions protect OTHERS from the client's organism — not the goal here.", cue: "ANC < 500.", lab: "ANC 400.", med: "Filgrastim speeds recovery.", out: "No new infection." } },
+  { cj: "evaluate", stem: "Which result shows filgrastim is working?", opts: ["ANC rising to 1,800/mm³ over several days", "Bone pain", "Platelets 88,000/mm³", "Hgb 10.0 g/dL"], key: 0, close: 1,
+    rx: { best: "Filgrastim stimulates neutrophil production — a rising ANC is the therapeutic outcome.", second: "Bone pain is a common side effect, not proof of benefit.", cue: "Outcome = neutrophils.", lab: "ANC trend.", med: "G-CSF.", out: "This is the outcome." } }]);
+
+/* ---- deterministic variants: flag drills (judged ONLY against the interval printed in the item) and calculations ---- */
+function labFlag(v, lo, hi) { return lo != null && v < lo ? 0 : hi != null && v > hi ? 2 : 1; }
+const LAB_SYS = { cbc: "blood", lytes: "cardio", renal: "uri", liver: "gi", coag: "blood", endo: "endo", abg: "resp", cardiac: "cardio", tdm: "cardio" };
+const LAB_VAR = [];
+(function () {
+  const gname = id => (DRUGS.find(d => d.id === id) || {}).g;
+  const fmt = (v, l) => { const s = Math.abs(v) >= 1000 ? Math.round(v).toLocaleString("en-US") : (Math.round(v * 1000) / 1000).toString(); return s; };
+  LABS.filter(l => l.lo != null && l.hi != null && l.kind !== "D" && !["bunratio", "sao2", "usg"].includes(l.id)).forEach(l => {
+    const span = l.hi - l.lo, step = l.lo < 10 ? 0.1 : 1;
+    const round = v => Math.round(v / (l.lo >= 1000 ? 1000 : step === 0.1 ? 0.1 : 1)) * (l.lo >= 1000 ? 1000 : step === 0.1 ? 0.1 : 1);
+    const vals = [round(l.lo - span * 0.15), round(l.lo + span * 0.5), round(l.hi + span * 0.15)];
+    vals.forEach((v, i) => {
+      if (l.lo > 0 && v <= 0) return;
+      const k = labFlag(v, l.lo, l.hi), unit = l.u ? " " + l.u : "";
+      const q = { id: `lab-var-${l.id}-${i}`, lab: true, variant: true, fmt: "mc", cat: l.cat, labId: l.id, cj: "recognize", sys: [LAB_SYS[l.cat] || "cardio"], d: 1, level: "Beginner",
+        concept: `lab-flag-${l.id}`, tags: ["lab", "flag"], src: ["LB", `${l.n} card`], obj: "Identify an abnormal value against the printed reference interval",
+        stem: `${l.n} result: ${fmt(v, l)}${unit}. This report's reference interval is ${fmt(l.lo, l)}–${fmt(l.hi, l)}${unit}. How is the result flagged?`,
+        opts: ["Below the reference interval (low)", "Within the reference interval", "Above the reference interval (high)"], key: k, ref: [l.lo, l.hi], val: v };
+      q.rx = { best: `${fmt(v, l)} is ${k === 0 ? "below " + fmt(l.lo, l) : k === 2 ? "above " + fmt(l.hi, l) : "between " + fmt(l.lo, l) + " and " + fmt(l.hi, l)} — ${["low", "within range", "high"][k]} on THIS report.`, second: "Always judge against the interval printed with the result — ranges vary between labs.", cue: "The reference interval in the item.", lab: `${l.n}: ${["low", "normal", "high"][k]}.`, med: (k === 0 ? (l.drugsDown || []) : k === 2 ? (l.drugsUp || []) : []).map(gname).filter(Boolean).slice(0, 3).join(", ") || "See the card's medication list.", out: "A follow-up value inside the interval (or the client's own goal)." };
+      q.rat = q.rx.best; q.short = q.rat; LAB_VAR.push(q);
+    });
+  });
+  // urine output calculations (deterministic)
+  [[70, 120, 6], [90, 300, 8], [55, 200, 4], [80, 360, 6], [65, 90, 3], [100, 240, 6]].forEach(([kg, ml, h], i) => {
+    const per = Math.round(ml / h / kg * 100) / 100, ok = per >= 0.5;
+    const wrong = [Math.round(ml / h * 10) / 10, Math.round(ml / kg * 100) / 100, Math.round(per * 2 * 100) / 100];
+    const opts = [`${per} mL/kg/h — ${ok ? "meets" : "below"} the 0.5 threshold`, `${wrong[0]} mL/kg/h — meets the threshold`, `${wrong[1]} mL/kg/h — ${wrong[1] >= 0.5 ? "meets" : "below"} the threshold`, `${wrong[2]} mL/kg/h — ${wrong[2] >= 0.5 ? "meets" : "below"} the threshold`];
+    const q = { id: `lab-calc-uo-${i}`, lab: true, variant: true, calc: true, fmt: "mc", cat: "renal", labId: "uo", cj: "analyze", sys: ["uri"], d: 2, level: "Intermediate", concept: "lab-calc-uo", tags: ["lab", "calc"], src: ["LB", "Urine output card · Renal master p. 7"], obj: "Calculate weight-based urine output",
+      stem: `A ${kg}-kg adult had ${ml} mL of urine in ${h} hours. Calculate mL/kg/h and compare with 0.5 mL/kg/h.`, opts, key: 0, val: per };
+    q.rx = { best: `${ml} ÷ ${h} = ${Math.round(ml / h * 10) / 10} mL/h; ÷ ${kg} kg = ${per} mL/kg/h (${ok ? "meets" : "below"} 0.5).`, second: `${wrong[0]} is mL/h, not per kilogram.`, cue: "Divide by hours, then by kilograms.", lab: "Urine output vs the AKI criterion.", med: "Renally cleared drugs need review when output falls.", out: "Output ≥ 0.5 mL/kg/h." };
+    q.rat = q.rx.best; LAB_VAR.push(q);
+  });
+  // ANC calculations
+  [[2200, 30, 5], [1800, 20, 0], [3500, 40, 10], [1200, 25, 5], [4000, 15, 5]].forEach(([w, s, b], i) => {
+    const anc = Math.round(w * (s + b) / 100), wr = [Math.round(w * s / 100), Math.round(w * (s + b) / 10), w - anc];
+    const opts = [anc, ...wr].map(v => `${v.toLocaleString("en-US")}/mm³`);
+    const sev = anc < 500 ? "severe neutropenia" : anc < 1500 ? "neutropenia" : "not neutropenic by the usual < 1,500 definition";
+    const q = { id: `lab-calc-anc-${i}`, lab: true, variant: true, calc: true, fmt: "mc", cat: "cbc", labId: "anc", cj: "analyze", sys: ["blood"], d: 2, level: "Intermediate", concept: "lab-calc-anc", tags: ["lab", "calc"], src: ["LB", "ANC card"], obj: "Calculate the ANC",
+      stem: `WBC ${w.toLocaleString("en-US")}/mm³ with ${s}% segmented neutrophils and ${b}% bands. Calculate the ANC.`, opts, key: 0, val: anc };
+    q.rx = { best: `ANC = ${w.toLocaleString("en-US")} × ${(s + b) / 100} = ${anc.toLocaleString("en-US")}/mm³ — ${sev}.`, second: `${wr[0].toLocaleString("en-US")} leaves out the bands.`, cue: "Segs + bands.", lab: "ANC < 500 severe; < 1,500 neutropenia.", med: "Chemotherapy, clozapine, antithyroid drugs lower ANC.", out: "ANC rising above 1,500." };
+    q.rat = q.rx.best; LAB_VAR.push(q);
+  });
+})();
+
+/* ================= LAB VALUES MASTER LAB — screens (2.4) ================= */
+const LV = { q: "", cat: "", hl: "k", fc: null, sheetTop: false, sheetHide: false, med: null };
+const LAB_TABS = [["home", "Dashboard"], ["ref", "Normal values"], ["hl", "High vs low"], ["meds", "Meds & labs"], ["crit", "Critical challenge"], ["fc", "Flashcards"], ["exam", "LAB HESI exam"], ["sheet", "Quick sheet"], ["abg", "ABG step-by-step"], ["fix", "ATI remediation"]];
+const LAB_CAT = Object.fromEntries(LAB_CATS.map(c => [c[0], { n: c[1], c: c[2], ic: c[3] }]));
+const LAB_ICO = { blood: "blood", lyte: "bolt", kidney: "uri", liver: "gi", drop: "drop", endo: "endo", lung: "resp", heart: "cardio", pill: "pill" };
+const LAB_ALLQ = () => [...LAB_Q, ...LAB_VAR];
+const labDrug = id => DRUG[id] ? `<a class="chip lab-med" href="#library/${id}">${esc(DRUG[id].g.split(" (")[0])}</a>` : "";
+function labS() { if (!S.labs) S.labs = { fc: {}, exams: [] }; if (!S.labs.fc) S.labs.fc = {}; if (!S.labs.exams) S.labs.exams = []; return S.labs; }
+const labLevel = q => q.level || (q.fmt === "bowtie" || q.fmt === "matrix" || q.fmt === "order" ? "HESI Expert" : q.cj === "recognize" ? "Beginner" : q.cj === "analyze" ? "Intermediate" : "Advanced");
+
+/* ---- reference-range graphic: color + words + icons (never color alone) ---- */
+function labFmt(v) { if (v == null) return ""; return Math.abs(v) >= 1000 ? Math.round(v).toLocaleString("en-US") : String(Math.round(v * 1000) / 1000); }
+function rangeBar(l, val) {
+  if (l.lo == null && l.hi == null) return `<div class="lab-norange small">${ico("src", 14)} ${esc(l.rng)}</div>`;
+  const lo = l.lo, hi = l.hi, X0 = 70, X1 = 250;
+  let mk = "";
+  if (val != null) {
+    let x; if (lo != null && hi != null) { const sp = hi - lo; x = val < lo ? Math.max(8, X0 - (lo - val) / sp * 180) : val > hi ? Math.min(312, X1 + (val - hi) / sp * 180) : X0 + (val - lo) / sp * 180; }
+    else if (lo != null) x = val < lo ? 40 : 200; else x = val > hi ? 280 : 140;
+    const f = labFlag(val, lo, hi);
+    mk = `<g><line x1="${x}" x2="${x}" y1="4" y2="34" stroke="var(--ink)" stroke-width="2.5"/><text x="${x}" y="50" text-anchor="middle" class="lab-rb-v">${labFmt(val)} ${["▼ low", "✓ in range", "▲ high"][f]}</text></g>`;
+  }
+  const seg = (x, w, cls, t) => `<rect x="${x}" y="10" width="${w}" height="18" rx="4" class="${cls}"/><text x="${x + w / 2}" y="23" text-anchor="middle" class="lab-rb-t">${t}</text>`;
+  const body = lo != null && hi != null ? seg(0, X0 - 2, "lab-rb-lo", "▼ LOW") + seg(X0, X1 - X0, "lab-rb-ok", "✓ NORMAL") + seg(X1 + 2, 318 - X1, "lab-rb-hi", "HIGH ▲")
+    : lo != null ? seg(0, X0 - 2, "lab-rb-lo", "▼ LOW") + seg(X0, 320 - X0, "lab-rb-ok", "✓ AT/ABOVE " + labFmt(lo)) : seg(0, X1, "lab-rb-ok", "✓ BELOW " + labFmt(hi)) + seg(X1 + 2, 318 - X1, "lab-rb-hi", "HIGH ▲");
+  const dp = Math.max(...[lo, hi].filter(x => x != null && Math.abs(x) < 1000).map(x => (String(x).split(".")[1] || "").length), 0), tk = v => Math.abs(v) >= 1000 ? labFmt(v) : (l.rng.includes(v.toFixed(Math.max(dp, 1))) ? v.toFixed(Math.max(dp, 1)) : v.toFixed(dp));
+  const ticks = (lo != null ? `<text x="${X0}" y="${val != null ? 62 : 44}" text-anchor="middle" class="lab-rb-n">${tk(lo)}</text>` : "") + (hi != null ? `<text x="${X1}" y="${val != null ? 62 : 44}" text-anchor="middle" class="lab-rb-n">${tk(hi)}</text>` : "");
+  return `<svg class="lab-rb" viewBox="0 0 320 ${val != null ? 66 : 48}" role="img" aria-label="${esc(l.n)} reference ${esc(l.rng)}${val != null ? `; value ${labFmt(val)} is ${["below", "within", "above"][labFlag(val, lo, hi)]} the range` : ""}">${body}${ticks}${mk}</svg>`;
+}
+function trendSVG(title, vals, lo, hi, unit) {
+  const W = 300, H = 110, pad = 26, mn = Math.min(...vals, lo ?? Infinity) * 0.9, mx = Math.max(...vals, hi ?? -Infinity) * 1.08;
+  const y = v => H - pad - (v - mn) / (mx - mn) * (H - pad * 1.6), x = i => pad + i * (W - pad * 2) / Math.max(1, vals.length - 1);
+  const band = lo != null && hi != null ? `<rect x="${pad}" y="${y(hi)}" width="${W - pad * 2}" height="${y(lo) - y(hi)}" class="lab-tr-band"/><text x="${W - pad}" y="${y(hi) - 3}" text-anchor="end" class="lab-rb-n">ref ${labFmt(lo)}–${labFmt(hi)}</text>` : "";
+  return `<figure class="lab-trend"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)} trend: ${vals.map(labFmt).join(", ")} ${esc(unit)}">${band}<polyline points="${vals.map((v, i) => x(i) + "," + y(v)).join(" ")}" class="lab-tr-line"/>${vals.map((v, i) => { const f = labFlag(v, lo, hi); return `<circle cx="${x(i)}" cy="${y(v)}" r="4.5" class="lab-tr-pt f${f}"/><text x="${x(i)}" y="${y(v) - 9}" text-anchor="middle" class="lab-rb-v">${labFmt(v)}${f === 0 ? " ▼" : f === 2 ? " ▲" : ""}</text>`; }).join("")}</svg><figcaption class="xs muted">${esc(title)} (${esc(unit)})</figcaption></figure>`;
+}
+const LAB_TRENDS = { cs1: ["Potassium", [4.1, 3.6, 3.0], 3.5, 5.0, "mEq/L"], cs3: ["Platelets (thousands)", [240, 180, 96], 150, 400, "×1,000/mm³"], cs5: ["Creatinine", [0.9, 1.3, 2.0], 0.6, 1.3, "mg/dL"], cs4: ["Potassium during insulin drip", [5.6, 4.4, 3.1], 3.5, 5.0, "mEq/L"], cs2: ["Lithium", [0.9, 1.8], 0.6, 1.2, "mEq/L"] };
+
+/* ---- stats ---- */
+function labCatStats() {
+  const out = {};
+  LAB_CATS.forEach(([k]) => out[k] = { n: 0, c: 0, fcM: 0, fcN: 0 });
+  LAB_ALLQ().forEach(q => { const r = S.qs[q.id]; if (r && r.first != null && out[q.cat]) { out[q.cat].n++; if (r.first) out[q.cat].c++; } });
+  const st = labS();
+  labFCAll().forEach(c => { const o = out[c.cat]; if (!o) return; o.fcN++; const r = st.fc[c.id]; if (r && r.box >= 3) o.fcM++; });
+  return out;
+}
+function labMissed() { return LAB_ALLQ().filter(q => { const m = S.missed[q.id]; return m && !m.resolved; }).map(q => ({ q, m: S.missed[q.id] })).sort((a, b) => b.m.when - a.m.when); }
+function labDueFC() { const st = labS(), now = Date.now(); return labFCAll().filter(c => st.fc[c.id] && st.fc[c.id].due <= now); }
+
+/* ================= ROUTER ================= */
+function vLabs(el, arg) {
+  labS();
+  const [tab, sub] = String(arg || "home").split("/");
+  const known = LAB_TABS.map(t => t[0]);
+  const t = tab === "card" || tab === "case" ? tab : known.includes(tab) ? tab : "home";
+  const head = `<div class="lab-hero"><span class="label">Labs · ${t === "card" ? "Lab card" : esc((LAB_TABS.find(x => x[0] === t) || [, ""])[1])}</span><h1>LAB VALUES MASTER LAB</h1><p class="lab-tag">Recognize. Interpret. Intervene.</p></div>
+   <nav class="lab-tabs" aria-label="Lab Lab sections">${LAB_TABS.map(([k, n]) => `<a href="#labs/${k}" aria-current="${k === t || (t === "card" && k === "ref") || (t === "case" && k === "crit") ? "page" : "false"}">${esc(n)}</a>`).join("")}</nav>`;
+  const box = `<div id="labz"></div>`;
+  el.innerHTML = head + box + labFoot();
+  const z = $("#labz", el);
+  ({ home: labHome, ref: labRef, card: labCard, hl: labHL, meds: labMeds, crit: labCrit, case: labCase, fc: labFC, exam: labExam, sheet: labSheet, abg: labABG, fix: labFix })[t](z, sub);
+}
+const labFoot = () => `<p class="xs muted lab-foot">Educational simulations for exam study — not a bedside order set. Reference ranges vary by lab, method, age, sex, pregnancy and indication; use the interval on the client's report, the order and facility policy. Practice items are original and are not actual HESI items.</p>${foot()}`;
+
+/* ---- dashboard ---- */
+function labHome(z) {
+  const cs = labCatStats(), miss = labMissed(), due = labDueFC(), ex = labS().exams.slice(-3).reverse();
+  const tiles = [["ref", "Normal lab values", "Searchable library — every card says what kind of number it is", "lab"], ["hl", "High vs. low", "Side-by-side: what each abnormal result can mean, and why", "bolt"], ["meds", "Medication & lab connections", "Which drugs move which labs — linked to your med cards", "pill"], ["crit", "Critical lab challenge", "Unfolding cases: abnormal → why → drug → assess → act → evaluate", "spark"], ["fc", "Lab flashcards", "Type it first, then reveal — spaced repetition", "games"], ["exam", "LAB HESI exam", "10, 20, 30 or 50 hard clinical items, timed", "exam"]];
+  z.innerHTML = `<div class="lab-tiles">${tiles.map(([k, n, d, ic], i) => `<a class="lab-tile t${i}" href="#labs/${k}"><span class="ic">${ico(ic, 22)}</span><b>${esc(n)}</b><span class="small">${esc(d)}</span></a>`).join("")}</div>
+   <div class="card stack"><div class="row between"><div class="label">Quick session</div><span class="xs muted">Missed items first, then new items weighted to your ATI weak areas</span></div>
+    <div class="row"><button class="btn primary" data-ls="5">5 minutes</button><button class="btn" data-ls="10">10 minutes</button><button class="btn" data-ls="20">20 minutes</button></div><div id="lsz"></div></div>
+   <div class="grid g2"><div class="card stack"><div class="label">Mastery by category</div>${LAB_CATS.map(([k, n, c]) => { const s = cs[k]; return `<a class="lab-catrow" href="#labs/ref" data-cat="${k}"><span class="dot" style="background:${c}"></span><span>${esc(n)}</span><span class="mono xs">${s.n ? pct(s.c, s.n) + "%" : "—"} <span class="muted">n=${s.n}</span> · ${s.fcM}/${s.fcN} cards</span><div class="bar ${s.n && pct(s.c, s.n) >= 80 ? "ok" : ""}"><i style="width:${s.n ? pct(s.c, s.n) : 0}%"></i></div></a>`; }).join("")}<p class="xs muted">% = first-attempt accuracy on lab questions. Cards = flashcards reaching review box 3+. Opening a card never counts as mastery.</p></div>
+    <div class="card stack"><div class="label">Due & missed</div><div class="row"><a class="btn sm" href="#labs/fc">${due.length} flashcard${due.length === 1 ? "" : "s"} due</a><button class="btn sm" data-lmiss ${miss.length ? "" : "disabled"}>Redo ${miss.length} missed</button></div>
+     ${miss.length ? `<ul class="small stack lab-miss">${miss.slice(0, 6).map(({ q, m }) => `<li><a href="#labs/card/${q.labId}">${esc(LAB[q.labId] ? LAB[q.labId].n : "Lab")}</a> — ${esc(q.stem.slice(0, 80))}${q.stem.length > 80 ? "…" : ""} <span class="xs muted">${fmtDate(m.when)}</span></li>`).join("")}</ul>` : `<p class="small muted">No missed lab questions yet.</p>`}
+     ${ex.length ? `<div class="label">Recent LAB exams</div>${ex.map(e => `<div class="row between small"><span>${fmtDate(e.t)} · ${e.n} items</span><span class="mono">${e.score}%</span></div>`).join("")}` : ""}</div></div>
+   <div class="grid g3"><a class="ins-card" href="#labs/sheet"><b>Quick-glance lab sheet</b><span class="small muted">One page, printable, hide-values mode, Top 20 filter</span></a><a class="ins-card" href="#labs/abg"><b>ABG step-by-step</b><span class="small muted">Type any ABG and watch the interpretation build</span></a><a class="ins-card" href="#labs/fix"><b>ATI-targeted remediation</b><span class="small muted">Lessons for cardio, endocrine, renal and evaluating outcomes</span></a></div>`;
+  z.onclick = e => {
+    const b = e.target.closest("[data-ls]"); if (b) return labSession($("#lsz", z), +b.dataset.ls);
+    if (e.target.closest("[data-lmiss]")) { const items = labMissed().map(x => x.q).slice(0, 20); Quiz($("#lsz", z), { items, mode: "tutor", conf: true, title: "Missed lab questions", again: () => route() }); $("#lsz", z).scrollIntoView({ block: "start" }); }
+    const c = e.target.closest("[data-cat]"); if (c) LV.cat = c.dataset.cat;
+  };
+}
+const LAB_CAT_W = { lytes: 3, tdm: 3, coag: 3, renal: 3, endo: 3, cbc: 2, cardiac: 2, abg: 2, liver: 1 }; // ATI weak areas: cardio, endocrine, neuro, renal
+function labPick(n, pool) {
+  pool = pool || LAB_ALLQ();
+  const missed = labMissed().map(x => x.q).filter(q => pool.includes(q));
+  const unseen = shuffle(pool.filter(q => !S.qs[q.id] && !q.variant)), unseenV = shuffle(pool.filter(q => !S.qs[q.id] && q.variant));
+  const out = missed.slice(0, Math.ceil(n / 3));
+  const weighted = unseen.sort((a, b) => (LAB_CAT_W[b.cat] || 1) * Math.random() - (LAB_CAT_W[a.cat] || 1) * Math.random());
+  for (const q of [...weighted, ...unseenV, ...shuffle(pool)]) { if (out.length >= n) break; if (!out.includes(q) && !(q.caseId && out.some(o => o.caseId === q.caseId && o.step === q.step))) out.push(q); }
+  return out;
+}
+function labSession(box, min) {
+  const items = labPick({ 5: 5, 10: 10, 20: 20 }[min] || 5);
+  Quiz(box, { items, mode: "tutor", conf: true, title: `${min}-minute lab session`, again: () => route() }); box.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ---- reference library ---- */
+function labRef(z) {
+  const draw = () => {
+    const q = LV.q.toLowerCase().trim();
+    const list = LABS.filter(l => (!LV.cat || l.cat === LV.cat) && (!q || [l.n, l.ab, l.what, l.rng, ...(l.drugsUp || []), ...(l.drugsDown || [])].join(" ").toLowerCase().includes(q)));
+    $("#lrn", z).textContent = `${list.length} of ${LABS.length} labs`;
+    $("#lrg", z).innerHTML = list.length ? list.map(l => labMini(l)).join("") : `<div class="empty">No labs match. Try a drug name (e.g., "lithium") or a test (e.g., "INR").</div>`;
+  };
+  z.innerHTML = `<div class="card stack"><div class="cov-filters row"><input class="input" id="lrq" type="search" placeholder="Search a lab or a medication (e.g., potassium, warfarin)" aria-label="Search labs" value="${esc(LV.q)}"></div>
+   <div class="row lab-catchips" role="group" aria-label="Filter by category"><button class="chip ${!LV.cat ? "on" : ""}" data-c="">All</button>${LAB_CATS.map(([k, n, c]) => `<button class="chip ${LV.cat === k ? "on" : ""}" data-c="${k}" style="--cc:${c}"><span class="dot" style="background:${c}"></span>${esc(n)}</button>`).join("")}</div>
+   <div class="xs muted" id="lrn" role="status"></div></div><div class="lab-grid" id="lrg"></div>`;
+  draw();
+  $("#lrq", z).oninput = e => { LV.q = e.target.value; draw(); };
+  z.onclick = e => { const c = e.target.closest("[data-c]"); if (c) { LV.cat = c.dataset.c; $$(".lab-catchips .chip", z).forEach(x => x.classList.toggle("on", x.dataset.c === LV.cat)); draw(); } };
+}
+function labMini(l) {
+  const C = LAB_CAT[l.cat];
+  return `<a class="lab-mini" href="#labs/card/${l.id}" style="--cc:${C.c}"><div class="row between"><span class="lab-ab">${esc(l.ab)}</span>${l.top ? `<span class="chip lab-top">Top 20</span>` : ""}</div><b>${esc(l.n)}</b><span class="lab-rng mono">${esc(l.rng)}</span><span class="xs lab-kind">${esc(LAB_KIND[l.kind])}${l.diff ? " · sources differ" : ""}</span>
+    ${l.low.length ? `<span class="xs"><b class="lab-lo">▼ Low:</b> ${esc(l.low[0])}</span>` : ""}${l.high.length ? `<span class="xs"><b class="lab-hi">▲ High:</b> ${esc(l.high[0])}</span>` : ""}</a>`;
+}
+
+/* ---- the lab card (Phase 4) ---- */
+function labCard(z, id) {
+  const l = LAB[id]; if (!l) { z.innerHTML = `<div class="empty">That lab card wasn't found. <a href="#labs/ref">Back to the library</a>.</div>`; return; }
+  const C = LAB_CAT[l.cat];
+  const list = a => a && a.length ? `<ul class="small">${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="small muted">Not a typical concern for this test.</p>`;
+  const medsUp = (l.drugsUp || []).filter(x => DRUG[x]), medsDn = (l.drugsDown || []).filter(x => DRUG[x]);
+  const qs = LAB_Q.filter(q => q.labId === l.id);
+  z.innerHTML = `<article class="lab-card" style="--cc:${C.c}">
+   <div class="card stack lab-glance"><div class="row between"><span class="label">${ico(LAB_ICO[C.ic] || "lab", 16)} ${esc(C.n)}</span><span class="chip">${esc(LAB_KIND[l.kind])}</span></div>
+    <h2 class="lab-title">${esc(l.n)} <span class="muted">(${esc(l.ab)})</span></h2><div class="lab-rng-big mono">${esc(l.rng)}${l.u && !l.rng.includes(l.u) ? " " + esc(l.u) : ""}</div>${rangeBar(l)}
+    <p>${esc(l.what)}</p><div class="grid g2"><div class="lab-half lo"><b>▼ If low</b><span class="small">${esc(l.low[0] || "Rarely a concern")}</span></div><div class="lab-half hi"><b>▲ If high</b><span class="small">${esc(l.high[0] || "Rarely a concern")}</span></div></div>
+    <div class="lq-callout small"><b>Remember it:</b> ${esc(l.mem)}</div></div>
+   <details class="card" open><summary><b>What is it?</b></summary><p class="small" style="margin-top:8px">${esc(l.what)}</p>${l.why ? `<div class="lab-why small"><b>Why it matters physiologically:</b> ${esc(l.why)}</div>` : ""}</details>
+   <details class="card" open><summary><b>What is normal?</b></summary><div class="stack" style="margin-top:8px"><div class="small"><b>${esc(l.rng)}</b> — ${esc(LAB_KIND[l.kind])}.</div>${l.diff ? `<div class="lab-diff small"><b>Sources differ:</b> ${esc(l.diff)}</div>` : ""}${l.crit ? `<div class="small muted">${esc(l.crit)}</div>` : ""}
+    <div class="tbl" tabindex="0" role="region" aria-label="Sources for ${esc(l.n)}"><table><thead><tr><th scope="col">Source</th><th scope="col">Where</th><th scope="col">What it says</th></tr></thead><tbody>${l.src.map(([k, loc, v]) => `<tr><th scope="row" class="xs">${esc(k === "REF" ? "Current reference (not course text)" : LAB_SRC[k] || k)}</th><td class="xs">${esc(loc)}</td><td class="xs">${esc(v)}</td></tr>`).join("")}</tbody></table></div></div></details>
+   <div class="grid g2"><details class="card lab-sec lo" open><summary><b>▼ What if it is LOW?</b></summary><div class="label" style="margin-top:8px">Common causes</div>${list(l.low)}<div class="label">Possible findings</div>${list(l.lowS)}${medsDn.length ? `<div class="label">Medications that can lower it</div><div class="row">${medsDn.map(labDrug).join("")}</div>` : ""}</details>
+    <details class="card lab-sec hi" open><summary><b>▲ What if it is HIGH?</b></summary><div class="label" style="margin-top:8px">Common causes</div>${list(l.high)}<div class="label">Possible findings</div>${list(l.highS)}${medsUp.length ? `<div class="label">Medications that can raise it</div><div class="row">${medsUp.map(labDrug).join("")}</div>` : ""}</details></div>
+   <details class="card" open><summary><b>Which medications affect it?</b></summary><div class="lab-conn" style="margin-top:8px">${medsDn.map(x => `<a class="lab-node lo" href="#library/${x}">▼ ${esc(DRUG[x].g.split(" (")[0])}</a>`).join("")}<span class="lab-node mid">${esc(l.ab)}</span>${medsUp.map(x => `<a class="lab-node hi" href="#library/${x}">▲ ${esc(DRUG[x].g.split(" (")[0])}</a>`).join("")}</div>${!medsUp.length && !medsDn.length ? `<p class="small muted">No direct medication effects listed for this test.</p>` : `<p class="xs muted">▼ = can lower the result · ▲ = can raise it (including intended effects such as warfarin raising the INR). Tap a drug to open its card.</p>`}</details>
+   <details class="card" open><summary><b>What should the nurse do?</b></summary>${list(l.nurse)}<p class="xs muted">Within LVN scope: assess, monitor, hold per order/parameters, report promptly and collaborate with the prescriber and pharmacist. Facility policy sets critical-value cutoffs.</p></details>
+   <details class="card"><summary><b>HESI exam connection</b></summary><div class="stack" style="margin-top:8px"><div class="lab-scen small">${esc(l.scen)}</div><button class="btn sm" data-reveal>Show the safest answer</button><div class="lab-ans small" hidden>${esc(l.scenA)}</div>${qs.length ? `<button class="btn sm primary" data-cq>Practice ${qs.length} question${qs.length > 1 ? "s" : ""} on this lab</button><div id="lcq"></div>` : ""}</div></details>
+   <div class="card lab-mem"><b>Remember it</b><span>${esc(l.mem)}</span></div></article>`;
+  z.onclick = e => {
+    if (e.target.closest("[data-reveal]")) { $(".lab-ans", z).hidden = false; e.target.closest("[data-reveal]").remove(); }
+    if (e.target.closest("[data-cq]")) Quiz($("#lcq", z), { items: shuffle(qs), mode: "tutor", conf: true, title: `${l.n} practice`, again: () => route() });
+  };
+}
+
+/* ---- high vs low (Phase 5) ---- */
+const HL_LABS = ["k", "na", "ca", "mg", "fglu", "hgb", "plt", "cr", "ph", "tsh", "inr", "lith"];
+function labHL(z, sub) {
+  if (sub && LAB[sub]) LV.hl = sub;
+  const l = LAB[LV.hl] || LAB.k, C = LAB_CAT[l.cat];
+  const col = (side) => { const lo = side === "lo"; const meds = (lo ? l.drugsDown : l.drugsUp).filter(x => DRUG[x]); return `<div class="lab-hlcol ${side}"><h3>${lo ? "▼ LOW" : "▲ HIGH"} ${esc(l.ab)}</h3><div class="label">Possible findings</div><ul class="small">${(lo ? l.lowS : l.highS).map(x => `<li>${esc(x)}</li>`).join("") || "<li>Usually few symptoms</li>"}</ul><div class="label">Common causes</div><ul class="small">${(lo ? l.low : l.high).map(x => `<li>${esc(x)}</li>`).join("")}</ul>${meds.length ? `<div class="label">Medication links</div><div class="row">${meds.map(labDrug).join("")}</div>` : ""}</div>`; };
+  const q = LAB_Q.find(x => x.labId === l.id && !x.caseId && x.fmt === "mc") || LAB_Q.find(x => x.labId === l.id);
+  z.innerHTML = `<div class="row lab-catchips" role="group" aria-label="Choose a lab">${HL_LABS.map(k => `<a class="chip ${k === l.id ? "on" : ""}" href="#labs/hl/${k}">${esc(LAB[k].ab)}</a>`).join("")}</div>
+   <div class="card stack" style="--cc:${C.c}"><div class="row between"><h2 class="h3">${esc(l.n)}</h2><a class="btn sm" href="#labs/card/${l.id}">Full card</a></div><div class="mono small">${esc(l.rng)}</div>${rangeBar(l)}
+    ${l.why ? `<div class="lab-why small"><b>Why:</b> ${esc(l.why)}</div>` : `<div class="lab-why small">${esc(l.what)}</div>`}
+    <div class="lab-hl">${col("lo")}${col("hi")}</div></div>
+   <div class="card stack"><div class="label">Clinical scenario — what do you assess or report first?</div><div id="hlq"></div></div>`;
+  if (q) Quiz($("#hlq", z), { items: [q], mode: "tutor", conf: true, title: `${l.ab} scenario`, again: () => route() });
+}
+
+/* ---- meds & labs (Phase 6) ---- */
+function labMedPanel(id, full) {
+  const P = DRUG_LABS[id]; if (!P) return "";
+  const dir = lid => { const l = LAB[lid]; return l && l.drugsUp.includes(id) ? "hi" : l && l.drugsDown.includes(id) ? "lo" : "mon"; };
+  return `<div class="lab-medpanel"><div class="lab-conn">${full ? `<span class="lab-node mid">${esc((DRUG[id] || { g: id }).g.split(" (")[0])}</span>` : ""}${P.labs.filter(x => LAB[x]).map(x => { const d = dir(x); return `<a class="lab-node ${d}" href="#labs/card/${x}">${d === "hi" ? "▲ " : d === "lo" ? "▼ " : "◎ "}${esc(LAB[x].ab)}</a>`; }).join("")}</div>
+   <dl class="lab-dl small"><dt>Required lab monitoring</dt><dd>${esc(P.req)}</dd><dt>Expected changes</dt><dd>${esc(P.exp)}</dd><dt>Dangerous findings</dt><dd>${esc(P.dang)}</dd><dt>Patient teaching</dt><dd>${esc(P.teach)}</dd></dl><p class="xs muted">▲ can raise · ▼ can lower · ◎ monitored. Monitoring frequency follows the order, protocol and pharmacy guidance.</p></div>`;
+}
+function labMeds(z, sub) {
+  const ids = Object.keys(DRUG_LABS).filter(id => DRUG[id]);
+  if (sub && DRUG_LABS[sub]) LV.med = sub;
+  const sel = LV.med && DRUG_LABS[LV.med] ? LV.med : null;
+  z.innerHTML = `${sel ? `<div class="card stack"><div class="row between"><h2 class="h3">${esc(DRUG[sel].g)}</h2><a class="btn sm" href="#library/${sel}">Open med card</a></div>${labMedPanel(sel, true)}</div>` : ""}
+   <div class="card stack"><div class="label">Medications with lab monitoring (${ids.length})</div><input class="input" id="lmq" type="search" placeholder="Filter medications" aria-label="Filter medications"><div class="lab-medgrid" id="lmg"></div></div>`;
+  const draw = q => { q = (q || "").toLowerCase(); $("#lmg", z).innerHTML = ids.filter(id => !q || (DRUG[id].g + " " + DRUG_LABS[id].labs.map(x => LAB[x] ? LAB[x].n : "").join(" ")).toLowerCase().includes(q)).map(id => `<a class="lab-medrow ${id === sel ? "on" : ""}" href="#labs/meds/${id}"><b>${esc(DRUG[id].g.split(" (")[0])}</b><span class="xs">${DRUG_LABS[id].labs.filter(x => LAB[x]).map(x => esc(LAB[x].ab)).join(" · ")}</span></a>`).join(""); };
+  draw(""); $("#lmq", z).oninput = e => draw(e.target.value);
+}
+
+/* ---- critical challenge (Phase 7) ---- */
+const LAB_LEVELS = ["Beginner", "Intermediate", "Advanced", "HESI Expert"];
+function labCrit(z) {
+  const standalone = LAB_ALLQ().filter(q => !q.caseId);
+  z.innerHTML = `<div class="card stack"><div class="label">How it works</div><p class="small">Each case asks the same six questions a HESI item writer tests: <b>1</b> which result is abnormal · <b>2</b> what explains it · <b>3</b> which medication is involved · <b>4</b> which assessment matters most · <b>5</b> the priority action · <b>6</b> how you know it worked.</p></div>
+   ${LAB_LEVELS.map(lv => { const cs = LAB_CASES.filter(c => c.level === lv), n = standalone.filter(q => labLevel(q) === lv).length; return `<div class="stack"><div class="label">${esc(lv)}</div><div class="grid g2">${cs.map(c => { const done = LAB_Q.filter(q => q.caseId === c.id && S.qs[q.id]).length; return `<a class="ins-card" href="#labs/case/${c.id}"><b>${esc(c.title)}</b><span class="xs muted">${esc(c.scen.pt)} · ${done}/6 steps answered</span></a>`; }).join("")}<button class="ins-card" data-lvl="${esc(lv)}"><b>${esc(lv)} mixed drill</b><span class="xs muted">${n} items${lv === "Beginner" ? " · includes flag-the-value drills judged against the printed interval" : ""}</span></button></div></div>`; }).join("")}
+   <div id="lcz"></div>`;
+  z.onclick = e => { const b = e.target.closest("[data-lvl]"); if (!b) return; const pool = standalone.filter(q => labLevel(q) === b.dataset.lvl); Quiz($("#lcz", z), { items: labPick(Math.min(8, pool.length), pool), mode: "tutor", conf: true, title: `${b.dataset.lvl} drill`, again: () => route() }); $("#lcz", z).scrollIntoView({ block: "start" }); };
+}
+function labCase(z, id) {
+  const c = LAB_CASES.find(x => x.id === id); if (!c) { z.innerHTML = `<div class="empty">Case not found. <a href="#labs/crit">Back</a></div>`; return; }
+  const steps = LAB_Q.filter(q => q.caseId === c.id).sort((a, b) => a.step - b.step), tr = LAB_TRENDS[c.id];
+  z.innerHTML = `<div class="card stack"><div class="row between"><div><span class="label">${esc(c.level)} case</span><h2 class="h3">${esc(c.title)}</h2></div><a class="btn sm" href="#labs/crit">All cases</a></div>${marHTML(c.scen)}${tr ? trendSVG(...tr) : ""}
+   <div class="phase" role="group" aria-label="Case steps">${["Abnormal", "Explain", "Medication", "Assess", "Act", "Evaluate"].map((s, i) => `<span class="${i === 0 ? "on" : ""}">${i + 1} ${s}</span>`).join("")}</div><button class="btn primary" data-go>Start the case</button></div><div id="lcs"></div>`;
+  z.onclick = e => { if (!e.target.closest("[data-go]")) return; e.target.closest("[data-go]").remove(); Quiz($("#lcs", z), { items: steps, mode: "tutor", conf: true, title: c.title, again: () => route() }); };
+}
+
+/* ---- flashcards (Phase 9) ---- */
+const LAB_FC_X = [
+  { id: "x-k", cat: "lytes", lab: "k", v: [["What is the common adult teaching range for potassium?", "3.5–5.0 mEq/L"], ["A report shows K⁺ 5.6 mEq/L with a reference of 3.5–5.0. Low, normal or high — and name one ECG sign to watch for.", "High; peaked T waves (also wide QRS, bradycardia)"]], x: "Renal master pp. 7–8; deck p. 8 flags hyperkalemia > 5.0 with ACE inhibitors." },
+  { id: "x-hypok", cat: "lytes", lab: "k", v: [["Name three causes of hypokalemia.", "Loop/thiazide diuretics; vomiting, diarrhea or NG suction; insulin or albuterol shifting K⁺ into cells (also steroids, low Mg²⁺)"], ["A client on furosemide has leg cramps and U waves. Which lab do you check, and why?", "Potassium — loop diuretics waste K⁺; cramps and U waves suggest hypokalemia"]], x: "Low Mg²⁺ keeps K⁺ from correcting." },
+  { id: "x-ksp", cat: "lytes", lab: "k", v: [["Which diuretic increases potassium?", "Spironolactone (potassium-sparing; also eplerenone, triamterene, amiloride)"], ["Which diuretic plus which salt substitute is a dangerous potassium combination?", "Spironolactone (or an ACE inhibitor/ARB) with a KCl salt substitute"]], x: "Potassium-sparing diuretics block aldosterone or sodium channels in the distal tubule." },
+  { id: "x-warf", cat: "coag", lab: "inr", v: [["What laboratory test monitors warfarin?", "PT/INR — goal usually 2–3 (2.5–3.5 mechanical valves)"], ["A client on warfarin for AF has INR 1.3. What does that mean?", "Below the usual 2–3 goal — subtherapeutic, clot risk; report"]], x: "Normal INR (~1) is not the goal on warfarin; antidote vitamin K." },
+  { id: "x-hep", cat: "coag", lab: "aptt", v: [["What lab monitoring is used for therapeutic IV unfractionated heparin?", "aPTT (≈ 1.5–2.5 × control per protocol) or anti-Xa; plus platelets and Hgb"], ["When and where is a heparin aPTT drawn?", "About 4–6 h after starting/changing the rate, from the arm without the infusion"]], x: "Antidote protamine; watch platelets for HIT." },
+  { id: "x-digtox", cat: "tdm", lab: "dig", v: [["What findings suggest digoxin toxicity?", "Anorexia, nausea/vomiting, blurred or yellow-green vision/halos, bradycardia or new dysrhythmias"], ["A client on digoxin says lights have halos and food tastes bad. What do you do?", "Hold digoxin, check apical pulse, report; expect K⁺ and digoxin level"]], x: "Toxicity can occur inside 0.5–2.0 ng/mL when K⁺ is low." },
+  { id: "x-diglyte", cat: "tdm", lab: "dig", v: [["Which electrolyte abnormality increases digoxin toxicity risk?", "Hypokalemia (also hypomagnesemia and hypercalcemia)"], ["Furosemide + digoxin: which lab must you check before giving both?", "Potassium (and magnesium)"]], x: "Low K⁺ lets more digoxin bind to the Na/K pump." },
+  { id: "x-levo", cat: "endo", lab: "tsh", v: [["What findings suggest excessive levothyroxine replacement?", "Tachycardia/palpitations, insomnia, nervousness, heat intolerance, weight loss; LOW TSH"], ["TSH 0.05 mIU/L on levothyroxine — too much or too little?", "Too much (over-replacement) — TSH falls when thyroid hormone is high"]], x: "Deck p. 58. Recheck TSH ~6–8 weeks after a dose change." },
+  { id: "x-mgtox", cat: "lytes", lab: "mg", v: [["Name the first signs of magnesium toxicity during magnesium sulfate.", "Loss of deep tendon reflexes, then respiratory depression (RR < 12), hypotension; low urine output raises the level"], ["What is the antidote for magnesium toxicity?", "Calcium gluconate IV"]], x: "Maternal packet: calcium gluconate 10% IV for toxicity." },
+  { id: "x-hit", cat: "coag", lab: "plt", v: [["What platelet pattern suggests heparin-induced thrombocytopenia?", "A fall of > 50% from baseline, usually 5–10 days after starting heparin, often with new clots"], ["In HIT, is enoxaparin a safe switch?", "No — LMWH cross-reacts; a non-heparin anticoagulant is used"]], x: "HIT causes clots, not just bleeding." },
+  { id: "x-li", cat: "tdm", lab: "lith", v: [["Lithium therapeutic range (deck) and toxic level?", "0.6–1.2 mEq/L; toxicity > 1.5 mEq/L"], ["Name two drugs that raise lithium levels.", "NSAIDs and thiazides (also ACE inhibitors/ARBs)"]], x: "Psych packet lists 0.4–1.3 — check your instructor's number." },
+  { id: "x-gent", cat: "tdm", lab: "gent", v: [["Gentamicin course targets (deck p. 51)?", "Peak 5–10 mcg/mL, trough < 2 mcg/mL (protocol-specific in practice)"], ["Name the two major gentamicin toxicities and what you assess.", "Nephrotoxicity (creatinine, BUN, urine output) and ototoxicity (tinnitus, hearing, balance)"]], x: "Trough is drawn just before a dose." },
+  { id: "x-rome", cat: "abg", lab: "ph", v: [["What does ROME stand for in ABG interpretation?", "Respiratory Opposite (pH and PaCO₂ move opposite), Metabolic Equal (pH and HCO₃ move the same way)"], ["pH 7.30, PaCO₂ 52, HCO₃ 25 — interpret.", "Respiratory acidosis, uncompensated"]], x: "Read pH first." },
+  { id: "x-15", cat: "endo", lab: "fglu", v: [["What is the Rule of 15 for hypoglycemia?", "15 g fast carbohydrate, recheck in 15 minutes, repeat until ≥ 70 mg/dL, then a snack/meal"], ["Glucose 52, client unconscious — oral juice or glucagon?", "Glucagon (or IV dextrose) — nothing by mouth"]], x: "Hypoglycemia < 70 mg/dL." },
+  { id: "x-anc", cat: "cbc", lab: "anc", v: [["How do you calculate the ANC?", "WBC × (% segs + % bands)"], ["WBC 2,000 with 20% segs and 5% bands — ANC?", "500/mm³"]], x: "Severe neutropenia < 500." },
+  { id: "x-doac", cat: "coag", lab: "inr", v: [["Is PT/INR used to adjust apixaban or dabigatran?", "No — DOACs aren't dosed by INR; kidney function and bleeding are monitored"], ["Which anticoagulant is mainly cleared by the kidneys and needs creatinine checks: dabigatran or warfarin?", "Dabigatran"]], x: "Reversal: idarucizumab (dabigatran), andexanet alfa (apixaban/rivaroxaban) — verify current agents." },
+  { id: "x-met", cat: "renal", lab: "egfr", v: [["Below what eGFR is metformin contraindicated?", "< 30 mL/min/1.73 m²"], ["Why is metformin held around iodinated contrast in reduced kidney function?", "Contrast can worsen kidney function → metformin accumulates → lactic acidosis risk"]], x: "Starting metformin is not recommended at eGFR 30–45." },
+  { id: "x-ca", cat: "lytes", lab: "ca", v: [["Name two signs of hypocalcemia.", "Chvostek sign, Trousseau sign (also perioral tingling, tetany, laryngospasm, seizures)"], ["Which surgery puts a client at risk of sudden low calcium?", "Thyroidectomy (parathyroid injury)"]], x: "Treatment: IV calcium gluconate per order." },
+  { id: "x-uo", cat: "renal", lab: "uo", v: [["What urine output meets an adult AKI criterion?", "< 0.5 mL/kg/h for ≥ 6 hours"], ["70-kg client: what hourly output equals 0.5 mL/kg/h?", "35 mL/h"]], x: "Renal master p. 7." },
+  { id: "x-bnp", cat: "cardiac", lab: "bnp", v: [["What BNP value suggests heart failure (course)?", "> 100 pg/mL (NT-proBNP > 300)"], ["BNP falls from 1,200 to 600 after diuresis — what does it show?", "Improving heart failure / effective treatment"]], x: "CV packet." },
+  { id: "x-trop", cat: "cardiac", lab: "trop", v: [["When does troponin start to rise after MI (course)?", "Within about 3 hours; peaks ~12 h; detectable up to 2 weeks"], ["Does one normal early troponin rule out MI?", "No — serial levels are needed"]], x: "CV packet: troponin I best indicator." },
+  { id: "x-siadh", cat: "cardiac", lab: "uosm", v: [["SIADH vs DI: which has low serum sodium and concentrated urine?", "SIADH"], ["Lithium can cause which water disorder?", "Nephrogenic diabetes insipidus (dilute urine, thirst)"]], x: "SIADH soaks up water; DI drains it." },
+  { id: "x-co", cat: "abg", lab: "sao2", v: [["Why can't pulse oximetry be trusted in carbon monoxide poisoning?", "It can't distinguish carboxyhemoglobin from oxyhemoglobin — reads falsely normal"], ["Treatment for suspected CO poisoning?", "100% oxygen per order; carboxyhemoglobin level"]], x: "Integumentary (burns) packet." },
+  { id: "x-vanc", cat: "tdm", lab: "vanc", v: [["How long should IV vancomycin infuse, and why?", "At least 60 minutes — faster causes vancomycin infusion reaction (flushing, itching, hypotension)"], ["Which lab is the main safety check on IV vancomycin?", "Creatinine (with urine output) — plus levels per pharmacy protocol"]], x: "AUC-guided dosing is current practice." },
+  { id: "x-phen", cat: "tdm", lab: "phen", v: [["Phenytoin therapeutic range?", "10–20 mcg/mL (total)"], ["Why can phenytoin be toxic with a 'normal' total level?", "Low albumin increases the free (active) drug"]], x: "First toxicity sign often nystagmus." }
+];
+function labFCAll() {
+  if (labFCAll.c) return labFCAll.c;
+  const gen = [];
+  LABS.forEach(l => {
+    gen.push({ id: "r-" + l.id, cat: l.cat, lab: l.id, top: l.top, v: [[`What is the reference for ${l.n} (${l.ab})?`, `${l.rng} — ${LAB_KIND[l.kind]}`], [`Fill in the blank: ${l.ab} = ____`, l.rng]], x: l.diff || (l.src[0] ? `${l.src[0][0] === "REF" ? "Current reference" : LAB_SRC[l.src[0][0]]}: ${l.src[0][2]}` : "") });
+    if (l.low.length && l.lowS.length) gen.push({ id: "l-" + l.id, cat: l.cat, lab: l.id, top: l.top, v: [[`Name two causes of LOW ${l.n}.`, l.low.slice(0, 3).join("; ")], [`What findings might a client with LOW ${l.n} show?`, l.lowS.slice(0, 3).join("; ")]], x: l.nurse[0] || "" });
+    if (l.high.length && l.highS.length) gen.push({ id: "h-" + l.id, cat: l.cat, lab: l.id, top: l.top, v: [[`Name two causes of HIGH ${l.n}.`, l.high.slice(0, 3).join("; ")], [`What findings might a client with HIGH ${l.n} show?`, l.highS.slice(0, 3).join("; ")]], x: l.nurse[1] || l.nurse[0] || "" });
+  });
+  return (labFCAll.c = [...LAB_FC_X.map(c => Object.assign({ top: true }, c)), ...gen]);
+}
+function labFCGrade(c, res, conf) {
+  const st = labS(), r = st.fc[c.id] || { box: 0, c: 0, p: 0, w: 0, conf: { sure: 0, unsure: 0, guess: 0 }, v: 0, hist: [] }, now = Date.now();
+  if (res === "got") { r.c++; r.box = conf === "guess" ? Math.max(1, r.box) : r.box + 1; } else if (res === "partial") { r.p++; r.box = Math.max(1, r.box); } else { r.w++; r.box = 0; r.v = (r.v + 1) % c.v.length; }
+  r.conf[conf] = (r.conf[conf] || 0) + 1;
+  r.due = now + (res === "miss" ? 10 * MIN : [1, 1, 3, 7, 14, 30][Math.min(5, r.box)] * DAY);
+  r.hist.push([now, res, conf]); r.hist = r.hist.slice(-12); r.last = now; st.fc[c.id] = r; touch(); save();
+  return r;
+}
+function labFC(z) {
+  const all = labFCAll(), st = labS();
+  const decks = [["due", "Due now"], ["top", "Top 20 + key concepts"], ["new", "New cards"], ...LAB_CATS.map(c => [c[0], c[1]])];
+  const pickDeck = k => { const now = Date.now(); const L0 = k === "due" ? all.filter(c => st.fc[c.id] && st.fc[c.id].due <= now) : k === "top" ? all.filter(c => c.top) : k === "new" ? all.filter(c => !st.fc[c.id]) : all.filter(c => c.cat === k); return shuffle(L0).sort((a, b) => ((st.fc[a.id] || {}).box || 0) - ((st.fc[b.id] || {}).box || 0)).slice(0, 20); };
+  const counts = Object.fromEntries(decks.map(([k]) => [k, k === "due" ? labDueFC().length : pickDeck(k).length]));
+  const mastered = all.filter(c => (st.fc[c.id] || {}).box >= 3).length;
+  z.innerHTML = `<div class="card stack"><div class="row between"><div class="label">Lab flashcards · ${all.length} cards · ${mastered} at box 3+</div><span class="xs muted">Type your answer, rate your confidence, then reveal. Missed cards come back with a different example.</span></div>
+   <div class="row lab-catchips">${decks.map(([k, n]) => `<button class="chip" data-deck="${k}">${esc(n)} <span class="muted">${counts[k]}${k !== "due" && counts[k] === 20 ? "+" : ""}</span></button>`).join("")}</div></div><div id="lfz"></div>`;
+  z.onclick = e => { const b = e.target.closest("[data-deck]"); if (!b) return; const q = pickDeck(b.dataset.deck); if (!q.length) { $("#lfz", z).innerHTML = `<div class="empty">Nothing in this deck right now.</div>`; return; } labFCRun($("#lfz", z), q); };
+}
+function labFCRun(box, queue) {
+  let i = 0, conf = null, shown = false; const tally = { got: 0, partial: 0, miss: 0 }, requeued = new Set();
+  const render = () => {
+    if (i >= queue.length) { box.innerHTML = `<div class="card stack"><div class="label">Deck done</div><div class="big"><b>${tally.got}</b> <span class="small muted">got it · ${tally.partial} partly · ${tally.miss} missed</span></div><p class="small muted">Missed cards are due again in about 10 minutes with a different example. Graded cards move through review boxes (1 → 3 → 7 → 14 → 30 days).</p><div class="row"><button class="btn" data-again>Pick another deck</button></div></div>`; box.querySelector("[data-again]").onclick = () => route(); return; }
+    const c = queue[i], r = labS().fc[c.id], [p, a] = c.v[(r && r.v) || 0], l = LAB[c.lab];
+    box.innerHTML = `<div class="card stack lab-fc" style="--cc:${(LAB_CAT[c.cat] || {}).c}"><div class="row between"><span class="label">${esc(l ? l.n : "")} · card ${i + 1} of ${queue.length}</span><span class="xs muted">${r ? `box ${r.box} · ✓${r.c} ~${r.p} ✗${r.w}` : "new"}</span></div>
+     <div class="lab-fc-q">${esc(p)}</div>
+     ${shown ? `<div class="lab-fc-a"><b>Answer:</b> ${esc(a)}</div>${c.x ? `<div class="small muted">${esc(c.x)}</div>` : ""}${l ? `<a class="small" href="#labs/card/${l.id}">Open the ${esc(l.ab)} card</a>` : ""}
+       <div class="row"><button class="btn" data-g="miss">✗ Missed</button><button class="btn" data-g="partial">~ Partly</button><button class="btn primary" data-g="got">✓ Got it</button></div>`
+      : `<label class="small" for="lfa">Your answer (required before revealing)</label><textarea class="input" id="lfa" rows="2" placeholder="Type what you remember…"></textarea>
+       <div class="conf"><span class="label">How sure are you?</span>${["sure", "unsure", "guess"].map(k => `<button class="btn sm ${conf === k ? "primary" : ""}" data-cf="${k}" aria-pressed="${conf === k}">${{ sure: "Sure", unsure: "Unsure", guess: "Guessing" }[k]}</button>`).join("")}</div>
+       <button class="btn primary" data-show disabled>Reveal answer</button><p class="xs muted" id="lfh">Type at least a few letters and pick a confidence level to reveal.</p>`}</div>`;
+    const ta = $("#lfa", box), sb = $("[data-show]", box);
+    const upd = () => { if (sb) sb.disabled = !(ta && ta.value.trim().length >= 2 && conf); };
+    if (ta) { ta.oninput = upd; ta.focus(); } upd();
+    box.onclick = e => {
+      const cf = e.target.closest("[data-cf]"); if (cf) { conf = cf.dataset.cf; $$("[data-cf]", box).forEach(x => { x.classList.toggle("primary", x === cf); x.setAttribute("aria-pressed", x === cf); }); upd(); return; }
+      if (e.target.closest("[data-show]") && !e.target.closest("[data-show]").disabled) { box.dataset.typed = ta.value; shown = true; render(); return; }
+      const g = e.target.closest("[data-g]"); if (g) { const res = g.dataset.g; labFCGrade(c, res, conf); tally[res]++; if (res === "miss" && !requeued.has(c.id)) { requeued.add(c.id); queue.push(c); } i++; conf = null; shown = false; render(); }
+    };
+  };
+  render(); box.scrollIntoView({ block: "start" });
+}
+
+/* ---- LAB HESI exam (Phase 8) ---- */
+function labExam(z) {
+  const R = S.resume && S.resume.key === "labexam" ? S.resume : null;
+  z.innerHTML = `<div class="card stack"><div class="label">LAB HESI-style exam</div><p class="small">Original, difficult items: single best answer (often two plausible choices), select-all, prioritization, lab-based calculations, unfolding case steps and NGN-style bow-tie/matrix items. Exam mode: no feedback until the end; timer runs. Rationales name the cue, the lab that changes the priority, the drug link and the improvement outcome.</p>
+   <div class="row">${[10, 20, 30, 50].map(n => `<button class="btn ${n === 20 ? "primary" : ""}" data-ln="${n}">${n} questions</button>`).join("")}${R ? `<button class="btn" data-lres>Resume (${R.i + 1}/${R.n})</button>` : ""}</div>
+   <p class="xs muted">Pool: ${LAB_Q.length} written items (${LAB_Q.filter(q => q.caseId).length} from 6 unfolding cases) + ${LAB_VAR.length} generated variants (flag-the-value, urine-output and ANC calculations). Weighted toward cardiovascular, endocrine, renal, electrolytes, anticoagulants and drug levels (your ATI weak areas). Not actual HESI items; not on Elsevier's scale.</p></div><div id="lez"></div>`;
+  const done = (res) => { const st = labS(); st.exams.push({ t: Date.now(), n: res.n, score: res.score }); st.exams = st.exams.slice(-30); save(); };
+  z.onclick = e => {
+    const b = e.target.closest("[data-ln]");
+    if (b) { const n = +b.dataset.ln, items = labPick(n, LAB_ALLQ().filter(q => !q.variant || Math.random() < 0.25)); Quiz($("#lez", z), { items, mode: "exam", title: `LAB HESI exam (${n})`, resumeKey: "labexam", onDone: r => { done(r); }, again: () => route() }); $("#lez", z).scrollIntoView({ block: "start" }); }
+    if (e.target.closest("[data-lres]")) Quiz($("#lez", z), { resumeState: R, mode: "exam", title: R.title, resumeKey: "labexam", onDone: r => { done(r); }, again: () => route() });
+  };
+}
+
+/* ---- quick-glance sheet (Phase 10) ---- */
+function labSheet(z) {
+  const draw = () => {
+    const top = new Set(LAB_TOP20);
+    $("#lsh", z).innerHTML = LAB_CATS.map(([k, n, c]) => { const ls = LABS.filter(l => l.cat === k && (!LV.sheetTop || top.has(l.id))); return ls.length ? `<section class="lab-sheet-sec" style="--cc:${c}"><h3>${esc(n)}</h3>${ls.map(l => `<div class="lab-sheet-row"><span class="nm"><b>${esc(l.ab)}</b> <span class="xs muted">${esc(l.n)}</span>${l.kind !== "T" || l.diff ? ` <span class="chip xs" title="${esc(LAB_KIND[l.kind])}">${l.kind === "D" ? "drug target" : l.kind === "G" ? "goal" : l.kind === "L" ? "lab-specific" : "varies"}</span>` : ""}</span><button class="rg mono ${LV.sheetHide ? "hid" : ""}" data-rv aria-label="${LV.sheetHide ? "Reveal value for " + esc(l.n) : esc(l.rng)}">${esc(l.rng)}</button>${top.has(l.id) ? `<span class="hl xs"><span class="lab-lo">▼</span> ${esc(l.lowS[0] || l.low[0] || "—")} · <span class="lab-hi">▲</span> ${esc(l.highS[0] || l.high[0] || "—")}</span>` : ""}</div>`).join("")}</section>` : ""; }).join("");
+  };
+  z.innerHTML = `<div class="card stack no-print-pad"><div class="row between"><div class="label">Quick-glance lab sheet</div><div class="row no-print"><label class="small"><input type="checkbox" id="lstop" ${LV.sheetTop ? "checked" : ""}> Top 20 for Pharm HESI</label><label class="small"><input type="checkbox" id="lshide" ${LV.sheetHide ? "checked" : ""}> Hide values (tap to reveal)</label><button class="btn sm" id="lsprint">Print</button></div></div>
+   <p class="xs muted">Common adult teaching ranges. Chips mark values that are drug targets, patient goals, lab-specific or that differ between your sources. Use the reporting lab's interval at work.</p><div class="lab-sheet" id="lsh"></div></div>`;
+  draw();
+  $("#lstop", z).onchange = e => { LV.sheetTop = e.target.checked; draw(); };
+  $("#lshide", z).onchange = e => { LV.sheetHide = e.target.checked; draw(); };
+  $("#lsprint", z).onclick = () => window.print();
+  z.onclick = e => { const b = e.target.closest("[data-rv]"); if (b && b.classList.contains("hid")) { b.classList.remove("hid"); b.setAttribute("aria-label", b.textContent); } };
+}
+
+/* ---- ABG interpreter (deterministic) ---- */
+function abgInterp(ph, co2, hco3, R) {
+  R = R || { ph: [7.35, 7.45], co2: [35, 45], hco3: [22, 26] };
+  const st = [], acid = ph < R.ph[0], alk = ph > R.ph[1];
+  const co2A = co2 > R.co2[1], co2B = co2 < R.co2[0], hA = hco3 < R.hco3[0], hB = hco3 > R.hco3[1];
+  st.push(`pH ${ph}: ${acid ? "below " + R.ph[0] + " → acidosis" : alk ? "above " + R.ph[1] + " → alkalosis" : "within " + R.ph[0] + "–" + R.ph[1]}`);
+  st.push(`PaCO₂ ${co2}: ${co2A ? "high (acid side)" : co2B ? "low (base side)" : "normal"} · HCO₃ ${hco3}: ${hA ? "low (acid side)" : hB ? "high (base side)" : "normal"}`);
+  let primary = null, comp = null, res;
+  if (acid || alk) {
+    const resp = acid ? co2A : co2B, met = acid ? hA : hB;
+    if (resp && met) { res = `Mixed (combined) respiratory and metabolic ${acid ? "acidosis" : "alkalosis"}`; st.push("Both PaCO₂ and HCO₃ match the pH → combined disorder"); }
+    else if (resp) { primary = "Respiratory " + (acid ? "acidosis" : "alkalosis"); const c = acid ? hB : hA; comp = c ? "partially compensated" : "uncompensated"; st.push(`PaCO₂ moves OPPOSITE to pH → respiratory. HCO₃ ${c ? "is moving to compensate" : "is normal (no compensation yet)"}`); }
+    else if (met) { primary = "Metabolic " + (acid ? "acidosis" : "alkalosis"); const c = acid ? co2B : co2A; comp = c ? "partially compensated" : "uncompensated"; st.push(`HCO₃ moves the SAME way as pH → metabolic. PaCO₂ ${c ? "is moving to compensate" : "is normal (no compensation yet)"}`); }
+    else { res = "pH is abnormal but neither PaCO₂ nor HCO₃ explains it — recheck the values"; }
+    if (primary) res = `${primary}, ${comp}`;
+  } else {
+    if (!co2A && !co2B && !hA && !hB) res = "Normal ABG";
+    else if (co2A && hB) { res = ph < 7.40 ? "Respiratory acidosis, fully compensated" : ph > 7.40 ? "Metabolic alkalosis, fully compensated" : "Fully compensated — pH 7.40 exactly; use the history to name the primary problem"; st.push("pH normal but both values abnormal in opposite acid/base directions → full compensation. pH on the acid side (< 7.40) or base side (> 7.40) shows the primary problem."); }
+    else if (co2B && hA) { res = ph < 7.40 ? "Metabolic acidosis, fully compensated" : ph > 7.40 ? "Respiratory alkalosis, fully compensated" : "Fully compensated — pH 7.40 exactly; use the history to name the primary problem"; st.push("pH normal but both values abnormal → full compensation; the side of 7.40 points to the primary problem."); }
+    else res = "pH is normal with only one abnormal value — possible mixed disorder or error; interpret with the clinical picture";
+  }
+  st.push("Result: " + res);
+  return { res, steps: st };
+}
+const ABG_EX = [["Opioid overdose", 7.28, 58, 25], ["Vomiting", 7.52, 47, 35], ["DKA", 7.18, 24, 10], ["Panic attack", 7.52, 28, 24], ["Chronic COPD", 7.36, 60, 33], ["Diarrhea", 7.31, 40, 18], ["Normal", 7.40, 40, 24]];
+function labABG(z) {
+  z.innerHTML = `<div class="card stack"><div class="label">ABG step-by-step</div><p class="small">References used: pH 7.35–7.45 · PaCO₂ 35–45 mmHg · HCO₃ 22–26 mEq/L (renal master; Med-Surg/MSK slides list HCO₃ 21–28). Mnemonic: <b>ROME</b> — Respiratory Opposite, Metabolic Equal.</p>
+   <div class="lab-abg-in"><label>pH <input class="input mono" id="ab1" inputmode="decimal" value="7.28"></label><label>PaCO₂ <input class="input mono" id="ab2" inputmode="decimal" value="58"></label><label>HCO₃ <input class="input mono" id="ab3" inputmode="decimal" value="25"></label><button class="btn primary" id="abgo">Interpret</button></div>
+   <div class="row lab-catchips">${ABG_EX.map((x, i) => `<button class="chip" data-ex="${i}">${esc(x[0])}</button>`).join("")}</div>
+   <ol class="lab-abg-steps" id="abs" aria-live="polite"></ol></div>
+   <div class="card stack"><div class="label">Practice: interpret before you peek</div><div id="abp"></div><button class="btn" id="abnew">New ABG</button></div>`;
+  const run = () => { const v = ["#ab1", "#ab2", "#ab3"].map(s => parseFloat($(s, z).value)); if (v.some(isNaN)) { $("#abs", z).innerHTML = `<li>Enter numbers for all three values.</li>`; return; } const r = abgInterp(...v); $("#abs", z).innerHTML = r.steps.map((s, i) => `<li class="${i === r.steps.length - 1 ? "fin" : ""}" style="animation-delay:${i * 120}ms">${esc(s)}</li>`).join(""); };
+  run();
+  $("#abgo", z).onclick = run;
+  const prac = () => { const x = ABG_EX[rnd(ABG_EX.length)], r = abgInterp(x[1], x[2], x[3]); $("#abp", z).innerHTML = `<div class="mono">pH ${x[1]} · PaCO₂ ${x[2]} · HCO₃ ${x[3]}</div><details><summary class="small">Show the interpretation</summary><p class="small"><b>${esc(r.res)}</b> — e.g., ${esc(x[0].toLowerCase())}.</p></details>`; };
+  prac(); $("#abnew", z).onclick = prac;
+  z.onclick = e => { const b = e.target.closest("[data-ex]"); if (!b) return; const x = ABG_EX[+b.dataset.ex]; $("#ab1", z).value = x[1]; $("#ab2", z).value = x[2]; $("#ab3", z).value = x[3]; run(); };
+}
+
+/* ---- ATI remediation (Phase 11) ---- */
+const LAB_FIX = [
+  { k: "cvmon", t: "Cardiovascular medication monitoring", why: "Cardiovascular was your largest ATI point loss.", pts: ["Before a diuretic, ACE inhibitor/ARB or digoxin: check K⁺ (and Mg²⁺, creatinine)", "ACE-I + spironolactone + salt substitute = hyperkalemia stack", "Digoxin toxicity can happen inside the 'range' when K⁺ is low"], labs: ["k", "mg", "cr", "dig", "bnp"], f: q => ["k", "mg", "dig", "bnp", "cr"].includes(q.labId) },
+  { k: "lyte", t: "Electrolytes and dysrhythmias", why: "Recognizing cues was 20% on ATI — electrolytes are cue-heavy.", pts: ["Low K⁺: U waves, ectopy · High K⁺: peaked T, wide QRS", "Low Mg²⁺ → torsades and K⁺ that won't correct", "Low Ca²⁺ → tetany, prolonged QT; high Ca²⁺ → short QT"], labs: ["k", "mg", "ca", "na"], f: q => q.cat === "lytes" },
+  { k: "renal", t: "Kidney function and drug toxicity", why: "Renal topics were weaker on ATI.", pts: ["Creatinine trend > a single value; ≥ 0.3 rise in 48 h = AKI", "0.5 mL/kg/h × 6 h", "Renal-dose drugs: aminoglycosides, vancomycin, enoxaparin, dabigatran, metformin, lithium, digoxin"], labs: ["cr", "egfr", "uo", "bun"], f: q => q.cat === "renal" || q.labId === "gent" || q.labId === "vanc" },
+  { k: "glu", t: "Blood glucose and insulin", why: "Endocrine was a weaker ATI area.", pts: ["Mealtime insulin needs a meal — NPO = hold and clarify", "Rule of 15", "DKA: K⁺ falls with insulin; protocols hold insulin if K⁺ < 3.3"], labs: ["fglu", "rglu", "a1c", "k"], f: q => q.cat === "endo" && ["fglu", "rglu", "a1c", "k", "ph"].includes(q.labId) || q.caseId === "cs4" },
+  { k: "anticoag", t: "Anticoagulants", why: "High harm potential — always tested.", pts: ["UFH → aPTT/anti-Xa · warfarin → INR · LMWH → anti-Xa only in selected cases · DOACs → no INR dosing", "HIT: platelets ↓ > 50% day 5–10 with clots", "INR target depends on the indication"], labs: ["inr", "aptt", "antixa", "plt"], f: q => q.cat === "coag" || q.caseId === "cs3" },
+  { k: "tdm", t: "Therapeutic drug levels", why: "Narrow-window drugs are favorite exam targets.", pts: ["Lithium 0.6–1.2 (deck); toxic > 1.5 — dehydration/NSAIDs/thiazides raise it", "Gentamicin trough before the dose; peak after", "Phenytoin + low albumin = hidden toxicity"], labs: ["lith", "dig", "phen", "gent", "vanc", "theo"], f: q => q.cat === "tdm" },
+  { k: "abx", t: "Infection and antibiotic monitoring", why: "ATI Immunity points were missed.", pts: ["Neutropenic fever = emergency (ANC < 500)", "Vancomycin: ≥ 60 min infusion; creatinine", "Clozapine/antithyroid drugs: sore throat + fever → ANC"], labs: ["anc", "wbc", "vanc", "gent"], f: q => ["anc", "wbc", "vanc", "gent"].includes(q.labId) || q.caseId === "cs6" },
+  { k: "danger", t: "Recognizing dangerous findings", why: "Recognize cues: 20% on ATI.", pts: ["Read the trend and the symptom together", "A normal ECG doesn't exclude dangerous K⁺", "Pulse oximetry can mislead (CO, poor perfusion)"], labs: ["k", "plt", "sao2", "trop"], f: q => q.cj === "recognize" && !q.variant },
+  { k: "eval", t: "Evaluating whether treatment worked", why: "Evaluate outcomes: 0% on ATI — the biggest gap.", pts: ["Effectiveness ≠ safety: weight/lungs/BNP show diuretic effect; K⁺ is a safety check", "A1c = 3-month outcome; lactate falling = perfusion", "DKA resolves when the acidosis closes, not just glucose"], labs: ["bnp", "a1c", "lact", "co2"], f: q => q.cj === "evaluate" }
+];
+function labFix(z) {
+  const B = typeof ATI_BASE !== "undefined" ? ATI_BASE : null;
+  z.innerHTML = `<div class="card stack"><div class="label">Your ATI profile — diagnostic guidance, not a prediction</div>${B ? `<p class="small">Overall ${B.overall[0]}% · Clinical judgment 41.7% · Analysis 38.9% · Recognize cues 20% · Generate solutions 28.6% · Evaluate outcomes 0%. Weaker body systems: cardiovascular, endocrine, neurologic, renal.</p>` : ""}<p class="xs muted">These scores guide what to practice first. They don't guarantee which topics appear on your HESI.</p></div>
+   <div class="grid g2">${LAB_FIX.map(F => { const pool = LAB_ALLQ().filter(F.f), tried = pool.filter(q => S.qs[q.id] && S.qs[q.id].first != null), ok = tried.filter(q => S.qs[q.id].first).length; return `<div class="card stack"><div class="row between"><b>${esc(F.t)}</b><span class="mono xs">${tried.length ? pct(ok, tried.length) + "%" : "—"} <span class="muted">n=${tried.length}</span></span></div><span class="xs muted">${esc(F.why)}</span><ul class="small">${F.pts.map(p => `<li>${esc(p)}</li>`).join("")}</ul><div class="row">${F.labs.map(x => `<a class="chip" href="#labs/card/${x}">${esc(LAB[x].ab)}</a>`).join("")}</div><button class="btn sm primary" data-fix="${F.k}">Practice ${Math.min(6, pool.length)} items</button></div>`; }).join("")}</div><div id="lxz"></div>`;
+  z.onclick = e => { const b = e.target.closest("[data-fix]"); if (!b) return; const F = LAB_FIX.find(x => x.k === b.dataset.fix), pool = LAB_ALLQ().filter(F.f); Quiz($("#lxz", z), { items: labPick(Math.min(6, pool.length), pool), mode: "tutor", conf: true, title: F.t, again: () => route() }); $("#lxz", z).scrollIntoView({ block: "start" }); };
+}
+
 /* ================= PHARM MASTER app ================= */
 "use strict";
 const $ = (s, el = document) => el.querySelector(s);
@@ -4468,6 +7552,15 @@ function rel(t) { const d = t - Date.now(); if (d <= 0) return "due now"; if (d 
 
 /* ---------- icons ---------- */
 const P = {
+  lab: "M9 3h6M10 3v6L4.6 18.4A2 2 0 0 0 6.3 21.5h11.4a2 2 0 0 0 1.7-3.1L14 9V3M7.2 15h9.6",
+  bolt: "M13 2L4 14h7l-1 8 9-12h-7z",
+  drop: "M12 3s6 7 6 11.5a6 6 0 0 1-12 0C6 10 12 3 12 3z",
+  pill: "M10.5 20.5a5 5 0 0 1-7-7l7-7a5 5 0 0 1 7 7zM8.5 8.5l7 7",
+  play: "M8 5v14l11-7z",
+  back: "M15 18l-6-6 6-6",
+  clock: "M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z",
+  spark: "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z",
+  lock: "M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3",
   home: "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
   session: "M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z",
   library: "M8 3h8v3H8zM7 6h10v14a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1zM7 11h10M7 16h10",
@@ -4655,7 +7748,7 @@ function genQuestions() {
   return out;
 }
 const GEN = genQuestions();
-const ALLQ = [...QUESTIONS, ...SCEN_Q, ...GEN];
+const ALLQ = [...QUESTIONS, ...SCEN_Q, ...GEN, ...(typeof LAB_Q !== "undefined" ? [...LAB_Q, ...LAB_VAR] : [])];
 const QBYID = Object.fromEntries(ALLQ.map(q => [q.id, q]));
 
 function srcHTML(src, flag) {
@@ -4663,12 +7756,12 @@ function srcHTML(src, flag) {
   return `<div class="srcline">${ico("src", 14)}<span>${t}${flag ? " · <b>Generated from the medication database</b>" : ""}</span></div>`;
 }
 function verBadge(v) { return { S: `<span class="chip badge-S" title="Confirmed in your course files">Course-confirmed</span>`, P: `<span class="chip badge-P" title="Core facts from your course files; † items are supplementary reference">Course + reference †</span>`, R: `<span class="chip badge-R" title="Not found in your course files">Reference — verify</span>` }[v] || ""; }
-function sysChips(list) { return list.map(k => `<span class="chip"><span class="sys-dot" style="background:${SYS[k].c}"></span>${esc(SYS[k].n)}</span>`).join(""); }
+function sysChips(list) { return list.map(k => `<span class="chip"><span class="sys-dot" style="background:${(SYS[k] || { c: "#888" }).c}"></span>${esc((SYS[k] || { n: k }).n)}</span>`).join(""); }
 
 /* record a question attempt */
 function recordQ(q, ok, ansText, conf) {
   const r = S.qs[q.id] || { att: 0, cor: 0 }, now = Date.now(), first = r.att === 0;
-  r.att++; if (ok) r.cor++; if (first) r.first = ok; r.last = now; S.qs[q.id] = r;
+  r.att++; if (ok) r.cor++; if (first) { r.first = ok; r.ft = now; if (conf) r.fc = conf; } r.last = now; S.qs[q.id] = r;
   if (first) { S.firstLog.push({ t: now, ok, sys: sysOf(q), gen: !!q.gen }); if (S.firstLog.length > 400) S.firstLog.splice(0, S.firstLog.length - 400); }
   else { S.rep.att++; if (ok) S.rep.cor++; }
   if (q.id.startsWith("hold:")) { const h = S.hold[q.id] || { att: 0, cor: 0 }; h.att++; if (ok) h.cor++; S.hold[q.id] = h; S.applyLog.push({ t: now, ok }); }
@@ -4784,11 +7877,12 @@ function Quiz(el, opts) {
     const wrongMc = q.fmt === "mc" && !ok ? it.a : null;
     let why = "";
     if (q.why) { const ent = Object.entries(q.why); if (ent.length) why = `<div class="why"><div class="label">Why the other choices are less appropriate</div>${ent.map(([k, v]) => `<div><b>${esc((q.opts || [])[k] || "")}</b> — ${esc(v)}</div>`).join("")}</div>`; }
+    if (q.close != null && q.why && q.why[q.close]) why = `<div class="small"><b>Closest distractor:</b> ${esc(q.opts[q.close])} — ${esc(q.why[q.close])}</div>` + why;
     const cm = S.conceptMiss[q.concept] || 0;
     const alt = !ok && cm >= 2 ? altHTML(q) : "";
     return `<div class="fb ${ok ? "ok" : "bad"}" role="status"><h4>${ico(ok ? "check" : "x")} ${ok ? (it.conf === "guess" ? "Correct — but you guessed, so it's queued for review" : "Correct") : "Not quite"}</h4>
       ${!ok ? `<div class="small"><b>Your answer:</b> ${esc(ansToText(q, it.a))}</div>${wrongMc != null && q.why && q.why[wrongMc] ? `<div class="small"><b>The misconception:</b> ${esc(q.why[wrongMc])}</div>` : ""}<div class="small"><b>Correct answer:</b> ${esc(correctText(q))}</div>` : ""}
-      <div><b>Rationale.</b> ${esc(q.rat)}</div>${why}
+      ${q.rx ? rxHTML(q.rx) : `<div><b>Rationale.</b> ${esc(q.rat)}</div>`}${why}
       <div class="small"><b>Learning objective:</b> ${esc(q.obj || "")}</div>${srcHTML(q.src, q.gen)}
       ${!ok ? `<div class="small muted">Saved to your Missed list — review scheduled ${fmtDate(Date.now() + DAY)}.</div>` : ""}</div>${alt}`;
   }
@@ -4853,16 +7947,20 @@ function Quiz(el, opts) {
       <div class="grid g3"><div class="stat"><span class="label">First attempts</span><span class="v">${fa.length ? pct(fac, fa.length) + "%" : "—"}</span><span class="small muted">${fac}/${fa.length} new-to-you questions</span></div>
       <div class="stat"><span class="label">Repeated questions</span><span class="v">${rp.length ? pct(rpc, rp.length) + "%" : "—"}</span><span class="small muted">${rpc}/${rp.length} seen before</span></div>
       <div class="stat"><span class="label">Time</span><span class="v mono">${Math.floor(res.secs / 60)}:${String(res.secs % 60).padStart(2, "0")}</span></div></div>
-      <div class="stack"><div class="label">By body system</div>${Object.entries(bySys).map(([k, [a, b]]) => `<div class="sysrow"><span>${esc(SYS[k].n)}</span><div class="bar ${pct(a, b) >= 80 ? "ok" : "bad"}"><i style="width:${pct(a, b)}%"></i></div><span class="mono">${pct(a, b)}%</span></div>`).join("")}</div>
+      <div class="stack"><div class="label">By body system</div>${Object.entries(bySys).map(([k, [a, b]]) => `<div class="sysrow"><span>${esc((SYS[k] || { n: k }).n)}</span><div class="bar ${pct(a, b) >= 80 ? "ok" : "bad"}"><i style="width:${pct(a, b)}%"></i></div><span class="mono">${pct(a, b)}%</span></div>`).join("")}</div>
       <div class="stack"><div class="label">Review every question</div>${items.map((x, k) => `<details class="panel"><summary>${x.ok ? "✓" : "✗"} ${k + 1}. ${esc(x.q.stem.slice(0, 110))}${x.q.stem.length > 110 ? "…" : ""}</summary><div style="margin-top:10px">${reviewHTML(x)}</div></details>`).join("")}</div>
       <div class="row"><button class="btn primary" data-nav="missed">Go to Missed questions</button><button class="btn" data-act="again">Start another</button></div></div>`;
     el.querySelector("[data-act=again]").onclick = () => opts.again ? opts.again() : route();
   }
   function reviewHTML(x) {
     const q = x.q;
-    return `${q.scen ? marHTML(q.scen) : ""}<div class="small"><b>Your answer:</b> ${esc(ansToText(q, x.a))}</div><div class="small"><b>Correct:</b> ${esc(correctText(q))}</div><div class="small" style="margin-top:6px">${esc(q.rat)}</div>${srcHTML(q.src, q.gen)}`;
+    return `${q.scen ? marHTML(q.scen) : ""}<div class="small"><b>Your answer:</b> ${esc(ansToText(q, x.a))}</div><div class="small"><b>Correct:</b> ${esc(correctText(q))}</div>${q.rx ? rxHTML(q.rx) : `<div class="small" style="margin-top:6px">${esc(q.rat)}</div>`}${srcHTML(q.src, q.gen)}`;
   }
   render();
+}
+function rxHTML(x) {
+  const row = (k, v) => v ? `<div class="rx-row"><b>${k}</b><span>${esc(v)}</span></div>` : "";
+  return `<div class="rx">${row("Why this is best", x.best)}${row("Why the runner-up is less appropriate", x.second)}${row("Clinical cue that matters", x.cue)}${row("Lab result that changes the priority", x.lab)}${row("How the medication relates", x.med)}${row("Improvement looks like", x.out)}</div>`;
 }
 function altHTML(q) {
   const d = q.drug && DRUG[q.drug];
@@ -4929,18 +8027,19 @@ function missedConcepts() {
 }
 
 /* ================= VIEWS ================= */
-const VIEWS = { home: vHome, session: vSession, library: vLibrary, systems: vSystems, games: vGames, hold: vHold, rescue: vRescue, math: vMedMath, exam: vExam, missed: vMissed, compare: vCompare, progress: vProgress, insulin: vInsulin, review: vReview };
+const VIEWS = { home: vHome, session: vSession, library: vLibrary, systems: vSystems, games: vGames, hold: vHold, rescue: vRescue, math: vMedMath, exam: vExam, missed: vMissed, compare: vCompare, progress: vProgress, insulin: vInsulin, review: vReview, challenge: vChal, ati: vAti, coverage: vCover, labs: vLabs };
 /* v2 navigation: five areas; every older screen lives inside one of them, and old #hashes still work */
 const AREAS = [
   { k: "home", n: "Home", ic: "home", views: ["home"] },
   { k: "learn", n: "Learn", ic: "library", views: ["library", "review", "systems", "insulin", "session", "compare", "games"] },
   { k: "math", n: "MED Math", ic: "math", views: ["math"] },
-  { k: "exams", n: "Exams", ic: "exam", views: ["exam", "hold", "rescue", "missed"] },
+  { k: "labs", n: "Labs", ic: "lab", views: ["labs"] },
+  { k: "exams", n: "Exams", ic: "exam", views: ["challenge", "exam", "ati", "hold", "rescue", "missed", "coverage"] },
   { k: "progress", n: "Progress", ic: "progress", views: ["progress"] }
 ];
-const SUBN = { review: "HESI Review", insulin: "Insulin Lab", library: "Medications", systems: "Body systems", session: "Study session", compare: "Compare", games: "Matching", exam: "Practice exam", hold: "Give · hold · clarify", rescue: "Antidote rescue", missed: "Missed & weak" };
+const SUBN = { labs: "Lab Values", challenge: "Pharm Challenge", ati: "ATI Focused Review", coverage: "Source coverage", review: "HESI Review", insulin: "Insulin Lab", library: "Medications", systems: "Body systems", session: "Study session", compare: "Compare", games: "Matching", exam: "Practice exam", hold: "Give · hold · clarify", rescue: "Antidote rescue", missed: "Missed & weak" };
 const areaOf = v => AREAS.find(a => a.views.includes(v)) || AREAS[0];
-const HASH_ARG = new Set(["library", "systems", "math", "insulin", "review"]); // sub-views that belong in the URL so Back works
+const HASH_ARG = new Set(["library", "systems", "math", "insulin", "review", "challenge", "ati", "coverage", "labs"]); // sub-views that belong in the URL so Back works
 const NAV = AREAS.map(a => [a.views[0], a.n]); // kept for compatibility
 function shell() {
   document.documentElement.lang = "en";
@@ -4958,7 +8057,7 @@ function shell() {
 }
 let ROUTE_ARG = null, LAST_VIEW = null, LAST_HASH = null, NAV_DEPTH = 0, FIRST_ROUTE = true;
 function go(k, arg) {
-  if (k === "learn") k = "library"; if (k === "exams") k = "exam";
+  if (k === "learn") k = "library"; if (k === "exams") k = "challenge";
   const h = HASH_ARG.has(k) && arg != null && arg !== "" ? `${k}/${encodeURIComponent(arg)}` : k;
   ROUTE_ARG = HASH_ARG.has(k) ? null : (arg ?? null);
   if (location.hash === "#" + h) route(); else location.hash = h;
@@ -4967,7 +8066,7 @@ function goBack() { const cur = (location.hash || "#home").slice(1).split("/"); 
 function focusMain() { const h = $("#view h1") || $("#view h2"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); } else $("#main").focus({ preventScroll: true }); }
 function route() {
   const raw = (location.hash || "#home").slice(1), parts = raw.split("/");
-  let k = parts[0]; if (k === "learn") k = "library"; if (k === "exams") k = "exam";
+  let k = parts[0]; if (k === "learn") k = "library"; if (k === "exams") k = "challenge";
   const v = VIEWS[k] ? k : "home", harg = parts.length > 1 ? decodeURIComponent(parts.slice(1).join("/")) : null;
   if (v === "library") { const ns = harg && DRUG[harg] ? harg : null; if (ns !== LIB.sel) LIB.tab = "glance"; LIB.sel = ns; }
   else if (v === "systems") SYSV.sel = harg && SYS[harg] ? harg : null;
@@ -4981,7 +8080,7 @@ function route() {
   $("#subnav").innerHTML = area.views.length > 1 ? `<nav class="subnav" aria-label="${esc(area.n)} sections"><div class="subnav-in">${area.views.map(x => `<a href="#${x}" data-sub="${x}" aria-current="${x === v ? "page" : "false"}">${esc(SUBN[x])}</a>`).join("")}</div></nav>` : "";
   const bb = $("#backBtn"); if (bb) bb.hidden = v === "home" && !harg;
   const view = $("#view"); view.onclick = null; view.onchange = null; view.innerHTML = "";
-  try { VIEWS[v](view, ROUTE_ARG); } catch (err) { console.error(err); view.innerHTML = `<div class="card"><h1 class="h3">Something went wrong on this screen</h1><p class="muted">${esc(err.message)}. Your progress is safe. Try another section or reload.</p></div>`; }
+  try { VIEWS[v](view, ["challenge", "ati", "coverage", "labs"].includes(v) ? harg : ROUTE_ARG); } catch (err) { console.error(err); view.innerHTML = `<div class="card"><h1 class="h3">Something went wrong on this screen</h1><p class="muted">${esc(err.message)}. Your progress is safe. Try another section or reload.</p></div>`; }
   ROUTE_ARG = null;
   const act = $(`.subnav a[aria-current="page"]`); act && act.scrollIntoView && act.scrollIntoView({ block: "nearest", inline: "center" });
   if (window.scrollY > 0) window.scrollTo(0, 0);
@@ -5035,6 +8134,8 @@ function vHome(el) {
     <button class="qa" data-nav="insulin">${ico("endo", 22)}<b>Insulin Lab</b><small>Mix · give · checkoff</small></button>
   </div>
   <a class="inslink lqlink" href="#review">${ico("spark", 20)}<span><b>Pharm HESI Review</b><span class="small">Review slides integrated · ACE, labs, inhalers, insulin peaks, thyroid, herbals · 10 games · 75-Q mock</span></span>${ico("arrow", 16)}</a>
+  <div class="grid g2"><a class="inslink chlink" href="#challenge">${ico("exam", 20)}<span><b>HESI Pharm Challenge</b><span class="small">60-item forms · cases · bow-tie · matrix · scored like NGN</span></span>${ico("arrow", 16)}</a><a class="inslink atilink" href="#ati">${ico("check", 20)}<span><b>ATI Focused Review</b><span class="small">Your 21 ATI topics · mastery tracking</span></span>${ico("arrow", 16)}</a></div>
+  <a class="inslink lablink" href="#labs">${ico("lab", 20)}<span><b>Lab Values Master Lab</b><span class="small">Recognize · interpret · intervene — ranges, med–lab links, cases, flashcards, LAB HESI exam</span></span>${ico("arrow", 16)}</a>
   <div class="grid g3">
    <div class="card stack"><div class="label">${ico("clock", 14)} Due for review</div>
     <div class="due-list">
@@ -5059,7 +8160,7 @@ function vHome(el) {
   $("#qmmGo").onclick = () => mmPractice($("#qmmz"), { next: prev => mmPickNext(prev), max: 1, title: "Quick challenge", onDone: () => { $("#qmmz").insertAdjacentHTML("beforeend", `<div class="row"><button class="btn sm" data-nav="math" data-arg="practice">Keep practicing</button></div>`); } });
   const q = $("#hq"), out = $("#hqres");
   const find = t => { t = t.toLowerCase().trim(); if (!t) return []; const sc = d => d.g.toLowerCase().startsWith(t) || d.b.toLowerCase().includes(t) ? 0 : d.cls.toLowerCase().includes(t) ? 1 : 2; return DRUGS.filter(d => [d.g, d.b, d.cls, d.ind, d.sae, d.anti, d.mon, d.exam].join(" ").toLowerCase().includes(t)).sort((a, b) => sc(a) - sc(b)).slice(0, 6); };
-  q.oninput = () => { const r = find(q.value); out.hidden = !q.value.trim(); out.innerHTML = r.length ? r.map(d => `<a role="option" class="sr-item" href="#library/${d.id}"><span class="sys-dot" style="background:${SYS[d.sys[0]].c}"></span><span><b>${esc(d.g)}</b> <span class="muted small">${esc(d.b)}</span><br><span class="xs muted">${esc(d.cls)}</span></span></a>`).join("") + `<button class="sr-all" id="hqall">See all results in the library →</button>` : `<div class="sr-item muted small">No medications match “${esc(q.value)}”.</div>`; const all = $("#hqall"); if (all) all.onclick = () => { LIB.q = q.value; go("library"); }; };
+  q.oninput = () => { const r = find(q.value); out.hidden = !q.value.trim(); out.innerHTML = r.length ? r.map(d => `<a role="option" class="sr-item" href="#library/${d.id}"><span class="sys-dot" style="background:${SYS[d.sys[0]].c}"></span><span><b>${esc(d.g)}</b> <span class="muted small">${esc(d.b)}</span><br><span class="xs muted">${esc(d.cls)}</span></span></a>`).join("") + `<button class="sr-all" id="hqall">See all results in the library →</button>` : `<div class="sr-item muted small">No medication cards match “${esc(q.value)}”.</div>`; const cx = compactFind(q.value, 3); if (cx.length) { out.hidden = false; out.insertAdjacentHTML("beforeend", cx.map(c => `<a role="option" class="sr-item" href="${compactHref(c)}"><span class="sys-dot" style="background:${(SYS[c.sys] || { c: "#888" }).c}"></span><span><b>${esc(c.term)}</b> <span class="muted small">class entry</span><br><span class="xs muted">${esc(c.cls)}${c.id && DRUG[c.id] ? " · see " + esc(DRUG[c.id].g) : ""}</span></span></a>`).join("")); } const all = $("#hqall"); if (all) all.onclick = () => { LIB.q = q.value; go("library"); }; };
   q.onkeydown = e => { if (e.key === "Enter") { const f = out.querySelector("a.sr-item"); if (f) location.hash = f.getAttribute("href").slice(1); } if (e.key === "ArrowDown") { const f = out.querySelector("a.sr-item"); if (f) { e.preventDefault(); f.focus(); } } if (e.key === "Escape") { out.hidden = true; } };
   out.onkeydown = e => { const items = [...out.querySelectorAll("a.sr-item,#hqall")], i = items.indexOf(document.activeElement); if (e.key === "ArrowDown" && i < items.length - 1) { e.preventDefault(); items[i + 1].focus(); } if (e.key === "ArrowUp") { e.preventDefault(); (i > 0 ? items[i - 1] : q).focus(); } };
 }
@@ -5184,7 +8285,7 @@ function vLibrary(el, arg) {
      ${sel("libver", "Source status", [["", "Any"], ["S", "Course-confirmed"], ["P", "Course + reference"], ["R", "Reference — verify"], ["flag", "Has a number to review"]], LIB.ver)}
      ${sel("libanti", "Antidote", [["", "Any"], ["y", "Has an antidote"]], LIB.anti)}
     </div></details><label class="row small"><input type="checkbox" id="libbm" ${LIB.bm ? "checked" : ""}> Show only bookmarked</label></div>
-   <div class="row between"><div class="small muted" id="libcount" aria-live="polite"></div><div class="seg sm" role="group" aria-label="Layout"><button data-view="list" aria-pressed="${LIB.view === "list"}">List</button><button data-view="cards" aria-pressed="${LIB.view === "cards"}">Label cards</button></div></div><div class="${LIB.view === "cards" ? "grid g3" : "medlist"}" id="libgrid"></div>${foot()}`;
+   <div class="row between"><div class="small muted" id="libcount" aria-live="polite"></div><div class="seg sm" role="group" aria-label="Layout"><button data-view="list" aria-pressed="${LIB.view === "list"}">List</button><button data-view="cards" aria-pressed="${LIB.view === "cards"}">Label cards</button></div></div><div class="${LIB.view === "cards" ? "grid g3" : "medlist"}" id="libgrid"></div><div id="libcx"></div>${foot()}`;
   const draw = () => {
     const q = LIB.q.toLowerCase().trim();
     const res = DRUGS.filter(d => (!LIB.sys || d.sys.includes(LIB.sys)) && (!LIB.cls || d.cls === LIB.cls) && (!LIB.pri || d.p === +LIB.pri) && (!LIB.lvl || drugLevel(d) === LIB.lvl)
@@ -5192,6 +8293,7 @@ function vLibrary(el, arg) {
       && (!q || [d.g, d.b, d.cls, d.ind, d.ae, d.sae, d.anti, d.mon, d.moa, d.exam].join(" ").toLowerCase().includes(q)));
     $("#libcount").textContent = `${res.length} medication${res.length === 1 ? "" : "s"}`;
     $("#libgrid").innerHTML = res.length ? res.map(d => LIB.view === "cards" ? quickGlance(d) : medRow(d)).join("") : `<div class="empty">No medications match. Try fewer filters or a different word.</div>`;
+    const cx = q ? compactFind(q, 8) : []; $("#libcx").innerHTML = cx.length ? `<div class="card stack"><div class="label">Class entries (${cx.length})</div>${cx.map(c => `<a class="row between small" href="${compactHref(c)}"><span><b>${esc(c.term)}</b> — ${esc(c.cls)}</span><span class="xs muted">${c.id && DRUG[c.id] ? "on the " + esc(DRUG[c.id].g) + " card" : "compact entry"}</span></a>`).join("")}</div>` : "";
   };
   draw();
   $("#libq").oninput = e => { LIB.q = e.target.value; draw(); };
@@ -5233,7 +8335,7 @@ function deepDive(el, d) {
   const rg = rangeOf(d), stepI = DSTEPS.findIndex(x => x[0] === LIB.tab);
   const kinds = cardKinds(d).map(k => ({ k, c: S.cards[d.id + ":" + k] }));
   const panel = {
-    glance: () => `${INSLINK[d.id] ? `<a class="inslink" href="#insulin/${INSLINK[d.id]}">${ico("endo", 18)}<span><b>Open the Insulin Lab</b><span class="small">${d.id === "nph" || d.id === "regular" ? "Mix regular + NPH step by step, read the curves, practice the checkoff" : "Timeline, give/hold/clarify cases, pen and syringe checkoffs"}</span></span>${ico("arrow", 16)}</a>` : ""}${updHTML(d)}${ieHTML(d)}${quickGlance(d, false)}<div class="grid g2"><div class="panel stack"><span class="label">${ico("flag", 14)} Major safety concern</span><div>${esc(clean(d.sae))}</div></div><div class="panel stack"><span class="label">${ico("eye", 14)} Essential nursing assessment</span><div>${esc(clean(d.mon))}</div></div></div>${d.anti && !/^No antidote/.test(d.anti) ? `<div class="panel row"><span class="label">Antidote / reversal</span><b>${esc(clean(d.anti))}</b></div>` : ""}`,
+    glance: () => `${typeof DRUG_LABS !== "undefined" && DRUG_LABS[d.id] ? `<details class="card" open><summary><b>${ico("lab", 16)} Lab monitoring</b> <a class="small" href="#labs/meds/${d.id}">open in Lab Lab</a></summary>${labMedPanel(d.id)}</details>` : ""}${relatedHTML(d)}${INSLINK[d.id] ? `<a class="inslink" href="#insulin/${INSLINK[d.id]}">${ico("endo", 18)}<span><b>Open the Insulin Lab</b><span class="small">${d.id === "nph" || d.id === "regular" ? "Mix regular + NPH step by step, read the curves, practice the checkoff" : "Timeline, give/hold/clarify cases, pen and syringe checkoffs"}</span></span>${ico("arrow", 16)}</a>` : ""}${updHTML(d)}${ieHTML(d)}${quickGlance(d, false)}<div class="grid g2"><div class="panel stack"><span class="label">${ico("flag", 14)} Major safety concern</span><div>${esc(clean(d.sae))}</div></div><div class="panel stack"><span class="label">${ico("eye", 14)} Essential nursing assessment</span><div>${esc(clean(d.mon))}</div></div></div>${d.anti && !/^No antidote/.test(d.anti) ? `<div class="panel row"><span class="label">Antidote / reversal</span><b>${esc(clean(d.anti))}</b></div>` : ""}`,
     understand: () => `<div class="card stack"><span class="label">In plain language</span><p class="lead">${esc(clean(d.moa))}</p>${mechAnim(d)}</div>
       ${rg ? `<div class="card stack"><span class="label">Lab monitoring</span>${rangeHTML(rg)}</div>` : ""}
       <div class="card stack"><span class="label">Mechanism chain</span>${chainHTML(d)}<div class="grid g2"><div class="panel"><span class="label">Indications</span><div>${esc(clean(d.ind))}</div></div><div class="panel"><span class="label">Expected outcome</span><div>${esc(clean(d.out))}</div></div></div></div>`,
@@ -5400,7 +8502,7 @@ const EX = { n: 25, mode: "exam", sys: "", prefer: "new" };
 function vExam(el) {
   if (PENDING_RESUME && S.resume && S.resume.key === "exam") { PENDING_RESUME = false; return startExam(el, null, S.resume.mode, S.resume); }
   const ri = S.resume && S.resume.key === "exam" ? resumeInfo() : null;
-  el.innerHTML = `<div class="head"><span class="label">HESI / NCLEX-PN style simulator</span><h1>Practice under pressure.</h1><p>Single best answer, select-all, ordered response, matrix and bow-tie items, plus give/hold cases. Exam mode holds rationales until you submit; tutor mode explains each one. Each exam uses one question per concept, and first attempts are scored separately from repeats.</p></div>
+  el.innerHTML = `<div class="head"><span class="label">HESI / NCLEX-PN style simulator</span><h1>Practice under pressure.</h1><p><a class="btn sm primary" href="#challenge">HESI Pharm Challenge — 60-item forms</a> <a class="btn sm" href="#ati">ATI Focused Review</a></p><p>Single best answer, select-all, ordered response, matrix and bow-tie items, plus give/hold cases. Exam mode holds rationales until you submit; tutor mode explains each one. Each exam uses one question per concept, and first attempts are scored separately from repeats.</p></div>
    ${ri ? `<div class="card row between resume"><div class="stack"><span class="label">${ico("play", 14)} Interrupted exam saved</span><b>${esc(S.resume.title)}</b><span class="small muted">${esc(ri.sub)}</span></div><div class="row"><button class="btn primary" id="exRes">Resume</button><button class="btn ghost sm" id="exDiscard">Discard</button></div></div>` : ""}
    <div class="card stack"><div class="stack"><span class="label">Length</span><div class="seg" role="group">${[10, 25, 50, 75, 100].map(n => `<button data-n="${n}" aria-pressed="${EX.n === n}">${n}</button>`).join("")}</div></div>
     <div class="stack"><span class="label">Mode</span><div class="seg" role="group"><button data-m="exam" aria-pressed="${EX.mode === "exam"}">Exam mode</button><button data-m="tutor" aria-pressed="${EX.mode === "tutor"}">Tutor mode</button></div></div>
