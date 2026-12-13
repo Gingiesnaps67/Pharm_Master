@@ -67,7 +67,7 @@ const ico = (k, size = 18) => `<svg width="${size}" height="${size}" viewBox="0 
 const KEY = "pharm-master-v1";
 const DEF = () => ({ v: 1, schema: 2, recent: [], resume: null, updatedAt: 0, cards: {}, qs: {}, conceptMiss: {}, missed: {}, journal: [], sessions: [], days: {}, mins: {},
   examDate: "", target: 20, bookmarks: [], flags: [], math: { att: 0, cor: 0, recent: [], byType: {} }, hold: {}, rescue: {}, games: { played: 0, best: {} },
-  sysScores: {}, exams: [], firstLog: [], rep: { att: 0, cor: 0 }, applyLog: [], seenDrugs: {} });
+  sysScores: {}, exams: [], firstLog: [], rep: { att: 0, cor: 0 }, applyLog: [], seenDrugs: {}, cj: {} });
 function migrate(o) { // v2 schema: additive only — never removes or resets existing fields
   o = Object.assign(DEF(), o);
   if (!o.schema || o.schema < 2) { o.schema = 2; o.recent = o.recent || []; o.resume = o.resume || null; }
@@ -493,29 +493,30 @@ function missedConcepts() {
 }
 
 /* ================= VIEWS ================= */
-const VIEWS = { home: vHome, session: vSession, library: vLibrary, systems: vSystems, games: vGames, hold: vHold, rescue: vRescue, math: vMedMath, exam: vExam, missed: vMissed, compare: vCompare, progress: vProgress, insulin: vInsulin, review: vReview, challenge: vChal, ati: vAti, coverage: vCover, labs: vLabs };
+const VIEWS = { home: vHome, session: vSession, library: vLibrary, systems: vSystems, games: vGames, hold: vHold, rescue: vRescue, math: vMedMath, exam: vExam, missed: vMissed, compare: vCompare, progress: vProgress, insulin: vInsulin, review: vReview, challenge: vChal, ati: vAti, coverage: vCover, labs: vLabs, search: vSearch, cj: vCJ };
 /* v2 navigation: five areas; every older screen lives inside one of them, and old #hashes still work */
 const AREAS = [
   { k: "home", n: "Home", ic: "home", views: ["home"] },
   { k: "learn", n: "Learn", ic: "library", views: ["library", "review", "systems", "insulin", "session", "compare", "games"] },
   { k: "math", n: "MED Math", ic: "math", views: ["math"] },
   { k: "labs", n: "Labs", ic: "lab", views: ["labs"] },
-  { k: "exams", n: "Exams", ic: "exam", views: ["challenge", "exam", "ati", "hold", "rescue", "missed", "coverage"] },
+  { k: "exams", n: "Exams", ic: "exam", views: ["challenge", "exam", "cj", "ati", "hold", "rescue", "missed", "coverage"] },
   { k: "progress", n: "Progress", ic: "progress", views: ["progress"] }
 ];
-const SUBN = { labs: "Lab Values", challenge: "Pharm Challenge", ati: "ATI Focused Review", coverage: "Source coverage", review: "HESI Review", insulin: "Insulin Lab", library: "Medications", systems: "Body systems", session: "Study session", compare: "Compare", games: "Matching", exam: "Practice exam", hold: "Give · hold · clarify", rescue: "Antidote rescue", missed: "Missed & weak" };
+const SUBN = { search: "Search", cj: "Clinical Judgment", labs: "Lab Values", challenge: "Pharm Challenge", ati: "ATI Focused Review", coverage: "Source coverage", review: "HESI Review", insulin: "Insulin Lab", library: "Medications", systems: "Body systems", session: "Study session", compare: "Compare", games: "Matching", exam: "Practice exam", hold: "Give · hold · clarify", rescue: "Antidote rescue", missed: "Missed & weak" };
 const areaOf = v => AREAS.find(a => a.views.includes(v)) || AREAS[0];
-const HASH_ARG = new Set(["library", "systems", "math", "insulin", "review", "challenge", "ati", "coverage", "labs"]); // sub-views that belong in the URL so Back works
+const HASH_ARG = new Set(["search", "cj", "library", "systems", "math", "insulin", "review", "challenge", "ati", "coverage", "labs"]); // sub-views that belong in the URL so Back works
 const NAV = AREAS.map(a => [a.views[0], a.n]); // kept for compatibility
 function shell() {
   document.documentElement.lang = "en";
   $("#app").innerHTML = `<a class="skip" href="#main" data-skip>Skip to content</a><div class="shell"><header class="top"><div class="top-row"><button class="iconbtn backbtn" id="backBtn" aria-label="Go back" hidden>${ico("back", 18)}</button><a class="brand" href="#home" aria-label="PHARM MASTER home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--teal)"/><stop offset="1" stop-color="var(--violet)"/></linearGradient></defs><rect x="2" y="2" width="30" height="30" rx="9" fill="url(#bg1)"/><rect x="10" y="7" width="14" height="4" rx="1.5" fill="#fff" opacity=".9"/><rect x="9" y="11" width="16" height="16" rx="3.5" fill="#fff"/><path d="M14 22v-7h2.6a2 2 0 0 1 0 4H14m2.6 0 2.6 3" stroke="#193557" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div>PHARM MASTER<small>The Nursing Medication Lab</small></div></a>
-    <div class="top-tools"><span class="sync" id="sync" title="Where your progress is saved"><span class="dot"></span><span>Saved on this device</span></span><button class="iconbtn" id="themeBtn" aria-label="Toggle light or dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button></div></div>
+    <div class="top-tools"><button class="iconbtn sx-btn" id="sxBtn" aria-label="Search everything" title="Search everything ( / or Ctrl+K )">${ico("search", 18)}<span class="sx-btn-t">Search</span><kbd class="sx-kbd">/</kbd></button><span class="sync" id="sync" title="Where your progress is saved"><span class="dot"></span><span>Saved on this device</span></span><button class="iconbtn" id="themeBtn" aria-label="Toggle light or dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button></div></div>
     <nav class="nav" aria-label="Main">${AREAS.map(a => `<a href="#${a.views[0]}" data-k="${a.k}">${ico(a.ic, 20)}<span>${a.n}</span></a>`).join("")}</nav></header>
     <main class="main" id="main" tabindex="-1"><div id="subnav"></div><div class="wrap" id="view"></div></main></div>`;
   $("#themeBtn").onclick = () => { const r = document.documentElement, cur = r.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"), nx = cur === "dark" ? "light" : "dark"; r.setAttribute("data-theme", nx); try { localStorage.setItem(KEY + "-theme", nx); } catch (e) { } };
   try { const t = localStorage.getItem(KEY + "-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) { }
   $("#backBtn").onclick = () => goBack();
+  $("#sxBtn").onclick = () => sxOpen();
   document.addEventListener("click", e => {
     const sk = e.target.closest("[data-skip]"); if (sk) { e.preventDefault(); focusMain(); return; }
     const n = e.target.closest("[data-nav]"); if (n) { e.preventDefault(); go(n.dataset.nav, n.dataset.arg); }
@@ -546,7 +547,7 @@ function route() {
   $("#subnav").innerHTML = area.views.length > 1 ? `<nav class="subnav" aria-label="${esc(area.n)} sections"><div class="subnav-in">${area.views.map(x => `<a href="#${x}" data-sub="${x}" aria-current="${x === v ? "page" : "false"}">${esc(SUBN[x])}</a>`).join("")}</div></nav>` : "";
   const bb = $("#backBtn"); if (bb) bb.hidden = v === "home" && !harg;
   const view = $("#view"); view.onclick = null; view.onchange = null; view.innerHTML = "";
-  try { VIEWS[v](view, ["challenge", "ati", "coverage", "labs"].includes(v) ? harg : ROUTE_ARG); } catch (err) { console.error(err); view.innerHTML = `<div class="card"><h1 class="h3">Something went wrong on this screen</h1><p class="muted">${esc(err.message)}. Your progress is safe. Try another section or reload.</p></div>`; }
+  try { VIEWS[v](view, ["challenge", "ati", "coverage", "labs", "search", "cj"].includes(v) ? harg : ROUTE_ARG); } catch (err) { console.error(err); view.innerHTML = `<div class="card"><h1 class="h3">Something went wrong on this screen</h1><p class="muted">${esc(err.message)}. Your progress is safe. Try another section or reload.</p></div>`; }
   ROUTE_ARG = null;
   const act = $(`.subnav a[aria-current="page"]`); act && act.scrollIntoView && act.scrollIntoView({ block: "nearest", inline: "center" });
   if (window.scrollY > 0) window.scrollTo(0, 0);
@@ -589,7 +590,7 @@ function vHome(el) {
     <div class="stack"><span class="eyebrow">${greet}, Nick${stk ? ` · ${stk}-day streak` : ""}${days != null && days >= 0 ? ` · ${days} days to your exam` : ""}</span>
      <h1>Know it. Explain it. Give it safely.</h1>
      <button class="cta" id="contBtn"><span class="cta-ic">${ico(res ? "play" : "arrow", 22)}</span><span class="cta-t"><b>${esc(cont.label)}</b><small>${esc(cont.sub)}</small></span></button>
-     <div class="search" role="search"><label for="hq" class="sr">Search medications</label>${ico("search", 18)}<input id="hq" type="search" placeholder="Search a drug, class, lab or antidote — e.g. Lasix, INR" autocomplete="off" aria-controls="hqres"><div id="hqres" class="search-res" role="listbox" hidden></div></div>
+     <div class="search" role="search"><label for="hq" class="sr">Search medications</label>${ico("search", 18)}<input id="hq" type="search" placeholder="Search a drug, class, lab or antidote — e.g. Lasix, INR" autocomplete="off" aria-controls="hqres"><div id="hqres" class="search-res" aria-live="polite" hidden></div></div>
     </div>
     <div class="hero2-ring">${ring(overall, 148, "Overall exam readiness")}<div class="xs" style="text-align:center">Overall readiness<br><span class="muted">Pharmacology ${R.score}% · Med math ${mmo}%</span></div></div>
   </div></section>
@@ -626,9 +627,9 @@ function vHome(el) {
   $("#qmmGo").onclick = () => mmPractice($("#qmmz"), { next: prev => mmPickNext(prev), max: 1, title: "Quick challenge", onDone: () => { $("#qmmz").insertAdjacentHTML("beforeend", `<div class="row"><button class="btn sm" data-nav="math" data-arg="practice">Keep practicing</button></div>`); } });
   const q = $("#hq"), out = $("#hqres");
   const find = t => { t = t.toLowerCase().trim(); if (!t) return []; const sc = d => d.g.toLowerCase().startsWith(t) || d.b.toLowerCase().includes(t) ? 0 : d.cls.toLowerCase().includes(t) ? 1 : 2; return DRUGS.filter(d => [d.g, d.b, d.cls, d.ind, d.sae, d.anti, d.mon, d.exam].join(" ").toLowerCase().includes(t)).sort((a, b) => sc(a) - sc(b)).slice(0, 6); };
-  q.oninput = () => { const r = find(q.value); out.hidden = !q.value.trim(); out.innerHTML = r.length ? r.map(d => `<a role="option" class="sr-item" href="#library/${d.id}"><span class="sys-dot" style="background:${SYS[d.sys[0]].c}"></span><span><b>${esc(d.g)}</b> <span class="muted small">${esc(d.b)}</span><br><span class="xs muted">${esc(d.cls)}</span></span></a>`).join("") + `<button class="sr-all" id="hqall">See all results in the library →</button>` : `<div class="sr-item muted small">No medication cards match “${esc(q.value)}”.</div>`; const cx = compactFind(q.value, 3); if (cx.length) { out.hidden = false; out.insertAdjacentHTML("beforeend", cx.map(c => `<a role="option" class="sr-item" href="${compactHref(c)}"><span class="sys-dot" style="background:${(SYS[c.sys] || { c: "#888" }).c}"></span><span><b>${esc(c.term)}</b> <span class="muted small">class entry</span><br><span class="xs muted">${esc(c.cls)}${c.id && DRUG[c.id] ? " · see " + esc(DRUG[c.id].g) : ""}</span></span></a>`).join("")); } const all = $("#hqall"); if (all) all.onclick = () => { LIB.q = q.value; go("library"); }; };
-  q.onkeydown = e => { if (e.key === "Enter") { const f = out.querySelector("a.sr-item"); if (f) location.hash = f.getAttribute("href").slice(1); } if (e.key === "ArrowDown") { const f = out.querySelector("a.sr-item"); if (f) { e.preventDefault(); f.focus(); } } if (e.key === "Escape") { out.hidden = true; } };
-  out.onkeydown = e => { const items = [...out.querySelectorAll("a.sr-item,#hqall")], i = items.indexOf(document.activeElement); if (e.key === "ArrowDown" && i < items.length - 1) { e.preventDefault(); items[i + 1].focus(); } if (e.key === "ArrowUp") { e.preventDefault(); (i > 0 ? items[i - 1] : q).focus(); } };
+  q.oninput = () => { const v = q.value; out.hidden = !v.trim(); if (!v.trim()) return; const r = sxSearch(v, 24); out.innerHTML = r.length ? sxGroups(r, v) + `<a class="sr-all sx-all" href="#search/${encodeURIComponent(v)}">See all results →</a>` : `<div class="sr-item muted small">Nothing matches “${esc(v)}”. Try a generic or brand name, a class or a lab.</div>`; };
+  q.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); const a = out.querySelector("a.sx-item"); if (a) location.hash = a.getAttribute("href"); } if (e.key === "ArrowDown") { e.preventDefault(); const a = out.querySelector("a.sx-item,a.sx-all"); a && a.focus(); } };
+  out.onkeydown = e => { const items = [...out.querySelectorAll("a.sx-item,a.sx-all")], i = items.indexOf(document.activeElement); if (e.key === "ArrowDown" && i < items.length - 1) { e.preventDefault(); items[i + 1].focus(); } if (e.key === "ArrowUp") { e.preventDefault(); (i > 0 ? items[i - 1] : q).focus(); } };
 }
 function sysRow(s, cls) { const v = Math.round(s.score * 100); return `<div class="sysrow"><span class="row" style="gap:6px;flex-wrap:nowrap"><span class="sys-dot" style="background:${s.c}"></span>${esc(s.n)}</span><div class="bar ${cls}"><i style="width:${v}%"></i></div><span class="mono">${v}%</span></div>`; }
 
@@ -801,7 +802,7 @@ function deepDive(el, d) {
   const rg = rangeOf(d), stepI = DSTEPS.findIndex(x => x[0] === LIB.tab);
   const kinds = cardKinds(d).map(k => ({ k, c: S.cards[d.id + ":" + k] }));
   const panel = {
-    glance: () => `${typeof DRUG_LABS !== "undefined" && DRUG_LABS[d.id] ? `<details class="card" open><summary><b>${ico("lab", 16)} Lab monitoring</b> <a class="small" href="#labs/meds/${d.id}">open in Lab Lab</a></summary>${labMedPanel(d.id)}</details>` : ""}${relatedHTML(d)}${INSLINK[d.id] ? `<a class="inslink" href="#insulin/${INSLINK[d.id]}">${ico("endo", 18)}<span><b>Open the Insulin Lab</b><span class="small">${d.id === "nph" || d.id === "regular" ? "Mix regular + NPH step by step, read the curves, practice the checkoff" : "Timeline, give/hold/clarify cases, pen and syringe checkoffs"}</span></span>${ico("arrow", 16)}</a>` : ""}${updHTML(d)}${ieHTML(d)}${quickGlance(d, false)}<div class="grid g2"><div class="panel stack"><span class="label">${ico("flag", 14)} Major safety concern</span><div>${esc(clean(d.sae))}</div></div><div class="panel stack"><span class="label">${ico("eye", 14)} Essential nursing assessment</span><div>${esc(clean(d.mon))}</div></div></div>${d.anti && !/^No antidote/.test(d.anti) ? `<div class="panel row"><span class="label">Antidote / reversal</span><b>${esc(clean(d.anti))}</b></div>` : ""}`,
+    glance: () => `${typeof DRUG_LABS !== "undefined" && DRUG_LABS[d.id] ? `<details class="card" open><summary><b>${ico("lab", 16)} Lab monitoring</b></summary><a class="small" href="#labs/meds/${d.id}">Open in Lab Lab →</a>${labMedPanel(d.id)}</details>` : ""}${relatedHTML(d)}${INSLINK[d.id] ? `<a class="inslink" href="#insulin/${INSLINK[d.id]}">${ico("endo", 18)}<span><b>Open the Insulin Lab</b><span class="small">${d.id === "nph" || d.id === "regular" ? "Mix regular + NPH step by step, read the curves, practice the checkoff" : "Timeline, give/hold/clarify cases, pen and syringe checkoffs"}</span></span>${ico("arrow", 16)}</a>` : ""}${updHTML(d)}${ieHTML(d)}${quickGlance(d, false)}<div class="grid g2"><div class="panel stack"><span class="label">${ico("flag", 14)} Major safety concern</span><div>${esc(clean(d.sae))}</div></div><div class="panel stack"><span class="label">${ico("eye", 14)} Essential nursing assessment</span><div>${esc(clean(d.mon))}</div></div></div>${d.anti && !/^No antidote/.test(d.anti) ? `<div class="panel row"><span class="label">Antidote / reversal</span><b>${esc(clean(d.anti))}</b></div>` : ""}`,
     understand: () => `<div class="card stack"><span class="label">In plain language</span><p class="lead">${esc(clean(d.moa))}</p>${mechAnim(d)}</div>
       ${rg ? `<div class="card stack"><span class="label">Lab monitoring</span>${rangeHTML(rg)}</div>` : ""}
       <div class="card stack"><span class="label">Mechanism chain</span>${chainHTML(d)}<div class="grid g2"><div class="panel"><span class="label">Indications</span><div>${esc(clean(d.ind))}</div></div><div class="panel"><span class="label">Expected outcome</span><div>${esc(clean(d.out))}</div></div></div></div>`,
@@ -819,6 +820,7 @@ function deepDive(el, d) {
   el.innerHTML = `<div class="row inback"><button class="btn sm ghost" id="back">${ico("back", 16)} Back</button></div>
    <div class="drughead" style="--sc:${SYS[d.sys[0]].c}"><div class="head"><div class="row">${sysChips(d.sys)}${verBadge(d.v)}<span class="lvl lvl-${drugLevel(d)}">${drugLevel(d)}</span></div><h1>${esc(d.g)}</h1><p>${esc(d.b)} · ${esc(d.cls)}</p></div>
     <div class="row"><button class="btn sm" id="bmBtn" aria-pressed="${bm}">${ico("bookmark", 16)} ${bm ? "Bookmarked" : "Bookmark"}</button><button class="btn sm" id="flBtn" aria-pressed="${fl}">${ico("flag", 16)} ${fl ? "Flagged" : "Flag for review"}</button></div></div>
+   ${snapHTML(d)}
    <div class="steps" role="tablist" aria-label="Lesson steps">${DSTEPS.map(([k, n, ic], i) => `<button role="tab" id="tab-${k}" aria-selected="${k === LIB.tab}" aria-controls="ddpanel" tabindex="${k === LIB.tab ? 0 : -1}" data-tab="${k}" class="${seen[k] ? "seen" : ""}"><span class="st-n">${seen[k] && k !== LIB.tab ? ico("check", 14) : i + 1}</span><span>${n}</span></button>`).join("")}</div>
    ${d.flag ? `<div class="flagbox"><b>Number or claim to review:</b> ${esc(d.flag)}</div>` : ""}
    <div id="ddpanel" role="tabpanel" aria-labelledby="tab-${LIB.tab}" class="stack-lg">${panel[LIB.tab]()}</div>

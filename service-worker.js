@@ -1,5 +1,5 @@
 /* PHARM MASTER progressive-web-app offline support */
-const CACHE = "pharm-master-offline-v2";
+const CACHE = "pharm-master-offline-v3";
 const ROOT = new URL("./", self.registration.scope).href;
 const ASSETS = [
   "./",

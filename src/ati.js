@@ -23,6 +23,7 @@ function cjStats() {
   ATI_Q.forEach(q => { const r = S.qs[q.id]; if (r && r.first != null) { out[q.cj].n++; if (r.first) out[q.cj].c++; } });
   const ch = (S.chal && S.chal.attempts) || [];
   ch.forEach(a => (a.items || []).forEach(it => { if (it.first && out[it.cj]) { out[it.cj].n++; out[it.cj].c += it.norm; } }));
+  Object.values(S.cj || {}).forEach(r => (r.first || []).forEach(x => { if (out[x.step] && x.max) { out[x.step].n++; out[x.step].c += x.got / x.max; } })); // 3.0 Clinical Judgment Studio, first attempt only
   return out;
 }
 const stChip = st => `<span class="chip ${st === "Mastered" ? "badge-S" : st === "Not started" ? "" : "badge-R"}">${esc(st)}</span>`;

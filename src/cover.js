@@ -85,6 +85,7 @@ function vCover(el, arg) {
   const filt = () => rows.filter(r => (!CV.st || r.st === CV.st) && (!CV.f || (CV.f === "rv" ? r.rv : CV.f === "at" ? r.at : CV.f === "alias" ? r.kind !== "card" : true)) && (!CV.q || normT([r.t, r.b, r.c, r.id].join(" ")).includes(normT(CV.q))));
   const table = list => `<div class="tbl" tabindex="0" role="region" aria-label="Coverage table"><table><thead><tr><th scope="col">Generic</th><th scope="col">Brand</th><th scope="col">Class</th><th scope="col">Route</th><th scope="col">Systems</th><th scope="col">Source</th><th scope="col">Review</th><th scope="col">ATI</th><th scope="col">Card</th><th scope="col">Status</th><th scope="col">Notes</th></tr></thead><tbody>${list.map(r => `<tr><th scope="row">${esc(r.t)}</th><td>${esc(r.b)}</td><td>${esc(r.c)}</td><td>${esc(r.r)}</td><td>${esc(r.sys)}</td><td class="xs">${esc(r.src)}</td><td>${r.rv ? "Yes" : ""}</td><td>${r.at ? "Yes" : ""}</td><td>${DRUG[r.id] ? `<a href="#library/${r.id}">${esc(r.id)}</a>` : esc(r.id)}</td><td><span class="chip">${esc(r.st)}</span></td><td class="xs">${esc(r.note)}</td></tr>`).join("")}</tbody></table></div>`;
   el.innerHTML = `<div class="head"><span class="label">Exams · Source coverage · v${COVER_VER}</span><h1>Source coverage</h1><p>Every medication card and linked class entry, with where it came from and how far it has been checked. A status describes the card, not your mastery.</p></div>
+   ${typeof cov30HTML === "function" ? cov30HTML() : ""}
    <div class="grid g2">
     <div class="card stack"><div class="label">Review deck (87 pages)</div><div class="big"><b>${pages.size}/87</b> <span class="small muted">pages audited</span></div><p class="xs muted">${audit.length} audit rows. ${pend.length ? `${pend.length} row${pend.length > 1 ? "s" : ""} still pending: ${pend.map(r => esc(r[0]) + " (" + esc(r[4]) + ")").join("; ")}.` : "No pending rows."} Image-only slides were read from the page images, not text extraction.</p></div>
     <div class="card stack"><div class="label">Adjudicated terms</div><div class="big"><b>${gapRes}/${gaps.length}</b> <span class="small muted">resolved to a card or class entry</span></div><p class="xs muted">${GAP_TERMS.length} review-deck gap terms + ${ATI_FOCUS.length} ATI focus drugs. ${unresolved.length ? `Unresolved: ${unresolved.map(u => esc(u.t)).join(", ")}.` : "No unresolved terms."}</p></div>
@@ -119,7 +120,7 @@ function vCover(el, arg) {
   $("#csvdet", el).addEventListener("toggle", e => { if (e.target.open && !$("#csvt", el).innerHTML) drawCSV(); });
   $("#csvq", el).oninput = e => { CQ.q = e.target.value; drawCSV(); };
   $("#csvs", el).onchange = e => { CQ.st = e.target.value; drawCSV(); };
-  draw();
+  draw(); if (typeof cov30Wire === "function") cov30Wire(el);
   $("#covq", el).oninput = e => { CV.q = e.target.value; draw(); };
   $("#covs", el).onchange = e => { CV.st = e.target.value; draw(); };
   $("#covf", el).onchange = e => { CV.f = e.target.value; draw(); };
