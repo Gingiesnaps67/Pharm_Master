@@ -449,7 +449,7 @@ const DRUGS = [
  exam:"Levothyroxine: morning, empty stomach, lifelong; watch for hyperthyroid signs.",aid:"Levo 'Levels up' metabolism — too much feels like hyperthyroid.",
  src:["MS","Hypothyroid interventions; myxedema coma"],v:"S"},
 
-{id:"ptu",g:"Propylthiouracil / methimazole",b:"PTU / Tapazole",cls:"Antithyroid agents",sys:["endo","peds"],p:2,
+{id:"ptu",g:"Propylthiouracil (PTU)",b:"PTU",cls:"Antithyroid agents",sys:["endo","peds"],p:2,
  moa:"Block thyroid hormone synthesis.",chain:["Blocks hormone synthesis","Less T3/T4","Hyperthyroid symptoms ease"],
  ind:"Hyperthyroidism (Graves disease); preparation for thyroidectomy",out:"Improvement often within 2 weeks; remission may take 1–2 years",
  ae:"Rash, GI upset",sae:"Agranulocytosis†; hepatotoxicity (PTU)†; hypothyroidism",ci:"",ix:"Warfarin†",mon:"CBC†, LFTs†, thyroid levels",
@@ -788,7 +788,7 @@ const DRUGS = [
  exam:"Weekly dosing errors are deadly.",aid:"",src:["PEDS","ALL protocol (weekly methotrexate)"],v:"P"},
 
 /* ───────── GASTROINTESTINAL ───────── */
-{id:"omeprazole",g:"Omeprazole / pantoprazole",b:"Prilosec / Protonix",cls:"Proton pump inhibitor (PPI)",sys:["gi"],p:1,
+{id:"omeprazole",g:"Omeprazole",b:"Prilosec",cls:"Proton pump inhibitor (PPI)",sys:["gi"],p:1,
  moa:"Blocks the stomach's acid pump, stopping hydrochloric acid formation.",chain:["H⁺/K⁺ pump blocked","Acid production stops","Ulcer/esophagitis heals"],
  ind:"Severe GERD, PUD, H. pylori (combination), NSAID ulcers",out:"Symptom relief, healed mucosa",ae:"Diarrhea, headache, fatigue",
  sae:"Fractures, hypomagnesemia, vitamin B12 deficiency, C. diff infection",ci:"",ix:"Clopidogrel, warfarin, phenytoin, benzodiazepines",mon:"Mg²⁺ with long-term use",
