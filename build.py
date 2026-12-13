@@ -1,6 +1,6 @@
 import pathlib
 s=pathlib.Path('src')
-css=(s/'styles.css').read_text(); js='\n'.join((s/f).read_text() for f in ['drugs.js','questions.js','updates.js','ins_data.js','lq_data.js','lq_q.js','v23_data.js','v23_compact.js','v23_csv.js','ati_data.js','mmengine.js','medmath.js','insulin.js','review.js','ati.js','chal_a.js','chal_b.js','chal.js','cover.js','labs_data.js','labs_q.js','labs.js','app.js'])
+css=(s/'styles.css').read_text(); js='\n'.join((s/f).read_text() for f in ['drugs.js','questions.js','updates.js','ins_data.js','lq_data.js','lq_q.js','v23_data.js','v23_compact.js','v23_csv.js','ati_data.js','mmengine.js','medmath.js','insulin.js','review.js','ati.js','chal_a.js','chal_b.js','chal.js','cover.js','labs_data.js','labs_q.js','labs.js','v30_data.js','v30_cover_data.js','v30_search.js','v30_cj.js','app.js'])
 html=f'''<title>PHARM MASTER</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

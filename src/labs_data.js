@@ -161,8 +161,8 @@ L({ id: "ica", cat: "lytes", n: "Ionized calcium", ab: "iCa", u: "mg/dL", lo: 4.
   nurse: ["Ordered when albumin is low or the client is critically ill — trust iCa over total calcium then"],
   scen: "Albumin 2.2 g/dL, total Ca 7.9 mg/dL, no symptoms.", scenA: "Total calcium is low partly because albumin is low — an ionized calcium clarifies the true level.",
   mem: "'Ionized = Is it really low?'",
-  src: [["MSK", "F&E lecture (calcium, p. 498 of the course text)", "Calcium 4.5–5.6 (this matches ionized-calcium units)"], ["REN", "Lab table, pp. 7–8", "Ionized calcium may be needed to clarify physiologic calcium"]],
-  diff: "The 4.5–5.6 figure from the MSK lecture fits ionized calcium. Don't compare it with a total calcium (8.5–10.5)." });
+  src: [["MSK", "F&E chapter (calcium, p. 498 of the course text)", "Calcium 4.5–5.6 (this matches ionized-calcium units)"], ["REN", "Lab table, pp. 7–8", "Ionized calcium may be needed to clarify physiologic calcium"]],
+  diff: "The 4.5–5.6 figure from the MSK course file fits ionized calcium. Don't compare it with a total calcium (8.5–10.5)." });
 L({ id: "mg", cat: "lytes", n: "Magnesium", ab: "Mg²⁺", u: "mg/dL", lo: 1.7, hi: 2.4, rng: "~1.7–2.4 mg/dL (renal master)", kind: "T", top: true,
   what: "Calms nerves and muscles; needed for potassium and calcium balance and a steady heart rhythm.",
   why: "Low Mg²⁺ → over-excitable nerves and heart (tremor, torsades) and the kidney keeps wasting K⁺. High Mg²⁺ → depressed nerves (reflexes vanish, breathing slows).",
@@ -174,8 +174,8 @@ L({ id: "mg", cat: "lytes", n: "Magnesium", ab: "Mg²⁺", u: "mg/dL", lo: 1.7, 
   nurse: ["On magnesium sulfate: DTRs, respirations, urine output and LOC on a set schedule; calcium gluconate at the bedside", "Low Mg²⁺: replace Mg before expecting K⁺ to rise", "Digoxin toxicity risk rises with low Mg²⁺"],
   scen: "A client on IV magnesium sulfate: RR 10/min, patellar reflexes absent, urine 20 mL/h.", scenA: "Signs of magnesium toxicity. Stop the infusion per protocol, call for help, support breathing, have calcium gluconate ready.",
   mem: "'Mag is a sedative — high Mag puts reflexes and breathing to sleep.'",
-  src: [["REN", "Lab table, pp. 7–8", "Mg roughly 1.7–2.4 mg/dL; low Mg can hinder potassium repletion"], ["MSK", "F&E lecture (magnesium, p. 500 of the course text)", "1.5–2.5"], ["MAT", "Magnesium sulfate nursing implications", "Baseline serum magnesium; calcium gluconate 10% IV for toxicity"]],
-  diff: "Renal master 1.7–2.4 mg/dL; MSK lecture 1.5–2.5. Some books use 1.3–2.1 mEq/L — different units. Check the units on the report." });
+  src: [["REN", "Lab table, pp. 7–8", "Mg roughly 1.7–2.4 mg/dL; low Mg can hinder potassium repletion"], ["MSK", "F&E chapter (magnesium, p. 500 of the course text)", "1.5–2.5"], ["MAT", "Magnesium sulfate nursing implications", "Baseline serum magnesium; calcium gluconate 10% IV for toxicity"]],
+  diff: "Renal master 1.7–2.4 mg/dL; MSK course file 1.5–2.5. Some books use 1.3–2.1 mEq/L — different units. Check the units on the report." });
 L({ id: "phos", cat: "lytes", n: "Phosphorus (phosphate)", ab: "PO₄", u: "mg/dL", lo: 2.5, hi: 4.5, rng: "~2.5–4.5 mg/dL", kind: "T",
   what: "Bone and energy (ATP) mineral; moves opposite to calcium.",
   low: ["Refeeding syndrome, alcohol use, DKA treatment", "Phosphate-binding antacids"], lowS: ["Weakness, respiratory muscle weakness, confusion"],
